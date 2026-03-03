@@ -1,0 +1,16 @@
+/* Enter your custom styles here */
+.colorText[data-yellow] {
+    background-color: #FFFF66;
+}
+.yellowTxtHlight {
+    background-color: #FFFF66;
+}
+/* Target the iframe specifically */
+.sharpPdfFrame iframe {
+    border: none;
+    width: 100%;
+    height: 100%;
+    image-rendering: -webkit-optimize-contrast; /* For Chrome/Safari */
+    image-rendering: crisp-edges;               /* For Firefox */
+    -ms-interpolation-mode: nearest-neighbor;  /* For older IE/Edge */
+}
