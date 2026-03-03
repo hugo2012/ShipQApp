@@ -1,0 +1,62 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" height="100%" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout">
+	<Dialog title="{/dialogTitle}" contentHeight="180px" contentWidth="600px" class="sapUiSmallMargin sapUiSizeCompact intervalDialog"
+		draggable="true">
+		<beginButton>
+			<Button text="OK" type="Emphasized" press=".copyVersion"></Button>
+		</beginButton>
+		<endButton>
+			<Button text="Cancel" type="Emphasized" press=".closeDialog"></Button>
+		</endButton>
+		<content>
+			<f:Form id="copyVersion" editable="true">
+				<f:layout>
+					<f:ResponsiveGridLayout labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="4" adjustLabelSpan="false" emptySpanXL="1" emptySpanL="1"
+						emptySpanM="1" emptySpanS="1" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+				</f:layout>
+				<f:formContainers>
+					<f:FormContainer>
+						<f:formElements>
+							<f:FormElement label="Project Definition">
+								<f:fields>
+									<Input id="idCopyProject" showSuggestion="true" showValueHelp="false"
+										suggestionItems="{/project_list}">
+										<suggestionItems>
+											<core:ListItem key="{PspIdInt}" text="{Pspid}" additionalText="{Post1}"/>
+										</suggestionItems>
+										<layoutData>
+											<l:GridData span="S5"/>
+										</layoutData>
+										
+									</Input>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="Source Plan Version">
+								<f:fields>
+									<Input id="idSrcVer" >
+										<layoutData>
+											<l:GridData span="S2"/>
+										</layoutData>
+									</Input>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="Target Forecast Version">
+								<f:fields>
+									<Input id="idDstVer" editable="false">
+										<layoutData>
+											<l:GridData span="S2"/>
+										</layoutData>
+									</Input>
+								</f:fields>
+							</f:FormElement>
+							<f:FormElement label="Copy work plan to network">
+								<f:fields>
+									<CheckBox id="idCopyNetwork"></CheckBox>
+								</f:fields>
+							</f:FormElement>
+						</f:formElements>
+					</f:FormContainer>
+				</f:formContainers>
+			</f:Form>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

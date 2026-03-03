@@ -1,0 +1,29 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" height="100%" xmlns:ut="sap.ui.table" xmlns:l="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"  
+	>
+	<Panel height="100%" accessibleRole="Region" visible="true">
+		<ut:TreeTable id="idTablePO" selectionMode="None" selectionBehavior="RowOnly" enableColumnReordering="true" rowHeight="26px"
+			enableColumnFreeze="true" enableBusyIndicator="true" rowSelectionChange="onTableSelect" visibleRowCountMode="Auto" showNoData="true"
+			minAutoRowCount="1" fixedColumnCount="1" showColumnVisibilityMenu="true" class="lineItems inputColorGrey hyperLinkColor"
+			expandFirstLevel="true" fixedBottomRowCount="1">
+			<ut:extension>
+				<OverflowToolbar class="NovSmallToolBar" app:persoId="idTablePO" app:tableId='idTablePO' enabled="{header>/toolBar/toolBarsActive}">
+					<Select id="idCurrency" selectedKey="{i18n>T91}" change="onDDSelectionChange" app:FieldName='GCL_SCREEN->PO_COMMIT_CURR_TYPE'
+						class="NovCombo">
+						<core:Item key="1" text="{i18n>T91}"/>
+						<core:Item key="2" text="{i18n>T92}"/>
+						<core:Item key="3" text="{i18n>T93}"/>
+					</Select>
+					<ToolbarSpacer/>
+					<Button id="idVariantTablePO" icon="sap-icon://provision" tooltip="{i18n>res-043}" press="onOpenPopover" class="NovSmallButton"
+						type="Transparent"/>
+					<Button icon="sap-icon://action-settings" text="{i18n>btnLayout}" press="onPersoButtonPressed" class="NovSmallButton"
+						tooltip="{i18n>labelLayoutSettings}" type="Transparent"/>
+					<Button icon="sap-icon://download-from-cloud" text="{i18n>btnDefaultLayout}" press="onPersoRestore" class="NovSmallButton"
+						tooltip="{i18n>labelRestoreLayout}" type="Transparent"/>
+				</OverflowToolbar>
+			</ut:extension>
+		</ut:TreeTable>
+		<layoutData><l:SplitterLayoutData id="idSplitFPO" size="40%"/></layoutData>
+	</Panel>
+</core:FragmentDefinition>

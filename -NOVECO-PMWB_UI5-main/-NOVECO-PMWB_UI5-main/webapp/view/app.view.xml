@@ -1,0 +1,52 @@
+<mvc:View height="100%" xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:tnt="sap.tnt" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" controllerName="com.noveco.pmwb.controller.app">
+	<tnt:ToolPage id="toolPage" sideExpanded="false">
+		<tnt:header>
+			<tnt:ToolHeader id="appToolBarHeader" app:tableId='idTreeTable'></tnt:ToolHeader>
+		</tnt:header>
+		<tnt:sideContent>
+			<tnt:SideNavigation id="idSideNavigation" expanded="false" class="sideNavigation" selectedKey="{header>/ui/sideMenuItem}">
+				<tnt:NavigationList visible="{header>/toolBar/btnEdit}">
+					<tnt:NavigationListItem icon="sap-icon://extra/workbench" text="{i18n>labelWorkBench}" key="workbench" visible="{header>/ctrl/defaultApp}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://gantt-bars" text="{i18n>labelGanttChart}" key="gantt" visible="{header>/ui/ui5_new}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://group" text="{i18n>labelResource} {i18n>labelGanttChart}" key="res_gantt"
+						visible="{=${header>/config/fnResource}?${header>/ui/ui5_new}?true:false:false}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://extra/capacity" text="{i18n>labelCapacity} {i18n>labelGanttChart}"
+						visible="{=${header>/config/fnCapacity}?${header>/ui/ui5_new}?true:false:false}" key="cap_gantt"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://display" text="{i18n>labelViewObjDetails}" key="VIEW_OBJ" visible="{header>/ui/visible}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://extra/aggregator"
+						text="{mainModel>/#textLabels/Network/@sap:label} {mainModel>/#textLabels/Graphics/@sap:label}" key="gantt_relations"
+						visible="{header>/ui/relation}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://tree" text='{i18n>labelProjectBuilder}' key="PROJ_BUILDER" visible="{header>/ui/relation}"/>
+					<tnt:NavigationListItem icon="sap-icon://shipping-status" text="{i18n>labelPOlist}" key="VIEW_PO" visible="{header>/ui/visible}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://paid-leave" text="{i18n>labelPurchaseCommit}" key="VIEW_COMMT" visible="{header>/ui/visible}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://history" text="{i18n>labelConfirmations}" key="VIEW_CONF" visible="{header>/ui/visible}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://expense-report" text="{i18n>labelActLineItems}" key="VIEW_COST" visible="{header>/ui/visible}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://customer" text="{i18n>labelSO}" key="VIEW_SALES"
+						visible="{=${header>/ui/sales_visible}? ${header>/ui/visible}?true:false:false}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://simulate" text="{i18n>labelEasyCostPlan}" key="VIEW_ECP" visible="{header>/ui/visible}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://database" text="{i18n>labelPSReports}" key="VIEW_REPS" visible="{header>/ui/visible}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://business-objects-experience" text="{i18n>labelProjectReport}" key="VIEW_REP1" tooltip="{i18n>labelProjectReviewReport}"
+						visible="{header>/ui/visible}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://time-overtime" text="{i18n>labelTimeSheets}" key="VIEW_CATS" visible="{header>/ui/visible}"></tnt:NavigationListItem>
+					<tnt:NavigationListItem icon="sap-icon://activity-individual" text="{i18n>labelChangeLog}" key="HISTORY" visible="{header>/ui/visible}"></tnt:NavigationListItem>
+					<!--<tnt:NavigationListItem icon="sap-icon://sap-ui5" text="Testing" key="testing" visible="true"></tnt:NavigationListItem>-->
+				</tnt:NavigationList>
+			</tnt:SideNavigation>
+		</tnt:sideContent>
+		<tnt:mainContents>
+			<Page id="wrapPage" floatingFooter="true" showHeader="false" showFooter="false">
+				<App class="idApp" id="pageContainer" afterNavigate=".afterViewChange" width="100%" mobileWebAppCapable="false"/>
+				<footer>
+					<Toolbar id="otbFooter" class="smallerToolbar">
+						<Button icon="{/toolMsgIcon}" class="messageIcon"/>
+						<Label id="toolBarLabel" text="{/toolMsg}" width="100%" textAlign="Left"/>
+						<ToolbarSpacer/>
+						<Button id="messagePopover" icon="sap-icon://alert" text="{=${message>/}.length}" visible="{=${message>/}.length > 0}" type="Emphasized"/>
+						<Button id="messageClear" visible="{=${message>/}.length > 0}" text="Clear"/>
+					</Toolbar>
+				</footer>
+			</Page>
+		</tnt:mainContents>
+	</tnt:ToolPage>
+</mvc:View>

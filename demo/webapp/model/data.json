@@ -1,0 +1,22 @@
+{
+  "ImageConfig": {
+    "src": "https://openui5.hana.ondemand.com/test-resources/sap/ui/documentation/sdk/images/HT-1022.jpg",
+    "viewBox": "0 0 1000 600"
+  },
+  "Hotspots": [
+    {
+      "x": 180, "y": 120, "w": 180, "h": 140,
+      "title": "CPU Fan",
+      "status": "Active",
+      "details": "RPM: 2400",
+      "target": "ProductDetails"
+    },
+    {
+      "x": 580, "y": 320, "w": 200, "h": 100,
+      "title": "Memory Slots",
+      "status": "Warning",
+      "details": "Slot 2 Empty",
+      "target": "InventoryPage"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<ObjectHeader id="ObjectHeader" title="{detail>/TaskTitle}">
+		<statuses>
+			<ObjectStatus text=""/>
+			<ObjectStatus
+				text="{parts: [{path: 'config>/viewMode/outbox'}, {path: 'additionalDetail>/CreatedOn'}, {path: 'additionalDetail>/CompletedOn'}], formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.fnFormatDateMode'}"
+				tooltip="{parts: [{path: 'config>/viewMode/outbox'}, {path: 'i18n>custom.tooltip.creationDate'}, {path: 'i18n>custom.tooltip.completedDate'}], formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.fnFormatDateTooltipMode'}"/>
+			<ObjectStatus text="{detail>/CustomValue3}"/>
+			<ObjectStatus text="{detail>/CustomValue5}"/>
+		</statuses>
+		<attributes>
+			<ObjectAttribute text="{detail>/Name}"/>
+			<ObjectAttribute text="{path: 'detail>/InstanceID', formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.fnFormatInstanceId'}"
+				tooltip="{i18n>sort.instanceID}"/>
+			<ObjectAttribute text="{detail>/CustomValue2}"/>
+			<ObjectAttribute text="{detail>/CustomValue4}"/>
+		</attributes>
+	</ObjectHeader>
+</core:FragmentDefinition>

@@ -1,0 +1,30 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:ut="sap.ui.table" height="100%">
+	<Popover
+		showHeader="false"
+		contentWidth="320px"
+	
+		placement="Bottom" >
+				<List
+					id="list"
+					mode="MultiSelect"
+					items="{/kpi_params}" 
+					>
+					<StandardListItem
+						selected="{chk_box}"
+						title="{kpi_name}" />
+				</List>
+				<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+				<Button
+					id="idOK"
+					text="Apply"
+					press="setFilter" />
+				<Button
+					id="idCancel"
+					text="Close"
+					press="closeKeyPopup" />
+			</OverflowToolbar>
+		</footer>
+	</Popover>
+</core:FragmentDefinition>	

@@ -1,0 +1,50 @@
+<mvc:View xmlns:m="sap.m" controllerName="com.noveco.pmwb.controller.RelationsMap" xmlns="sap.suite.ui.commons.networkgraph"
+	xmlns:custom="com.noveco.pmwb.custom" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:l="sap.ui.layout" xmlns:layout="sap.suite.ui.commons.networkgraph.layout" height="100%">
+	<m:VBox fitContainer="true" renderType="Bare" wrap="Wrap" id="graphWrapper" class="sapUiSizeCompact">
+		<Graph enableWheelZoom="false" id="graph" height="100%" width="100%" nodes="{/map}" lines="{/Relations}" groups="{/groups}">
+			<statuses>
+				<Status key="InProgressStatusNode" backgroundColor="#3583d0" title="test"/>
+				<Status key="InProgressStatusGroup" backgroundColor="#3583d0" contentColor="white"/>
+			</statuses>
+			<layoutData>
+				<m:FlexItemData growFactor="1" shrinkFactor="1" baseSize="0%" minWidth="300px"/>
+			</layoutData>
+			<nodes>
+				<Node key="{Objnr}" title="{Description}" group="{group}" icon="sap-icon://extra/NV" showActionLinksButton="false"
+					attributes="{path:'attributes', templateShareable:true}" status="Standard" shape="Box" width="250">
+					<attributes>
+						<ElementAttribute label="{label}" value="{value}"/>
+					</attributes>
+					<actionButtons>
+						<ActionButton icon="sap-icon://chain-link" press="onDragDrop" title="Start To Finish" position="Left">
+						</ActionButton>	
+					</actionButtons>
+				</Node>
+			</nodes>
+			<lines>
+				<Line from="{Source}" to="{Destination}" status="InProgressStatusNode" title="FS" description="test" arrowPosition="Middle">
+					<!--<attributes>-->
+					<!--	<ElementAttribute label="{label}" value="{value}"/>-->
+					<!--</attributes>-->
+					<actionButtons>
+					<ActionButton icon="sap-icon://delete" press="onDeleteLink"/>
+					</actionButtons>
+				</Line>
+			</lines>
+			<groups>
+				<Group headerCheckBoxState="{headerCheckboxState}" status="Standard" icon="{icon}" collapsed="{collapsed}" key="{key}"
+					description="{description}" attributes="{path:'attributes', templateShareable:true}" minWidth="450" title="{title}">
+					<attributes>
+						<ElementAttribute label="{label}" value="{value}"/>
+					</attributes>
+				</Group>
+			</groups>
+		</Graph>
+		<GraphMap id="map" graph="graph">
+			<layoutData>
+				<m:FlexItemData minHeight="200px" maxHeight="40%"/>
+			</layoutData>
+		</GraphMap>
+	</m:VBox>
+</mvc:View>

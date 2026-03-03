@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Button id="sideNavigationToggleButton" icon="sap-icon://menu2" type="Transparent" press="onMenuButtonPress"/>
+	<Button id="sideNavigationBack" type="Back" press="onBack"/>
+	<Image src="{images>/noveco_sap_logo}" height="2rem" class="logoImg"></Image>
+	<ToolbarSpacer/>
+	<Label text="{i18n>S01}" design="Bold"></Label>
+	<Label id="idProjectTitle" text="{header>/ui/projectTitle}"></Label>
+	<ToolbarSpacer/>
+	<Avatar initials="{header>/ui/projectAvatar}" displaySize="XS" backgroundColor="Accent7" press="handleUserNamePress"></Avatar>
+	<core:Icon id="idConnect" src="sap-icon://disconnected" size="1.2rem" color="#c20000"/>
+</core:FragmentDefinition>

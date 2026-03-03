@@ -1,0 +1,165 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:ut="sap.ui.table" xmlns:l="sap.ui.layout"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Dialog title="{i18n>T12}" id="openProjectDialog" class="sapUiSizeCompact">
+		<content>
+			<!--<Panel width="600px" ></Panel>-->
+			<!--<Page id="idOpenProject" title="Open Project" class="searchPanel sapUiNoContentPadding">-->
+			<Panel id="idOpenProject" width="1024px" height="100%" class="sapUiNoContentPadding">
+				<FlexBox id="_IDGenFlexBox1" alignItems="Center" justifyContent="Start">
+					<Label id="_IDGenLabel1" text="{mainModel>/#ProjectNode/Identification/@sap:label}" class="novOpenInput"/>
+					<Input id="inputProject" placeholder="{mainModel>/#ProjectNode/Identification/@sap:label} ..." showSuggestion="true" showValueHelp="true"
+						class="novOpenInput" maxSuggestionWidth="50rem" valueHelpRequest=".oOpenPrjCtrl.handleInputValueHelpRequestProj" startSuggestion="2"
+						suggest=".oOpenPrjCtrl.handleSuggest" suggestionItemSelected=".oOpenPrjCtrl.handleInputSuggestionItemSelectedProject" autocomplete="false"
+						app:f4help="projHelp" suggestionRows="{ path: '/helpRows', sorter: { path: 'text', ascending: false } }">
+						<suggestionColumns>
+							<Column id="_IDGenColumn8" popinDisplay="Inline" demandPopin="true" minScreenWidth="Tablet">
+								<Label id="_IDGenLabel11a" text="{mainModel>/#ProjectListSearch/Pspid/@sap:label}"/>
+							</Column>
+							<Column id="_IDGenColumn9" popinDisplay="Inline" minScreenWidth="Tablet">
+								<Label id="_IDGenLabel12a" text="{mainModel>/#ProjectListSearch/Post1/@sap:label}"/>
+							</Column>
+							<Column id="_IDGenColumn10" hAlign="End" popinDisplay="Inline" demandPopin="true">
+								<Label id="_IDGenLabel13a" text="{mainModel>/#ProjectListSearch/Verna/@sap:label}"/>
+							</Column>
+							<Column id="_IDGenColumn11" hAlign="End" popinDisplay="Inline" demandPopin="true">
+								<Label id="_IDGenLabel14a" text="{mainModel>/#ProjectListSearch/Vernr/@sap:label}"/>
+							</Column>
+						</suggestionColumns>
+						<suggestionRows>
+							<ColumnListItem id="_IDGenColumnListItem1">
+								<Label text="{text}"/>
+								<Label text="{Post1}"/>
+								<Label text="{Verna}"/>
+								<Label text="{Vernr}"/>
+							</ColumnListItem>
+						</suggestionRows>
+					</Input>
+				</FlexBox>
+				<FlexBox id="_IDGenFlexBox2" alignItems="Center" justifyContent="Start">
+					<Label id="_IDGenLabel10" text="{mainModel>/#Project/WbsPosid/@sap:label}" class="novOpenInput"/>
+					<HBox id="_IDGenHBox1" justifyContent="End" alignItems="Center">
+						<core:Icon id="idRangeActiveIcon" src='sap-icon://group-2' color="#788DA1" visible="false" class="rangeIcon"/>
+						<Input id="inputWBS" placeholder="{mainModel>/#Project/WbsPosid/@sap:label} ..." maxSuggestionWidth="40rem" showSuggestion="true"
+							showTableSuggestionValueHelp="false"
+							showValueHelp="false" class="novOpenInput"
+							suggest=".oOpenPrjCtrl.handleSuggest" enabled="false" app:f4help="wbsHelp" 
+							suggestionRows="{ path: '/helpRows', sorter: { path: 'text', ascending: false } }">
+						<suggestionColumns>
+							<Column id="_IDGenColumn5" popinDisplay="Inline" demandPopin="true" minScreenWidth="Tablet">
+								<Label id="_IDGenLabel11" text="{mainModel>/#WBSListSearch/Posid/@sap:label}"/>
+							</Column>
+							<Column id="_IDGenColumn6" popinDisplay="Inline" minScreenWidth="Tablet">
+								<Label id="_IDGenLabel12" text="{mainModel>/#WBSListSearch/Post1/@sap:label}"/>
+							</Column>
+							<Column id="_IDGenColumn7" hAlign="End" popinDisplay="Inline" demandPopin="true">
+								<Label id="_IDGenLabel13" text="{mainModel>/#WBSListSearch/Pspid/@sap:label}"/>
+							</Column>
+						</suggestionColumns>
+						<suggestionRows>
+							<ColumnListItem id="_IDGenColumnListItem">
+								<Label text="{text}"/>
+								<Label text="{Post1}"/>
+								<Label text="{Pspid}"/>
+							</ColumnListItem>
+						</suggestionRows>
+							
+						</Input>
+					</HBox>
+				</FlexBox>
+				<FlexBox id="_IDGenFlexBox3" alignItems="Center" justifyContent="Start">
+					<Label id="_IDGenLabel17" text="{mainModel>/#textScreen/PNewPlanPeriod/@sap:label}" class="novOpenInput"/>
+					<DatePicker id="inputPlanningDate" valueFormat="yyyyMMdd" displayFormat="{uiModel>/config/dateFormat}" enabled="false" change=".datePickerValidate" width="150px"></DatePicker>
+				</FlexBox>
+				<FlexBox id="_IDGenFlexBox4" height="100px" alignItems="Center" justifyContent="Start" class="novPersonResponsible">
+					<Label id="_IDGenLabel18" text="{mainModel>/#ProjSelTree/Vernr/@sap:label}" class="novOpenInput"/>
+					<Input id="inputPersResp" placeholder="{mainModel>/#ProjSelTree/Vernr/@sap:label} ..." showSuggestion="true" showValueHelp="false"
+						enabled="false" maxSuggestionWidth="30rem" suggest=".oOpenPrjCtrl.handleSuggest" class="novOpenInput" app:f4help="perHelp"
+						suggestionRows="{ path: '/helpRows', sorter: { path: 'text', ascending: false } }">
+						<suggestionColumns>
+							<Column id="_IDGenColumnNumber" popinDisplay="Inline" minScreenWidth="Tablet">
+								<Label id="_IDGenLabelI12" text="{mainModel>/#ProjectListSearch/Vernr/@sap:label}"/>
+							</Column>
+							<Column id="_IDGenColumnName" popinDisplay="Inline" demandPopin="true" minScreenWidth="Tablet">
+								<Label id="_IDGenLabelI11" text="{mainModel>/#ProjectListSearch/Verna/@sap:label}"/>
+							</Column>
+						</suggestionColumns>
+						<suggestionRows>
+							<ColumnListItem id="_IDGenColumnListItem2">
+								<Label text="{Vernr}"/>
+								<Label text="{Verna}"/>
+							</ColumnListItem>
+						</suggestionRows>
+					</Input>
+				</FlexBox>
+				<Panel id="_IDGenPanelOpen" class="NovPanel">
+					<ut:Table id="idProjectListTable" enableColumnReordering="false" showNoData="true" rowHeight="28px" visibleRowCountMode="Auto"
+						minAutoRowCount="10">
+						<ut:extension>
+							<OverflowToolbar id="_IDGenOverflowToolbarOpen" class="NovSmallToolBar colorToolBar" app:persoId="idProjectListTable">
+								<ToolbarSpacer id="_IDGenToolbarSpacerOpen"/>
+								<Button id="idDelete" icon="sap-icon://delete" text="{i18n>P59}" press=".oOpenPrjCtrl.handleBtnPressDel" class="sapUiSizeCompact"
+									tooltip="{i18n>P59}"/>
+								<Button id="addFavorite" icon="sap-icon://add-favorite" text="{i18n>P56}" press=".oOpenPrjCtrl.handleBtnPressAddFav"
+									class="sapUiSizeCompact" tooltip="{i18n>P56}"/>
+								<ToolbarSeparator id="_IDGenToolbarSeparatorOpen"/>
+								<ToggleButton id="idRecent" icon="sap-icon://history" text="{i18n>P54}" press=".oOpenPrjCtrl.handleTglRecent" pressed="true"
+									tooltip="{i18n>P54}" class="sapUiSizeCompact"/>
+								<ToggleButton id="idFavorite" icon="sap-icon://favorite-list" text="{i18n>P55}" press=".oOpenPrjCtrl.handleTglRecent" pressed="false"
+									tooltip="{i18n>P55}" class="sapUiSizeCompact"/>
+								<Button id="idTreePersoOpen" icon="sap-icon://action-settings" text="{i18n>btnLayout}" press="onPersoButtonPressed"
+									tooltip="{i18n>labelLayoutSettings}" app:FieldName='idOpenDialog'/>	
+							</OverflowToolbar>
+						</ut:extension>
+						<ut:columns>
+							<ut:Column id="idIcon" label="" visible="true" width="2.1rem">
+								<ut:template >
+									<core:Icon id="_IDGenIcon1" src="{path: 'Icon', formatter: '.getHistoryListIcon' }" color="#788DA1" visible="true"></core:Icon>
+								</ut:template>
+							</ut:Column>
+							<ut:Column id="idPosid" label="{mainModel>/#ProjectNode/Identification/@sap:label}" visible="true" width="8rem">
+								<ut:template >
+									<Link id="_IDGenLink1" press=".oOpenPrjCtrl.handleLinkPress" text="{ProjPosid}" class="sapMSLITitle" emphasized="true"/>
+								</ut:template>
+							</ut:Column>
+							<ut:Column id="idDescription" label="{mainModel>/#ProjectNode/Description/@sap:label}" visible="true" width="12rem">
+								<ut:template >
+									<Text id="_IDGenText1" text="{ProjPost1}" visible="true" wrapping="false"/>
+								</ut:template>
+							</ut:Column>
+							<ut:Column id="idWBS" label="{mainModel>/#Project/WbsPosid/@sap:label}" visible="true" width="10rem">
+								<ut:template >
+									<Link id="_IDGenLink2" press=".oOpenPrjCtrl.handleLinkPress" text="{WbsPosid}" class="sapMSLITitle" emphasized="true"/>
+								</ut:template>
+							</ut:Column>
+							<ut:Column id="idWBSDescription" label="{mainModel>/#Project/WbsPost1/@sap:label}" visible="true" width="10rem">
+								<ut:template >
+									<Text id="_IDGenText2" text="{WbsPost1}" visible="true" wrapping="false"/>
+								</ut:template>
+							</ut:Column>
+							<ut:Column id="idVerna" label="{mainModel>/#ProjSelTree/Vernr/@sap:label}" visible="true" width="10rem">
+								<ut:template >
+									<Text id="_IDGenText3" text="{Verna}" visible="true"/>
+								</ut:template>
+							</ut:Column>
+							<ut:Column id="idPeriodOpen" label="{i18n>S03}" visible="true" width="10rem">
+								<ut:template >
+									<Text id="_IDGenText4" text="{ path: 'PlanPeriod', formatter: '.formatConfigDate'}" visible="true"/>
+								</ut:template>
+							</ut:Column>
+						</ut:columns>
+					</ut:Table>
+				</Panel>
+			</Panel>
+		</content>
+		<buttons>
+			<Button id="_IDGenButtonMulti" text="{i18n>labelSelectProject}" icon="sap-icon://multi-select" press=".oOpenPrjCtrl.handleBtnPressMultiSelect"
+				class="sapUiSizeCompact">
+				<layoutData></layoutData>
+			</Button>
+			<Button id="OpenProject" text="{i18n>labelOk}" icon="sap-icon://sys-enter" type="Accept" press=".oOpenPrjCtrl.handleBtnPressOpenProject"
+				class="sapUiSizeCompact" tooltip="{i18n>T12}"/>
+			<Button id="_IDGenButtonReject" type="Reject" text="{i18n>labelCancel}" icon="sap-icon://sys-cancel" press=".oOpenPrjCtrl.handleBtnPressSelectCancel"
+				class="sapUiSizeCompact" tooltip="{i18n>P29}"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

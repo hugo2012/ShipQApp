@@ -1,0 +1,14 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:ut="sap.ui.table" xmlns:core="sap.ui.core"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<!--<Panel height="100%" class="NovPanel">-->
+		<ut:TreeTable id="idTreeTable" selectionMode="Single" selectionBehavior="RowOnly" enableColumnReordering="true"
+			rowSelectionChange="onRowSelectionChange" firstVisibleRowChanged="onScroll" rowHeight="28px" minAutoRowCount="1" visibleRowCountMode="Auto"
+			enableBusyIndicator="true" expandFirstLevel="true" enableColumnFreeze="true" showColumnVisibilityMenu="true" fixedColumnCount="1"
+			showNoData="true">
+			<ut:rowSettingsTemplate >
+				<ut:RowSettings
+					highlight="{=${ExceptionIndicator} === '@5B@' ? 'Success' : ( ${ExceptionIndicator} === '@5C@' ? 'Error' : ( ${ExceptionIndicator} === '@1B@' ? 'Error' : ( ${ExceptionIndicator} === '@5D@' ? 'Warning' : 'None' )))}"></ut:RowSettings>
+			</ut:rowSettingsTemplate>
+		</ut:TreeTable>
+	<!--</Panel>-->
+</core:FragmentDefinition>

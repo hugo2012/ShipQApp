@@ -1,0 +1,65 @@
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:ut="sap.ui.table" xmlns:l="sap.ui.layout" xmlns:viz="sap.viz.ui5.controls"
+xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:common="sap.suite.ui.commons" controllerName="com.noveco.pmwb.controller.Progress">
+	<Toolbar id="idToolbar" enabled="{header>/toolBar/toolBarsActive}">
+		<ToggleButton type="Transparent" id="idLeft" icon="sap-icon://close-command-field" app:Action='LEFT' press="onToolBarBtnPressed" pressed="true"/>
+		<ToggleButton type="Transparent" id="idRight" icon="sap-icon://open-command-field" app:Action='RIGHT' press="onToolBarBtnPressed"/>
+			<ToolbarSpacer/>
+			<!--<Label text="{i18n>periodFrom}"/>-->
+			<!--<Select id="idPerFrom"  width="10rem"-->
+			<!--	items="{ path:'/DDSet', filters: [{path: 'FieldName', operator: 'EQ', value1: 'GV_PERIOD_FROM_329'}] }" change="onSelectionChange" app:FieldName='GV_PERIOD_FROM_329' class="NovCombo">-->
+			<!--	<core:Item key="{Text}" text="{Text}"/>-->
+			<!--</Select>-->
+			<!--<Label text="{i18n>periodTo}"/>-->
+			<!--<Select id="idPeriodTo" width="10rem" -->
+			<!--	items="{ path:'/DDSet', filters: [{path: 'FieldName', operator: 'EQ', value1: 'GV_PERIOD_TO_329'}] }" change="onSelectionChange" app:FieldName='GV_PERIOD_TO_329' class="NovCombo">-->
+			<!--	<core:Item key="{Text}" text="{Text}"/>-->
+			<!--</Select>-->
+	</Toolbar>
+	<l:Splitter orientation="Vertical">
+		<Panel height="100%">
+			<ut:Table id="idProgressTable" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true"
+				showNoData="true" fixedColumnCount="1" visibleRowCountMode="Auto" class="inputColorGrey"></ut:Table>
+			<layoutData>
+				<l:SplitterLayoutData size="40%"/>
+			</layoutData>
+		</Panel>
+		<Panel height="calc(100% - 1.5rem)">
+			<l:Splitter orientation="Horizontal">
+				<Panel id="idProgressChartPanel2" height="100%">
+					<common:ChartContainer id="idProgressChartContainer2" showFullScreen="true" showZoom="false" showPersonalization="false"
+						autoAdjustHeight="true" class="hideChartToolbar sapUiSizeCompact">
+						<common:content>
+							<common:ChartContainerContent>
+								<common:content>
+									<viz:VizFrame id="idPOCPast" uiConfig="{applicationSet:'fiori'}" width="100%" height="100%" vizType='column'
+										class="v-m-legends kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>
+								</common:content>
+							</common:ChartContainerContent>
+						</common:content>
+					</common:ChartContainer>
+					<layoutData>
+						<l:SplitterLayoutData id="idPOCPastChartSplitter" size="50%"/>
+					</layoutData>
+				</Panel>
+				<Panel id="idProgressChartPanel1" height="100%">
+					<common:ChartContainer id="idProgressChartContainer1" showFullScreen="true" showZoom="false" showPersonalization="false"
+						autoAdjustHeight="true" class="hideChartToolbar sapUiSizeCompact">
+						<common:content>
+							<common:ChartContainerContent>
+								<common:content>
+									<viz:VizFrame id="idPOC" uiConfig="{applicationSet:'fiori'}" width="100%" height="100%" vizType='column'
+										class="v-m-legends kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>
+								</common:content>
+							</common:ChartContainerContent>
+						</common:content>
+					</common:ChartContainer>
+					<layoutData>
+						<l:SplitterLayoutData id="idPOCChartSplitter" size="50%"/>
+					</layoutData>
+				</Panel>
+			</l:Splitter>
+		</Panel>
+	</l:Splitter>
+	<!--</Panel>-->
+</mvc:View>

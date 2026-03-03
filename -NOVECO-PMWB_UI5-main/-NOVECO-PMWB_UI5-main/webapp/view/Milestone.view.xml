@@ -1,0 +1,24 @@
+<mvc:View controllerName="com.noveco.pmwb.controller.Milestone"
+xmlns:core="sap.ui.core" 
+xmlns:mvc="sap.ui.core.mvc" 
+xmlns="sap.m" 
+xmlns:ut="sap.ui.table" 
+xmlns:html="http://www.w3.org/1999/xhtml"
+xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+height="100%">
+	<Panel height="100%">
+		<ut:Table id="idTableMilestone" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true" showNoData="true" enableColumnFreeze="true"
+		visibleRowCountMode="Auto" minAutoRowCount="1" fixedColumnCount="2"  showColumnVisibilityMenu="true" alternateRowColors="true" class="lineItems inputColorGrey novDatePicker">
+			<ut:extension>
+				<OverflowToolbar class="NovSmallToolBar" app:persoId="idTableMilestone">
+					<ToolbarSpacer/>
+					<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarPerso" type="XML"/>
+				</OverflowToolbar>
+			</ut:extension>
+			<ut:rowSettingsTemplate >
+				<ut:RowSettings
+					highlight="{=${MlstOnTime} === '@5B@' ? 'Success' : ${MlstOnTime} === '@AG@' ? 'Error' :  'None' }"></ut:RowSettings>
+			</ut:rowSettingsTemplate>
+		</ut:Table>
+	</Panel>
+</mvc:View>

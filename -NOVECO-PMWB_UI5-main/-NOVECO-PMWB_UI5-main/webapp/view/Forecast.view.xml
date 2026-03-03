@@ -1,0 +1,82 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.noveco.pmwb.controller.Forecast" xmlns:core="sap.ui.core"
+	xmlns:custom="com.noveco.pmwb.custom"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:l="sap.ui.layout" xmlns:ut="sap.ui.table" height="100%">
+	<Panel id="idForecastPanel" height="100%">
+		<l:Splitter id="idSplitter" orientation="Vertical">
+			<Panel id="_IDGenPanel1" height="100%" accessibleRole="Region">
+				<ut:TreeTable id="idTableForecast" selectionMode="MultiToggle" selectionBehavior="RowSelector" enableColumnReordering="true" enableColumnFreeze="true"
+					rowHeight="26px" enableBusyIndicator="true" expandFirstLevel="true" rowSelectionChange="onForcastSelect" visibleRowCountMode="Auto"
+					showNoData="true" fixedBottomRowCount="1" fixedColumnCount="4" class="lineItems inputColorGrey novInputBox hideRootSelection" showColumnVisibilityMenu="true">
+					<ut:extension>
+						<OverflowToolbar id="_IDGenOverflowToolbar1" class="NovSmallToolBar" app:persoId="idTableForecast" app:tableId='idTableForecast' enabled="{header>/toolBar/toolBarsActive}">
+							<ToggleButton id="idFilterOn" type="Ghost" text="{i18n>F09}" icon="sap-icon://add-filter" press="onButtonPressed" visible="{header>/toolBar/overheadsFound}"
+								tooltip="{i18n>F09}" class="NovSmallButton"/>
+							<ToggleButton id="idRollUp" type="Ghost" text="{i18n>P31}" icon="sap-icon://group-2" press="onRollUpPressed" tooltip="{i18n>P31}"
+								class="NovSmallButton"/>
+							<Button id="idForecastComments" icon="sap-icon://comment" text="{i18n>P42}" press="onCommentsPress" class="NovSmallButton" type="Ghost"
+								tooltip="{i18n>P42}" app:Name='idFcastComments'/>
+							<Button id="idInsert" icon="sap-icon://add" press="onAddButtonPress" class="NovSmallButton" type="Ghost" visible="{header>/ctrl/edit}"
+								tooltip="Insert Line">
+								<customData>
+									<core:CustomData key="ButtonColor" value="green" writeToDom="true"/>
+								</customData>
+							</Button>
+							<Button id="idUndo" icon="sap-icon://undo" press="onActionBtn" class="NovSmallButton" type="Ghost" visible="{header>/ctrl/edit}" tooltip="Undo Changes"
+								app:Action='UNDO'>
+								<customData>
+									<core:CustomData key="ButtonColor" value="blue" writeToDom="true"/>
+								</customData>
+							</Button>
+							<Button id="idCopy" icon="sap-icon://copy" press="onActionBtn" class="NovSmallButton" type="Ghost" visible="{header>/ctrl/edit}" app:Action='BUDGCOPY'
+								tooltip="Copy Budget to Forecast">
+								<customData>
+									<core:CustomData key="ButtonColor" value="red" writeToDom="true"/>
+								</customData>
+							</Button>
+							<Button id="idRevaluate" text="{textModel>/textPool/W03}" icon="sap-icon://collections-insight" press="onActionBtn" class="NovSmallButton" type="Ghost" visible="{header>/ctrl/edit}" app:Action='RECALC'
+								tooltip="{textModel>/textPool/W04}">
+							</Button>
+							<Button id="_IDGenButton1" icon="sap-icon://puzzle" text="{i18n>P37}" press="onActionBtn" class="NovSmallButton" type="Ghost"
+								visible="{header>/toolBar/detCtcPlanTab}" tooltip="{i18n>P37}" app:Action='DETAIL_CTC'/>
+							<ToolbarSpacer id="_IDGenToolbarSpacerForecast"/>
+							<ToggleButton id="idPOForecast" text="{i18n>labelPurchaseOrders}" icon="sap-icon://sales-order" press="onTogglePurchaseOder" tooltip="{i18n>labelPurchaseOrders}"
+								pressed="true" enabled="{header>/fcastTab/poVisible}"/>
+							<ToolbarSeparator id="_IDGenToolbarSeparator1"/>
+							<Button id="_IDGenButton2" icon="sap-icon://excel-attachment" press="exportToExcel" type="Transparent" app:tableId="idTableForecast"/>
+							<!--<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarPerso" type="XML"/>-->
+							<Button id="idVarianTableForecast" icon="sap-icon://provision" tooltip="{i18n>res-043}" press="onOpenPopover" class="NovSmallButton" type="Transparent"/>
+							<Button id="_IDGenButton3" icon="sap-icon://action-settings" text="{i18n>btnLayout}" press="onPersoButtonPressed" class="NovSmallButton" tooltip="{i18n>labelLayoutSettings}" type="Transparent"/>
+							<Button id="_IDGenButton4" icon="sap-icon://download-from-cloud" text="{i18n>btnDefaultLayout}" press="onPersoRestore" class="NovSmallButton" tooltip="{i18n>labelRestoreLayout}" type="Transparent"/>
+						</OverflowToolbar>
+					</ut:extension>
+					<ut:rowSettingsTemplate>
+						<ut:RowSettings id="_IDGenRowSettings1" highlight="{ExceptionIndicator}"></ut:RowSettings>
+					</ut:rowSettingsTemplate>
+				</ut:TreeTable>
+			</Panel>
+			<!--<Panel height="100%" accessibleRole="Region" visible="true">-->
+			<!--	<ut:TreeTable id="idTablePO" selectionMode="None" selectionBehavior="RowOnly" enableColumnReordering="true" rowHeight="26px" enableColumnFreeze="true"-->
+			<!--		enableBusyIndicator="true" rowSelectionChange="onTableSelect" visibleRowCountMode="Auto" showNoData="true" minAutoRowCount="1"-->
+			<!--		fixedColumnCount="1" showColumnVisibilityMenu="true" class="lineItems inputColorGrey hyperLinkColor" expandFirstLevel="true"-->
+			<!--		fixedBottomRowCount="1">-->
+			<!--		<ut:extension>-->
+			<!--			<OverflowToolbar class="NovSmallToolBar" app:persoId="idTablePO" app:tableId='idTablePO' enabled="{header>/toolBar/toolBarsActive}">-->
+			<!--				<Select id="idCurrency" selectedKey="{i18n>T91}"-->
+			<!--					change="onDDSelectionChange"-->
+			<!--					app:FieldName='GCL_SCREEN->PO_COMMIT_CURR_TYPE' class="NovCombo">-->
+			<!--					<core:Item key="1" text="{i18n>T91}"/>-->
+			<!--					<core:Item key="2" text="{i18n>T92}"/>-->
+			<!--					<core:Item key="3" text="{i18n>T93}"/>-->
+			<!--				</Select>-->
+			<!--				<ToolbarSpacer/>-->
+			<!--				<Button id="idVariantTablePO" icon="sap-icon://provision" tooltip="{i18n>res-043}" press="onOpenPopover" class="NovSmallButton" type="Transparent"/>-->
+			<!--				<Button icon="sap-icon://action-settings" text="{i18n>btnLayout}" press="onPersoButtonPressed" class="NovSmallButton" tooltip="{i18n>labelLayoutSettings}" type="Transparent"/>-->
+			<!--				<Button icon="sap-icon://download-from-cloud" text="{i18n>btnDefaultLayout}" press="onPersoRestore" class="NovSmallButton" tooltip="{i18n>labelRestoreLayout}" type="Transparent"/>-->
+			<!--			</OverflowToolbar>-->
+			<!--		</ut:extension>-->
+			<!--	</ut:TreeTable>-->
+			<!--	<layoutData><l:SplitterLayoutData id="idSplit" size="{=${header>/fcastTab/poPressedState}?'40%':'1%'}"/></layoutData>-->
+			<!--</Panel>-->
+		</l:Splitter>
+	</Panel>
+</mvc:View>

@@ -1,0 +1,9 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<List id="Attachments" items="{path: 'attachments>/'}" noDataText="{i18n>view.Attachments.noAttachments}">
+		<items>
+			<CustomListItem>
+				<Link text="{attachments>FileName}" target="_blank" href="{attachments>FileLink}" wrapping="true" class="crossFndFioriInboxObjectLink"/>
+			</CustomListItem>
+		</items>
+	</List>
+</core:FragmentDefinition>

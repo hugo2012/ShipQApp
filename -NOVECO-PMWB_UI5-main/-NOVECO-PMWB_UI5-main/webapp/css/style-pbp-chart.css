@@ -1,0 +1,186 @@
+/*VIZ*/
+.class1year.sapVizFrame {
+	width: 1406px!important;
+}
+.class2year.sapVizFrame {
+	width: 2751px!important
+}
+.class3year.sapVizFrame {
+	width: 4095px!important;
+}
+.class4year.sapVizFrame {
+	width: 5439px!important;
+}
+
+/*TAB*/
+.class1year.sapMPanel {
+	width: 1447px!important;
+}
+.class2year.sapMPanel {
+	width: 2792px!important;
+}
+.class3year.sapMPanel {
+	width: 4136px!important
+}
+.class4year.sapMPanel {
+	width: 5480px!important;
+}
+
+.popup .popuptext {
+	visibility: hidden;
+    background-color: #e8fbfd;
+    color: #32363a;
+    text-align: center;
+    border-radius: 11px;
+    padding: 0 11px 0 11px;
+    position: absolute;
+    z-index: 1;
+    left: 60px;
+    margin-left: -72px;
+    border-color: #1595a4;
+    border-width: 1px;
+    border-style: solid;
+    font-size: .75rem;
+    border-color: #64999c;
+    border-width: 1px;
+    border-style: solid;
+    bottom: -25px;
+}
+
+.popup .show {
+  visibility: visible;
+  /*-webkit-animation: fadeIn 0.3s;*/
+  /*animation: fadeIn 0.3s;*/
+}
+
+.panelPaddingZero .sapMPanelContent {
+	padding: 0 0 0 65px;
+}
+
+.gridLabels {
+    position: absolute;
+    top: 19px;
+    left: 130px;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.labelHbox> .sapMFlexItem {
+    width: 6rem;
+}
+
+.labelHbox {
+    padding-left: 85px;
+    position: relative;
+    top: 5px;
+}
+
+.rotate45 {
+	transform: rotate(45deg);
+}
+
+.dynDistPanel .sapMPanelContent {
+    padding: 0 0 0 90px;
+}
+
+.rTab {
+	padding-left: 40px;
+}
+
+.dynDistChart {
+	padding-left: 45px;
+	padding-top: 15px;
+}
+
+.rHbox {
+	padding-left: 90px;
+}
+
+
+/*.sapMFlexBox .rHbox {*/
+/*    top: 10px;*/
+/*    position: absolute;*/
+/*}*/
+
+.segmentAction.sapMFlexBox {
+    position: absolute;
+    top: 410px;
+    left: 55px;
+}
+
+.sapUiSliVert.sapUiSli {
+    padding: 0px 39px 0 57px!important;
+}
+
+.sapUiSliStd .sapUiSliGrip {
+    border-radius: 5px;
+}
+
+.rHbox.sapMFlexBox {
+    top: -580px;
+    margin-bottom: -417px;
+    /*right: 10px;*/
+    position: relative;
+}
+
+/*.labelHbox.sapMFlexBox {*/
+/*    top: -590px;*/
+/*    margin-bottom: -19px;*/
+/*    position: relative;*/
+/*}*/
+
+.fixedContainer {
+    position: absolute;
+    top: 0;
+    width: 9.72rem;
+    left: 0px;
+    border-right: #eeeeee;
+    border-style: solid;
+    border-left: none;
+    border-top: none;
+    border-bottom: none;
+    border-width: 1px;
+}
+
+.padLeft7 {
+	padding-left: 7px;
+}
+
+.leftPanel {
+	z-index: 5;
+}
+.leftPanel .sapUiIcon {
+	padding-right: 6px;
+}
+
+.leftPanel .sapMLabel {
+    font-size: .675rem;
+    vertical-align: bottom;
+}
+
+.panelPaddingZero .leftPanel .sapMPanelContent {
+    padding: 25px 0 0 10px!important;
+}
+
+.rHbox .sapUiSliVert .sapUiSliGrip {
+    height: 12px;
+    width: 12px;
+    border-radius: 12px;
+}
+
+.rHbox .sapUiSliVert .sapUiSliHiLi {
+    border-left: unset;
+    border-right: unset;
+    width: 1px;
+    left: 1px;
+}   
+.rHbox .sapUiSliVert .sapUiSliBar, .rHbox .sapUiSliVert .sapUiSliHiLi {
+    border-left: unset;
+    border-right: unset;
+    width: 1px;
+    left: 1px;
+}   
+
+.rHbox .sapUiSliR, .rHbox .sapUiSliL {
+    border-style: unset;
+}

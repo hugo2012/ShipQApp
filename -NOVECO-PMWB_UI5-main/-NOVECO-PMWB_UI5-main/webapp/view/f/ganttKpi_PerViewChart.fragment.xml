@@ -1,0 +1,18 @@
+<core:FragmentDefinition fragmentName="kpiPerViewChart" 
+	xmlns="sap.m" 
+	xmlns:core="sap.ui.core" 
+	xmlns:common="sap.suite.ui.commons"
+	xmlns:viz="sap.viz.ui5.controls"
+	height="100%">
+		<common:ChartContainer id="idPerViewChartContainer" showFullScreen="true" showZoom="false" showPersonalization="false"
+			autoAdjustHeight="true" class="hideChartToolbar sapUiSizeCompact">
+			<common:content>
+				<common:ChartContainerContent>
+					<common:content>
+						<viz:VizFrame id="idPeriodViewGantt" uiConfig="{applicationSet:'fiori'}" height="100%" width="100%" vizType='column'></viz:VizFrame>
+					</common:content>
+				</common:ChartContainerContent>
+			</common:content>
+		</common:ChartContainer>
+</core:FragmentDefinition>
+		

@@ -1,0 +1,96 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" height="100%" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout">
+	<f:Form id="idForm" editable="false" width="900px">
+		<f:layout>
+			<f:ResponsiveGridLayout labelSpanM="5" adjustLabelSpan="false" emptySpanM="0" columnsM="3" singleContainerFullSize="false"/>
+		</f:layout>
+		<f:formContainers class="POForm">
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#SO_KPI/Ordered/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/Ordered', type: '.fnFloat2'}" id="nameText"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/Invoiced/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/Invoiced', type: '.fnFloat2'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/ToInvoice/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/ToInvoice', type: '.fnFloat2'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/CurrProfitVal/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/CurrProfitVal', type: '.fnFloat2'}" id="CurrProfitVal"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/CurrProfitPerc/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/CurrProfitPerc', type: '.fnFloat2'} %" id="CurrProfitPerc"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#SO_KPI/ActPayments/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/ActPayments', type: '.fnFloat2'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/OpenInv/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/OpenInv', type: '.fnFloat2'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/OverdInv/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/OverdInv', type: '.fnFloat2'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/DownpReq/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/DownpReq', type: '.fnFloat2'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/Downp/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/Downp', type: '.fnFloat2'}"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#SO_KPI/OrigOrdValue/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/OrigOrdValue', type: '.fnFloat2'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/Variations/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/Variations', type: '.fnFloat2'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/VarPend/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/VarPend', type: '.fnFloat2'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/OrigProfitVal/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/OrigProfitVal', type: '.fnFloat2'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#SO_KPI/OrigProfitPerc/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/kpi/OrigProfitPerc', type: '.fnFloat2'} %"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+		</f:formContainers>
+	</f:Form>
+</core:FragmentDefinition>

@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:ut="sap.ui.table"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:grid="sap.ui.layout.cssgrid" height="100%" id="idAllocationDetailsFragment">
+	<Dialog title="{/elementDetail/elTitle}" class="sapUiSmallMargin sapUiSizeCompact intervalDialog historyDialog AllocationDetails"
+		contentHeight="65%" contentWidth="80%" draggable="true" resizable="true">
+		<!--stretch="true" -->
+		<endButton>
+			<Button text="OK" type="Emphasized" press=".closeElementDialog"></Button>
+		</endButton>
+		<content>
+				<Toolbar>
+						<ToolbarSpacer/>
+						<Button icon="sap-icon://excel-attachment" press="exportToExcel" type="Transparent" app:tableId="idAllocationTable"/>
+				</Toolbar>
+				<Panel height="calc(100% - 32px)" class="allocationPanel">
+					<ut:Table id="idAllocationTable" selectionMode="None" enableColumnReordering="false" enableBusyIndicator="true" 
+						showNoData="true" fixedColumnCount="5" visibleRowCountMode="Auto" class="tableHdrRow29 tableNoCellMargin subTotal">
+						
+									<ut:rowSettingsTemplate >
+				<ut:RowSettings
+					highlight="{highColor}"></ut:RowSettings>
+				</ut:rowSettingsTemplate>
+					</ut:Table>
+				</Panel>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,73 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.noveco.pmwb.controller.RiskAnalysis"
+	xmlns:common="sap.suite.ui.commons" xmlns:l="sap.ui.layout" xmlns:viz="sap.viz.ui5.controls" xmlns:ut="sap.ui.table"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:html="http://www.w3.org/1999/xhtml" height="100%">
+	<l:Splitter id="mainSplitter" width="100%">
+		<Panel height="100%">
+			<OverflowToolbar class="NovSmallToolBar" enabled="{header>/toolBar/toolBarsActive}" app:tableId='idRiskTable'>
+				<ToggleButton id="idProfitBtn" type="Ghost" icon="sap-icon://bar-chart" text="{i18n>labelProfitBased}" press="onToggle"
+					class="NovSmallButton" pressed='{/pressed}'/>
+				<ToggleButton id="idBudgetBtn" type="Ghost" icon="sap-icon://along-stacked-chart" text="{i18n>labelBudgetBased}" press="onToggle"
+					class="NovSmallButton" pressed="{=${/pressed}?false:true}"/>
+				<ToolbarSpacer/>
+				<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarPerso" type="XML"/>
+			</OverflowToolbar>
+			<Panel height="calc(100% - 30px)">
+				<l:Splitter orientation="Vertical">
+					<ut:TreeTable id="idRiskTable" selectionMode="None" enableColumnReordering="true" rowHeight="28px" enableBusyIndicator="true"
+						enableColumnFreeze="true" minAutoRowCount="2" showNoData="true" visibleRowCountMode="Auto" fixedColumnCount="3" fixedBottomRowCount="1"
+						class="risk" showColumnVisibilityMenu="true" expandFirstLevel="true">
+						<ut:layoutData>
+							<l:SplitterLayoutData size="40%"/>
+						</ut:layoutData>
+					</ut:TreeTable>
+					<!--<Panel height="100%">-->
+						<ut:Table id="idScenarioTable" selectionMode="None" enableColumnReordering="true" enableBusyIndicator="true" minAutoRowCount="1" showColumnVisibilityMenu="true"
+						rowHeight="26px"
+							showNoData="true" visibleRowCountMode="Auto" fixedColumnCount="1" class="inputColorGrey"></ut:Table>
+						<!--<layoutData>-->
+						<!--	<l:SplitterLayoutData size="30%"/>-->
+						<!--</layoutData>-->
+					<!--</Panel>-->
+					<ut:Table id="idScenarioKpiTable" selectionMode="None" enableColumnReordering="true" enableBusyIndicator="true" showColumnVisibilityMenu="true"
+						minAutoRowCount="1" visibleRowCountMode="Auto" rowHeight="26px"
+						showNoData="true" fixedColumnCount="1" class="inputColorGrey"></ut:Table>
+				</l:Splitter>
+			</Panel>
+		</Panel>
+		<Panel height="100%">
+			<l:Splitter orientation="Vertical">
+				<Panel id="idRiskChartPanel1" height="100%">
+					<common:ChartContainer id="idRiskChartContainer1" showFullScreen="true" showZoom="false" showPersonalization="false" autoAdjustHeight="true"
+						class="hideChartToolbar sapUiSizeCompact">
+						<common:content>
+							<common:ChartContainerContent>
+								<common:content>
+									<viz:VizFrame id="id10" uiConfig="{applicationSet:'fiori'}" width="100%" class="v-m-legends kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>
+								</common:content>
+							</common:ChartContainerContent>
+						</common:content>
+					</common:ChartContainer>
+				</Panel>
+				<Panel id="idRiskChartPanel2" height="100%">
+					<common:ChartContainer id="idRiskChartContainer2" showFullScreen="true" showZoom="false" showPersonalization="false" autoAdjustHeight="true"
+						class="hideChartToolbar sapUiSizeCompact">
+						<common:content>
+							<common:ChartContainerContent>
+								<common:content>
+									<viz:VizFrame id="id20" uiConfig="{applicationSet:'fiori'}" width="100%" vizType='column'
+										class="v-m-legends kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>
+								</common:content>
+							</common:ChartContainerContent>
+						</common:content>
+					</common:ChartContainer>
+				</Panel>
+			</l:Splitter>
+			<!--<viz:VizFrame id="id10" uiConfig="{applicationSet:'fiori'}" height="calc(50% - .7rem)" width="100%"-->
+			<!--	class="v-m-legends kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>-->
+			<!--<viz:VizFrame id="id20" uiConfig="{applicationSet:'fiori'}" height="calc(50% - .7rem)" width="100%" vizType='column'-->
+			<!--	class="v-m-legends kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>-->
+			<layoutData><l:SplitterLayoutData size="30%"/></layoutData>
+		</Panel>
+	</l:Splitter>
+</mvc:View>

@@ -1,0 +1,275 @@
+<core:FragmentDefinition 
+	xmlns="sap.gantt.simple" 
+	xmlns:core="sap.ui.core"
+	xmlns:shapes="sap.gantt.simple.shapes"
+	xmlns:cust="com.noveco.pmwb.utils"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<!--<legendContainer>-->
+		<LegendContainer height="400px" width="300px">
+			<ListLegend title="List Legend">
+				<ListLegendItem legendName="project1">
+					<shapes:Task title="{i18n>PD}" color="sapUiLegend11" type="SummaryExpanded"/>
+				</ListLegendItem>
+				<ListLegendItem legendName="project1">
+					<shapes:Task title="{i18n>PR}" color="sapUiLegend1" type="SummaryExpanded"/>
+				</ListLegendItem>
+				<ListLegendItem legendName="project1">
+					<shapes:Task title="{i18n>NP}" color="sapUiLegend7" type="SummaryExpanded"/>
+				</ListLegendItem>
+				<ListLegendItem legendName="project1">
+					<BaseRectangle fill="#4dc59d" title="{i18n>NV}" rx="4" ry="4"/>
+				</ListLegendItem>
+				<ListLegendItem legendName="project1">
+					<BaseRectangle title="{i18n>NV_Crit}" fill="#FFB1B2" rx="4" ry="4"/>
+				</ListLegendItem>
+				<ListLegendItem legendName="project1">
+					<BaseRectangle title="{i18n>OR}" fill="#6eaede" rx="4" ry="4"/>
+				</ListLegendItem>
+				<ListLegendItem legendName="project1">
+					<BaseRectangle title="Actual Duration" fill="#174a9c" />
+				</ListLegendItem>
+				<ListLegendItem legendName="project1">
+					<legendShapeGroup>
+						<LegendShapeGroup orientation="Horizontal" title="{i18n>MLS}">
+							<shapes>
+								<BaseImage height="16" width="16" src="sap-icon://extra/icon-main-milestone" fill="#1a4e80"/>
+							</shapes>
+						</LegendShapeGroup>
+					</legendShapeGroup>
+				</ListLegendItem>
+				<ListLegendItem legendName="project1">
+					<legendShapeGroup>
+						<LegendShapeGroup orientation="Horizontal" title="{i18n>g_text_poc_act_m}">
+							<shapes>
+								<!--<BaseCursor height="0" pointHeight="10" fill="@sapUiChartPaletteSequentialHue1Dark1"/>-->
+								<BaseImage height="16" width="16" src="sap-icon://down" fill="sapUiChartPaletteSequentialHue1Dark1"/>
+							</shapes>
+						</LegendShapeGroup>
+					</legendShapeGroup>
+				</ListLegendItem>
+
+				<ListLegendItem legendName="project1">
+					<legendShapeGroup>
+						<LegendShapeGroup orientation="Horizontal" title="Progress">
+							<shapes>
+								<BaseImage height="16" width="16" src="sap-icon://up" fill="#9c6100"/>
+							</shapes>
+						</LegendShapeGroup>
+					</legendShapeGroup>
+				</ListLegendItem>
+				
+				<ListLegendItem legendName="project1">
+					<BaseRectangle title="Earliest Start" height="2" fill="#fb41be"/>
+				</ListLegendItem>
+				
+				<ListLegendItem legendName="project1">
+					<BaseRectangle title="Latest Start" height="2" fill="#0081de"/>
+				</ListLegendItem>
+				
+				
+				<!--<ListLegendItem legendName="project1">-->
+				<!--	<BaseRectangle title="{i18n>NA}" fill="sapUiChartPaletteSequentialHue3Light3" rx="4" ry="4"/>-->
+				<!--</ListLegendItem>-->
+				
+				
+				<!--<ListLegendItem legendName="project1">-->
+				<!--	<shapes:Task title="Task in project 1" color="sapUiLegend18" type="Normal"/>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<shapes:Task title="Project 2" color="sapUiLegend15" type="SummaryExpanded"/>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<shapes:Task title="Task in project 2" color="sapUiLegend15" type="Normal"/>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<shapes:Task title="Error task" color="sapUiLegend15" type="Error"/>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Horizontal" title="Horizontal Diamond">-->
+				<!--			<shapes>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="16" width="4"/>-->
+				<!--				<BaseDiamond fill="black" height="16" width="8" stroke="black" tooltip="ABCDS"/>-->
+				<!--				<BaseRectangle fill="#0000FF" height="16" width="4"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Vertical" title="Vertical Diamond">-->
+				<!--			<shapes>-->
+				<!--				<BaseDiamond fill="black" height="8" width="16" stroke="black" tooltip="ABCDS"/>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="4" width="16"/>-->
+				<!--				<BaseRectangle fill="#FF0000" height="4" width="16"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Vertical" title="Single Shape">-->
+				<!--			<shapes>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="16" width="16"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Overlap" title="Overlap Rectangle">-->
+				<!--			<shapes>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="16" width="16"/>-->
+				<!--				<BaseRectangle fill="#FF0000" height="12" width="12"/>-->
+				<!--				<BaseRectangle fill="sapUiLegend18" height="8" width="8"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Horizontal" title="Horizontal Chevron">-->
+				<!--			<shapes>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="16" width="4"/>-->
+				<!--				<BaseChevron fill="black" height="16" width="8" stroke="black" tooltip="ABCDS"/>-->
+				<!--				<BaseRectangle fill="#0000FF" height="16" width="4"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Vertical" title="Vertical Chevron">-->
+				<!--			<shapes>-->
+				<!--				<BaseChevron fill="black" height="8" width="16" stroke="black" tooltip="ABCDS"/>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="4" width="16"/>-->
+				<!--				<BaseRectangle fill="#FF0000" height="4" width="16"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Horizontal" title="Horizontal Cursor">-->
+				<!--			<shapes>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="16" width="4"/>-->
+				<!--				<BaseCursor fill="black" length="8" width="12" pointHeight="4" stroke="black" tooltip="ABCDS"/>-->
+				<!--				<BaseRectangle fill="#FF0000" height="16" width="4"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Vertical" title="Vertical Cursor">-->
+				<!--			<shapes>-->
+				<!--				<BaseCursor fill="black" length="10" width="5" pointHeight="5" stroke="black" tooltip="ABCDS"/>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="4" width="16"/>-->
+				<!--				<BaseRectangle fill="#FF0000" height="4" width="16"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Horizontal" title="Horizontal Line">-->
+				<!--			<shapes>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="16" width="8"/>-->
+				<!--				<BaseLine x1="9" x2="9" y1="0" y2="16" stroke="black" strokeWidth="2" tooltip="ABCDS"/>-->
+				<!--				<BaseRectangle fill="#FF0000" height="16" width="8"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Vertical" title="Vertical Line">-->
+				<!--			<shapes>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="4" width="16"/>-->
+				<!--				<BaseLine x1="0" x2="16" y1="5" y2="5" stroke="black" strokeWidth="2" tooltip="ABCDS"/>-->
+				<!--				<BaseRectangle fill="#FF0000" height="4" width="16"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Horizontal" title="Horizontal Image">-->
+				<!--			<shapes>-->
+				<!--				<BaseImage height="16" width="8" src="test-resources/sap/gantt/demokit/sample/GanttChart2Legend/img.png"/>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="16" width="4"/>-->
+				<!--				<BaseRectangle fill="#FF0000" height="16" width="4"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Vertical" title="Vertical Image">-->
+				<!--			<shapes>-->
+				<!--				<BaseImage height="8" width="16" src="test-resources/sap/gantt/demokit/sample/GanttChart2Legend/img.png"/>-->
+				<!--				<BaseRectangle fill="#BAC1C4" height="4" width="16"/>-->
+				<!--				<BaseRectangle fill="#FF0000" height="4" width="16"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Vertical" title="Path">-->
+				<!--			<shapes>-->
+				<!--				<BasePath d="M12 0 l3 5.25-3 5.25h-6l-3-5.25 3-5.25z" fill="#FF0000"/>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Vertical" title="Multiple Group 1">-->
+				<!--			<shapes>-->
+				<!--				<BaseRectangle fill="green" height="8" width="16"/>-->
+				<!--				<BaseRectangle fill="yellow" height="8" width="16"/>-->
+				<!--				<LegendShapeGroup orientation="Horizontal">-->
+				<!--					<shapes>-->
+				<!--						<BaseRectangle fill="#FF0000" height="16" width="8"/>-->
+				<!--					</shapes>-->
+				<!--				</LegendShapeGroup>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Horizontal" title="Multiple Group 2">-->
+				<!--			<shapes>-->
+				<!--				<BaseRectangle fill="green" height="16" width="8"/>-->
+				<!--				<BaseRectangle fill="yellow" height="16" width="8"/>-->
+				<!--				<LegendShapeGroup orientation="Vertical">-->
+				<!--					<shapes>-->
+				<!--						<BaseRectangle fill="#FF0000" height="8" width="16"/>-->
+				<!--					</shapes>-->
+				<!--				</LegendShapeGroup>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+				<!--<ListLegendItem legendName="project2">-->
+				<!--	<legendShapeGroup>-->
+				<!--		<LegendShapeGroup orientation="Vertical" title="Multiple Group 3">-->
+				<!--			<shapes>-->
+				<!--				<BaseRectangle fill="green" height="8" width="16"/>-->
+				<!--				<BaseRectangle fill="yellow" height="8" width="16"/>-->
+				<!--				<LegendShapeGroup orientation="Vertical">-->
+				<!--					<shapes>-->
+				<!--						<BaseRectangle fill="#FF0000" height="8" width="8"/>-->
+				<!--						<BaseRectangle fill="#0000FF" height="8" width="8"/>-->
+				<!--					</shapes>-->
+				<!--				</LegendShapeGroup>-->
+				<!--			</shapes>-->
+				<!--		</LegendShapeGroup>-->
+				<!--	</legendShapeGroup>-->
+				<!--</ListLegendItem>-->
+			</ListLegend>
+		</LegendContainer>
+	<!--</legendContainer>-->
+</core:FragmentDefinition>

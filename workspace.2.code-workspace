@@ -1,0 +1,14 @@
+{
+    "folders": [
+        {
+            "path": "VCM_MNTRS1"
+        },
+        {
+            "name": "SD_S_SAOV",
+            "path": "SD_S_SAOV"
+        }
+    ],
+    "settings": {
+        "SAP HANA Database Explorer.ShowXsAdvancedConnections": true
+    }
+}

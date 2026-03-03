@@ -1,0 +1,10 @@
+{
+    "folders": [
+        {
+            "path": "scm_shipq"
+        }
+    ],
+    "settings": {
+        "SAP HANA Database Explorer.ShowXsAdvancedConnections": true
+    }
+}

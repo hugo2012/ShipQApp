@@ -1,0 +1,226 @@
+<mvc:View id="viewGanttChart" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc"
+	controllerName="com.noveco.pmwb.controller.projectGanttChart" height="100%" width="100%" 
+	xmlns="sap.gantt.simple"  
+	xmlns:l="sap.ui.layout"
+	xmlns:axistime="sap.gantt.axistime" 
+	xmlns:config="sap.gantt.config" 
+	xmlns:m="sap.m" 
+	xmlns:table="sap.ui.table"
+	xmlns:shapes="sap.gantt.simple.shapes" 
+	xmlns:cal="sap.gantt.def.cal" 
+	xmlns:cust="com.noveco.pmwb.utils"
+	xmlns:custom="com.noveco.pmwb.custom"
+	xmlns:gnt="sap.gantt"
+	xmlns:def="sap.gantt.def"
+    xmlns:pattern="sap.gantt.def.pattern"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+
+	<mvc:XMLView id="_IDGenXMLView" viewName="com.noveco.pmwb.view.f.svgPattern" type="XML" />
+
+	<m:Page id="idGanttChart" showHeader="false" visible="true">
+		<l:Splitter id="idGanttSplitter" height="100%" width="100%" orientation="Vertical">
+			<GanttChartContainer id="ganttContainer" class="sapUiSizeCompact " width="100%" enableCursorLine="true" enableStatusBar="true">
+				<toolbar>
+					<ContainerToolbar id="ganttToolbar" stepCountOfSlider="5" showDisplayTypeButton="true" showLegendButton="true">
+						<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarGanttProject" type="XML"/>
+						<legendContainer>
+							<core:Fragment fragmentName="com.noveco.pmwb.view.f.legentGanttProject" type="XML"/>
+						</legendContainer>
+					</ContainerToolbar>
+				</toolbar>
+				<custom:GanttChartWithTable id="GanttProject" shapeDrop=".fnShapeDrop" shapeResize=".fnShapeResize" shapeConnect=".fnShapeConnect"
+					adhocLineLayer="Bottom" enableChartDeltaAreaHighlight="true" deltaLineLayer="Bottom"
+					enableAdhocLine="{header>/ganttSettings/milestonesVisible}" shapeContextMenu=".fnShapeContextMenu" shapeOverRelationship="false"
+					shapeSelectionMode="Single" width="100%" dragOrientation="Horizontal" ghostAlignment="None" showShapeTimeOnDrag="true"
+					class="sapUiSizeCompact" shapeSelectionSettings="{ color: '#ff3b3b', strokeWidth: '1', strokeDasharray: '5,1'}">
+					<custom:axisTimeStrategy>
+						<axistime:StepwiseZoomStrategy id="zoomStrategy" zoomLevels="5">
+							<axistime:totalHorizon>
+							</axistime:totalHorizon>
+							<axistime:visibleHorizon>
+							</axistime:visibleHorizon>
+						</axistime:StepwiseZoomStrategy>
+					</custom:axisTimeStrategy>
+					<custom:table>
+						<table:TreeTable id="GanttProjectTable" selectionMode="Single" selectionBehavior="RowOnly" visibleRowCountMode="Auto" minAutoRowCount="10"
+							showColumnVisibilityMenu="true" enableColumnReordering="true" rowSelectionChange="onGanttRowSelectionChange" fixedColumnCount="1"
+							class="editNoBorder" rows="{ path: '/rows', parameters: { arrayNames: ['nodes'], numberOfExpandedLevels: 2 } }">
+							<table:rowSettingsTemplate>
+								<GanttRowSettings id="ganttRowSettingGantt" rowId="{Objnr}" relationships="{path:'/Relations', templateShareable: true}"
+									shapes1="{path: 'mainBody', templateShareable: false }" shapes2="{path: 'mainBody', templateShareable: false }"
+									shapes3="{path: 'mainBody', templateShareable: false }" shapes4="{path: 'mainBody', templateShareable: false }" 
+									shapes5="{path: 'mainBody', templateShareable: false }"
+									highlight="{parts: [{path:'Objnr'},{ path: '/treeRequirements'}], formatter: '.highlight'}">
+									<shapes1>
+										<BaseConditionalShape id="_ID_MainShapes" activeShape="{= ${Type} === 'PD' || ${Type} === 'PR' || ${Type} === 'NP' ? 1 : ${Type} !== 'ML' ? 0 : 2 }" draggable="false"
+											selectable="false" resizable="false" hoverable="false">
+											<shapes>
+												<BaseGroup id="_ID_RectangleTypeShapes">
+													<shapes>
+
+
+
+														<BaseRectangle id="_IdChildndrenHighlight" shapeId="{Objnr}" time="{path: 'StartDate', formatter: '.chartUtil.fnTimeConverter'}"
+														endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" opacity="1" height="24"
+														fillOpacity="0" strokeOpacity="{highlighted}"
+														stroke="#87033a" strokeWidth="2" strokeDasharray="5,2"
+														/>
+
+
+
+
+														<BaseRectangle id="_ID_NetActShape" time="{path: 'StartDate', formatter: '.chartUtil.fnTimeConverter'}"
+															endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" height="12"
+															fill="{ parts: [{path: '' }, { path:'header>/ganttSettings/criticalPath'}],formatter:'.fnNetColor'}"
+															rx="4" ry="4"
+															stroke="{ parts: [{ path: '' }] , formatter: '.chartUtil.fnConstraintsBorder' }"
+															strokeWidth="2"/>
+														<BaseRectangle id="_ID_ShapePatternFinConf" time="{path: 'StartDate', formatter: '.chartUtil.fnTimeConverter'}"
+															endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" height="12"
+															visible="{FinConf}"
+															fill="{= ${header>/ctrl/defaultApp} 
+    															? 'url(#application-noveco_pmwb_fiori-display-component---projectGantt--_IDGenXMLView--crossedStripes)' 
+    															: 'url(#application-noveco_pmwb_fiori-gantt_app-component---projectGantt--_IDGenXMLView--crossedStripes)' }"
+															/>
+														<BaseRectangle id="_ID_ShapePatternPartConf" time="{path: 'StartDate', formatter: '.chartUtil.fnTimeConverter'}"
+															endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" height="12"
+															visible="{PartConf}"
+															fill="{= ${header>/ctrl/defaultApp} 
+    															? 'url(#application-noveco_pmwb_fiori-display-component---projectGantt--_IDGenXMLView--forwardStripes)' 
+    															: 'url(#application-noveco_pmwb_fiori-gantt_app-component---projectGantt--_IDGenXMLView--forwardStripes)' }"
+															/>
+														<BaseRectangle id="_IDGenBaseRectangle2" shapeId="duration" time="{path: 'DurationStart', formatter: '.chartUtil.fnTimeConverter'}"
+															opacity="{=${header>/ganttSettings/durationVisible}?1:0}" endTime="{path: 'DurationFinish', formatter: '.chartUtil.fnTimeConverter'}" rx="4"
+															ry="4" height="5" fill="#a3daf3"/>
+														<BaseRectangle id="_IDGenBaseRectangle3" time="{path: 'EarlyStartDate', formatter: '.chartUtil.fnTimeConverter'}" yBias="-10"
+															fillOpacity="{=${header>/ganttSettings/earliestDatesVisible}?1:0}"
+															endTime="{path: 'EarlyFinishDate', formatter: '.chartUtil.fnTimeConverter'}" height="2" fill="#fb41be"/>
+														<BaseRectangle id="_IDGenBaseRectangle4" time="{path: 'LatestStartDate', formatter: '.chartUtil.fnTimeConverter'}" yBias="10"
+															fillOpacity="{=${header>/ganttSettings/latestDatesVisible}?1:0}"
+															endTime="{path: 'LatestFinishDate', formatter: '.chartUtil.fnTimeConverter'}" height="2" fill="#0081de"/>
+														<BaseText id="_IDGenBaseText1" time="{ parts: [ {path: 'StartDate'}, {path: 'FinishDate'} ], formatter: '.chartUtil.fnTextTimeConverter'}"
+															endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" text="{path: 'Utilization',formatter: '.chartUtil.fnAllocatedText'}"
+															yBias="-1" textAnchor="middle" fill="{= (${Type} === 'PD') ? '@sapUiChartPaletteSemanticBadLight3':'#000'}" class="fontOutline"/>
+													</shapes>
+												</BaseGroup>
+												<BaseGroup id="_ID_TaskTypeShapes">
+													<shapes>
+														<BaseRectangle id="_IDGenBaseRectangle5" shapeId="duration" time="{path: 'DurationStart', formatter: '.chartUtil.fnTimeConverter'}" 
+															opacity="{=${header>/ganttSettings/durationVisible}?1:0}" endTime="{path: 'DurationFinish', formatter: '.chartUtil.fnTimeConverter'}"
+															height="8" fill="#a3daf3"/>
+														<shapes:Task id="_IDGenTask1" time="{path: 'StartDate', formatter: '.chartUtil.fnTimeConverter'}"
+															endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" color="{path: '', formatter: '.chartUtil.fnProjTreeColor'}"
+															type="SummaryExpanded" height="18"/>
+
+														<BaseText id="_IDGenBaseText2" time="{ parts: [ {path: 'StartDate'}, {path: 'FinishDate'} ], formatter: '.chartUtil.fnTextTimeConverter'}"
+															endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" text="{path: 'Utilization',formatter: '.chartUtil.fnAllocatedText'}"
+															yBias="-1" textAnchor="middle" fill="{= (${Type} === 'PD') ? '@sapUiChartPaletteSemanticBadLight3':'#000'}" class="fontOutline"/>
+													</shapes>
+												</BaseGroup>
+											</shapes>
+										</BaseConditionalShape>
+									</shapes1>
+									<shapes2>
+										<BaseGroup id="_IDGenBaseGroup3" shapeId="{Objnr}-shape2" selectable="false" resizable="false" draggable="false">
+											<shapes>
+												<BaseText id="_IDGenBaseText3" time="{path: 'FinishDate' , formatter: '.fnTimeConverter'}" endTime="{path: 'FinishDate', formatter: '.fnTimeConverter'}"
+													text="{elementText}" yBias="-1" textAnchor="start" xBias="20" class="fontOutline"/>
+												<cust:CustomShape id="_IDGenCustomShape1" time="{path: 'progressFinish', formatter: '.fnTimeConverter'}"
+													endTime="{path: 'progressFinish', formatter: '.fnTimeConverter'}" 
+													fill="{= ${header>/ganttSettings/pocVisible} ?'@sapUiChartPaletteSequentialHue1Dark1':'#0000'}"
+													fillOpacity="{= ${header>/ganttSettings/pocVisible} ?1:0}"/>
+												<cust:CustomShape id="_IDGenCustomShape2" time="{path: 'progressPlanFinish', formatter: '.fnTimeConverter'}" 
+													endTime="{path: 'progressPlanFinish', formatter: '.fnTimeConverter'}" fill="{= ${header>/ganttSettings/pocVisible} ?'#9c6100':'#0000'}"
+													fillOpacity="{= ${header>/ganttSettings/pocVisible} ?1:0}"/>
+												<BaseText id="_IDGenBaseText4" time="{path: 'progressFinish' , formatter: '.fnTimeConverter'}" fontSize="12"
+													fill="{= ${header>/ganttSettings/pocVisible} ?'#000':'#0000'}" visible="{header>/ganttSettings/pocVisible}" yBias="9"
+													endTime="{path: 'progressFinish', formatter: '.fnTimeConverter'}" text="{progressTitle}%" textAnchor="middle" 
+													class="{= ${header>/ganttSettings/pocVisible} ?'fontOutline':''}"/>
+												<BaseText id="_IDGenBaseText5" time="{path: 'progressPlanFinish' , formatter: '.fnTimeConverter'}" fontSize="12"
+													fill="{= ${header>/ganttSettings/pocVisible} ?'#000':'#0000'}" visible="{header>/ganttSettings/pocVisible}"
+													endTime="{path: 'progressPlanFinish', formatter: '.fnTimeConverter'}" text="{progressPlanTitle}%" textAnchor="middle" yBias="9"
+													class="{= ${header>/ganttSettings/pocVisible} ?'fontOutline':''}"/>
+												<BaseImage id="_IDGenBaseImage1" time="{path: 'StartDate' , formatter: '.fnTimeConverter'}" src="{path: 'Warning', formatter: '.fnWarning'}" fill="#ffbf00"
+													height="17" width="17" endTime="{path: 'StartDate', formatter: '.fnTimeConverter'}"
+													xBias="{path: 'AllocationType', formatter: '.fnWarningXBias'}"/>
+												<BaseDiamond id="_IDGenBaseDiamond1" time="{path: 'MilestoneDate'}"
+													fillOpacity="{= ${MlstCompl}===1 ? ${header>/ganttSettings/milestonesVisible} ? ${MilestoneDate} ? 1 : 0 : 0: 0}" rowYCenter="10"
+													endTime="{path: 'MilestoneDate'}" fill="#5eff8c"/>
+												<BaseImage id="_IDGenBaseImage2" time="{path: 'MilestoneDate'}" src="sap-icon://extra/icon-main-milestone"
+													fill="{ parts:[{path:'header>/ganttSettings/milestonesVisible'},{path:'MlstOnTime'}],formatter:'.chartUtil.fnMilestoneFill'}"
+													tooltip="{ parts: [ {path: 'Objnr'}] , formatter: '.fnMilestonesTooltip'}" visible="{= ${header>/ganttSettings/milestonesVisible} ? ${MilestoneDate} ? true : false : false}"
+													endTime="{path: 'MilestoneDate'}" yBias="-1" xBias="-10"/>
+												<BaseText id="_IDGenBaseText6" time="{path: 'MilestoneDate'}" fontSize="12"
+													fill="{= ${header>/ganttSettings/milestonesVisible} ?'#000':'#0000'}" visible="{= ${header>/ganttSettings/milestonesVisible} ? ${MilestoneDate} ? true : false : false}"
+													endTime="{path: 'MilestoneDate'}" text="{MilestoneDesc} (POC:{MilestonePOC}%)" yBias="0" textAnchor="start"
+													xBias="15" class="{= ${header>/ganttSettings/milestonesVisible} ?'fontOutline':''}"/>
+											</shapes>
+										</BaseGroup>
+									</shapes2>
+									<shapes3>
+										<BaseImage id="_IDGenBaseImage3" shapeId="{Objnr}-resource" time="{path: 'StartDate' , formatter: '.fnTimeConverter'}" selectable="true" resizable="false"
+													draggable="false" src="{path: 'AllocationType', formatter: '.fnAllocations'}" fill="{resAllocOAWarning}" class="sapMPointer"
+													endTime="{path: 'StartDate', formatter: '.fnTimeConverter'}" xBias="-50"/>
+									</shapes3>
+									<shapes4>
+										<BaseImage id="_IDGenBaseImage4" shapeId="{Objnr}-capacity" time="{path: 'StartDate' , formatter: '.fnTimeConverter'}" selectable="true" resizable="false"
+													draggable="false" src="{path: 'AllocationType', formatter: '.fnAllocationsCap'}" fill="{capAllocOAWarning}" class="sapMPointer" yBias="-3"
+													endTime="{path: 'StartDate', formatter: '.fnTimeConverter'}" xBias="{path: 'AllocationType', formatter: '.fnCapXBias'}"/>
+									</shapes4>
+									<shapes5>
+										<BaseRectangle id="_IDGenBaseRectangle6" shapeId="{Objnr}" time="{path: 'StartDate', formatter: '.chartUtil.fnTimeConverter'}"
+											endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" opacity="0" height="24"
+											connectable="{parts: [{path: 'header>/ctrl/edit'} , {path: ''}],formatter: '.fnConnectable'}"
+											draggable="{parts: [{path: 'header>/ctrl/edit'} , {path: ''}],formatter: '.chartUtil.fnEditable'}" selectable="true"
+											resizable="{parts: [{path: 'header>/ctrl/edit'} , {path: ''}],formatter: '.chartUtil.fnResizable'}" hoverable="true"
+											tooltip="{ parts: [ { path: 'Title' }, {path: 'StartDate' } , {path: 'FinishDate' },{ path: 'Einsa' }, {path: 'Einse' } , {path: 'Ntanf' }, {path: 'Ntend' } ] , formatter: '.chartUtil.fnToolTip' }"/>
+									</shapes5>
+									<calendars>
+										<BaseCalendar id="_IDGenBaseCalendar1" calendarName="Holidays"/>
+										<BaseCalendar id="_IDGenBaseCalendar2" calendarName="Holidays1"/>
+									</calendars>
+									<relationships>
+										<Relationship id="_IDGenRelationship1" shapeId="{Objnr}-{Destination}" predecessor="{Source}" successor="{Destination}" type="{Relation}" tooltip="{Relation}"
+											selectable="true" stroke="{=${LockedInterval}?'#b84242':'#000'}" visible="{header>/ganttSettings/relationsVisible}" lShapeForTypeFS="false"
+											lShapeForTypeSF="false" enableCurvedEdge="true"/>
+									</relationships>
+								</GanttRowSettings>
+							</table:rowSettingsTemplate>
+							<table:extension>
+								<m:OverflowToolbar id="_IDGenOverflowToolbar1Gantt">
+									<m:content>
+									</m:content>
+								</m:OverflowToolbar>
+							</table:extension>
+						</table:TreeTable>
+					</custom:table>
+					<!--<simpleAdhocLines>-->
+					<!--	<AdhocLine markerType="Diamond" markerPopoverDelay="500" stroke="#5ad6f23"-->
+					<!--		strokeDasharray="4, 8" timeStamp="{Tedat}" markerPress="fnHandleMarker1Press" markerMouseEnter="fnHandleMarkerMouseEnter"/>-->
+					<!--</simpleAdhocLines>-->
+					<custom:calendarDef>
+						<cal:CalendarDefs id="_IDGenCalendarDefs1">
+							<cal:defs1>
+								<cal:Calendar id="idHolidaysGantt" key="Holidays" backgroundColor="#f5f5f5" timeIntervals="{path:'/calendar', templateShareable: true}" >
+									<cal:TimeInterval id="_IDGenTimeInterval1" startTime="{path: 'Start'}" endTime="{path: 'Finish'}" />
+								</cal:Calendar>
+							</cal:defs1>
+							<!-- <cal:defs1>
+								<cal:Calendar id="idHolidays1" key="Holidays1" backgroundColor="#f5f5f5" timeIntervals="{path:'/calendar1', templateShareable: true}" >
+									<cal:TimeInterval id="_IDGenTimeInterval2" startTime="{path: 'Start'}" endTime="{path: 'Finish'}" />
+								</cal:Calendar>
+							</cal:defs1> -->
+						</cal:CalendarDefs>
+					</custom:calendarDef>
+				</custom:GanttChartWithTable>
+				<!--<core:Fragment fragmentName="com.noveco.pmwb.view.f.ganttResourcesViewChart" type="XML"/>-->
+			</GanttChartContainer>
+			<m:Panel id="idGanttPeriodView" height="100%" visible="true" class="NovPanel">
+				<mvc:XMLView id="idGanttXMLView" viewName="com.noveco.pmwb.view.ganttPeriodViewChart" height="100%"/>
+				<m:layoutData>
+					<l:SplitterLayoutData id="idGanttPeriodViewSplitter" size="30%"/>
+				</m:layoutData>
+			</m:Panel>
+		</l:Splitter>
+	</m:Page>
+</mvc:View>

@@ -1,0 +1,210 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+<edmx:DataServices m:DataServiceVersion="2.0">
+<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="RB1M.SD_PRINTOUT_DATA2MAIL_SRV" xml:lang="en" sap:schema-version="1">
+<Annotation xmlns="http://docs.oasis-open.org/odata/ns/edm" Term="Core.SchemaVersion" String="1.0.0"/>
+<EntityType Name="FreightOrder" sap:content-version="1">
+<Key>
+<PropertyRef Name="FreightOrderDocument"/>
+</Key>
+<Property Name="FreightOrderDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false"/>
+<Property Name="DirectInvoice" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="ProcessStatus" Type="Edm.String" MaxLength="80" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="ExcelExport" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="MergeOption" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="FreightOrderUnit" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="CODocument" Type="Edm.String" MaxLength="10" sap:unicode="false"/>
+<Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="CreatedBy" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Date" Type="Edm.DateTimeOffset" Precision="0" sap:unicode="false" sap:label="Time Stamp" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Carrier" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="ShiptoParty" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="LifeCycle" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="OrgUnitGroup" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="OrgUnit" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="FreightOrderType" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="PlanningStatus" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<NavigationProperty Name="FO2CONav" Relationship="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FO2CO" FromRole="FromRole_FO2CO" ToRole="ToRole_FO2CO"/>
+<NavigationProperty Name="FO2TextNav" Relationship="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FO2Text" FromRole="FromRole_FO2Text" ToRole="ToRole_FO2Text"/>
+<NavigationProperty Name="FO2EmailNav" Relationship="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FO2Email" FromRole="FromRole_FO2Email" ToRole="ToRole_FO2Email"/>
+<NavigationProperty Name="FO2OutputNav" Relationship="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FO2Output" FromRole="FromRole_FO2Output" ToRole="ToRole_FO2Output"/>
+</EntityType>
+<EntityType Name="Output" sap:content-version="1">
+<Key>
+<PropertyRef Name="FreightOrderDocument"/>
+<PropertyRef Name="Carrier"/>
+</Key>
+<Property Name="FreightOrderDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false"/>
+<Property Name="Carrier" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="CODocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Document" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+<Property Name="Application" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+<Property Name="MessageType" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+<Property Name="Language" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+<Property Name="Description" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+<Property Name="ProgramName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+<Property Name="FormName" Type="Edm.String" MaxLength="30" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+<Property Name="Partner" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+<Property Name="PartnerFuntionc" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+<Property Name="RoutineName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:sortable="false"/>
+<Property Name="ProcessStatus" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+</EntityType>
+<EntityType Name="Email" sap:content-version="1">
+<Key>
+<PropertyRef Name="FreightOrderDocument"/>
+</Key>
+<Property Name="UserID" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+<Property Name="EmailID" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+<Property Name="FreightOrderDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false"/>
+</EntityType>
+<EntityType Name="Text" sap:content-version="1">
+<Key>
+<PropertyRef Name="FreightOrderDocument"/>
+</Key>
+<Property Name="TextID" Type="Edm.String" MaxLength="70" sap:unicode="false"/>
+<Property Name="TextValue" Type="Edm.String" MaxLength="65535" sap:unicode="false"/>
+<Property Name="CODocument" Type="Edm.String" MaxLength="10" sap:unicode="false"/>
+<Property Name="FreightOrderDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false"/>
+<Property Name="Language" Type="Edm.String" MaxLength="2" sap:unicode="false"/>
+</EntityType>
+<EntityType Name="ConsignmentOrder" sap:content-version="1">
+<Key>
+<PropertyRef Name="FreightOrderDocument"/>
+</Key>
+<Property Name="FreightOrderDocument" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false"/>
+<Property Name="CODocument" Type="Edm.String" MaxLength="10" sap:unicode="false"/>
+<Property Name="Partner" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="DocumentCategory" Type="Edm.String" MaxLength="2" sap:unicode="false"/>
+<Property Name="FreightOrderUnit" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="COCarrier" Type="Edm.String" MaxLength="10" sap:unicode="false"/>
+<Property Name="UserID" Type="Edm.String" MaxLength="12" sap:unicode="false"/>
+<Property Name="DeliveryDocument" Type="Edm.String" MaxLength="10" sap:unicode="false"/>
+<Property Name="DeliveryDocumentItem" Type="Edm.Int16" Nullable="false" sap:unicode="false" sap:label="Signed INT2 / int16"/>
+<Property Name="CreatedBy" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Date" Type="Edm.DateTimeOffset" Precision="0" sap:unicode="false" sap:label="Time Stamp" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Carrier" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="ShiptoParty" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="LifeCycle" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="OrgUnitGroup" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="OrgUnit" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="ConsigmentOrderType" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="WareHouseNumber" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="WareHouseDoor" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="WareHouseExcStatus" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="PlanningStatus" Type="Edm.String" MaxLength="2" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+</EntityType>
+<EntityType Name="Language" sap:content-version="1">
+<Key>
+<PropertyRef Name="Spras"/>
+<PropertyRef Name="Laiso"/>
+<PropertyRef Name="FreightOrderDocument"/>
+</Key>
+<Property Name="Spras" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false"/>
+<Property Name="Laiso" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false"/>
+<Property Name="FreightOrderDocument" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false"/>
+<Property Name="LoadDefault" Type="Edm.String" MaxLength="2" sap:unicode="false"/>
+<Property Name="TextID" Type="Edm.String" MaxLength="70" sap:unicode="false"/>
+<Property Name="Sptxt" Type="Edm.String" MaxLength="16" sap:unicode="false"/>
+</EntityType>
+<EntityType Name="CommonFields" sap:content-version="1">
+<Key>
+<PropertyRef Name="Field1"/>
+<PropertyRef Name="Label"/>
+<PropertyRef Name="TechnicalField"/>
+</Key>
+<Property Name="Field1" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Field2" Type="Edm.String" MaxLength="160" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Field3" Type="Edm.String" MaxLength="160" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Field4" Type="Edm.String" MaxLength="160" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Field5" Type="Edm.String" MaxLength="160" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Field6" Type="Edm.String" MaxLength="160" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Field7" Type="Edm.String" MaxLength="160" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Field8" Type="Edm.String" MaxLength="160" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Field9" Type="Edm.String" MaxLength="160" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+<Property Name="Field10" Type="Edm.String" MaxLength="160" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Field11" Type="Edm.String" Nullable="false" MaxLength="160" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Field12" Type="Edm.String" MaxLength="160" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="Label" Type="Edm.String" Nullable="false" MaxLength="35" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="TechnicalField" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="EntityType" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+<Property Name="KeyFieldName" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+</EntityType>
+<Association Name="FO2Text" sap:content-version="1">
+<End Type="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FreightOrder" Multiplicity="1" Role="FromRole_FO2Text"/>
+<End Type="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.Text" Multiplicity="*" Role="ToRole_FO2Text"/>
+<ReferentialConstraint>
+<Principal Role="FromRole_FO2Text">
+<PropertyRef Name="FreightOrderDocument"/>
+</Principal>
+<Dependent Role="ToRole_FO2Text">
+<PropertyRef Name="FreightOrderDocument"/>
+</Dependent>
+</ReferentialConstraint>
+</Association>
+<Association Name="FO2Email" sap:content-version="1">
+<End Type="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FreightOrder" Multiplicity="1" Role="FromRole_FO2Email"/>
+<End Type="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.Email" Multiplicity="*" Role="ToRole_FO2Email"/>
+<ReferentialConstraint>
+<Principal Role="FromRole_FO2Email">
+<PropertyRef Name="FreightOrderDocument"/>
+</Principal>
+<Dependent Role="ToRole_FO2Email">
+<PropertyRef Name="FreightOrderDocument"/>
+</Dependent>
+</ReferentialConstraint>
+</Association>
+<Association Name="FO2Output" sap:content-version="1">
+<End Type="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FreightOrder" Multiplicity="1" Role="FromRole_FO2Output"/>
+<End Type="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.Output" Multiplicity="*" Role="ToRole_FO2Output"/>
+<ReferentialConstraint>
+<Principal Role="FromRole_FO2Output">
+<PropertyRef Name="CODocument"/>
+<PropertyRef Name="FreightOrderDocument"/>
+</Principal>
+<Dependent Role="ToRole_FO2Output">
+<PropertyRef Name="Document"/>
+<PropertyRef Name="FreightOrderDocument"/>
+</Dependent>
+</ReferentialConstraint>
+</Association>
+<Association Name="FO2CO" sap:content-version="1">
+<End Type="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FreightOrder" Multiplicity="1" Role="FromRole_FO2CO"/>
+<End Type="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.ConsignmentOrder" Multiplicity="*" Role="ToRole_FO2CO"/>
+<ReferentialConstraint>
+<Principal Role="FromRole_FO2CO">
+<PropertyRef Name="FreightOrderDocument"/>
+</Principal>
+<Dependent Role="ToRole_FO2CO">
+<PropertyRef Name="FreightOrderDocument"/>
+</Dependent>
+</ReferentialConstraint>
+</Association>
+<EntityContainer Name="RB1M_SD_PRINTOUT_DATA2MAIL_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+<EntitySet Name="FreightOrderSet" EntityType="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FreightOrder" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+<EntitySet Name="OutputSet" EntityType="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.Output" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+<EntitySet Name="EmailSet" EntityType="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.Email" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+<EntitySet Name="TextSet" EntityType="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.Text" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+<EntitySet Name="ConsignmentOrderSet" EntityType="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.ConsignmentOrder" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+<EntitySet Name="LanguageSet" EntityType="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.Language" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+<EntitySet Name="CommonFieldsSet" EntityType="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.CommonFields" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+<AssociationSet Name="FO2OutputSet" Association="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FO2Output" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+<End EntitySet="FreightOrderSet" Role="FromRole_FO2Output"/>
+<End EntitySet="OutputSet" Role="ToRole_FO2Output"/>
+</AssociationSet>
+<AssociationSet Name="FO2TextSet" Association="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FO2Text" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+<End EntitySet="FreightOrderSet" Role="FromRole_FO2Text"/>
+<End EntitySet="TextSet" Role="ToRole_FO2Text"/>
+</AssociationSet>
+<AssociationSet Name="FO2EmailSet" Association="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FO2Email" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+<End EntitySet="FreightOrderSet" Role="FromRole_FO2Email"/>
+<End EntitySet="EmailSet" Role="ToRole_FO2Email"/>
+</AssociationSet>
+<AssociationSet Name="FO2COSet" Association="RB1M.SD_PRINTOUT_DATA2MAIL_SRV.FO2CO" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+<End EntitySet="FreightOrderSet" Role="FromRole_FO2CO"/>
+<End EntitySet="ConsignmentOrderSet" Role="ToRole_FO2CO"/>
+</AssociationSet>
+</EntityContainer>
+<atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self" href="https://rb3a1ma0.server.bosch.com:44351/sap/opu/odata/RB1M/SD_PRINTOUT_DATA2MAIL_SRV/$metadata"/>
+<atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version" href="https://rb3a1ma0.server.bosch.com:44351/sap/opu/odata/RB1M/SD_PRINTOUT_DATA2MAIL_SRV/$metadata"/>
+</Schema>
+</edmx:DataServices>
+</edmx:Edmx>

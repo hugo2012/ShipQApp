@@ -1,0 +1,10 @@
+{
+    "folders": [
+        {
+            "path": "-NOVECO-PMWB_UI5-main"
+        }
+    ],
+    "settings": {
+        "SAP HANA Database Explorer.ShowXsAdvancedConnections": true
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "generationParameters": {
+    "generationDate": "Mon Nov 03 2025 09:16:54 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "http://a1m-https-sso:42/sap/opu/odata4/rb1m/sd_shpqu_api_v4/srvd/rb1m/c_sd_shpqu/0001/",
+    "appName": "sdshipqu",
+    "appTitle": "Check how many documents are opened in shipq app",
+    "appDescription": "Check how many documents are opened in shipq app",
+    "appNamespace": "com.bosch.rb1m.sd",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.120.30",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.19.3",
+    "template": "List Report Page V4",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [
+      {
+        "type": "Main Entity",
+        "value": "ShipQU"
+      }
+    ],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

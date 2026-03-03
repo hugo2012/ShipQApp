@@ -1,0 +1,198 @@
+<core:FragmentDefinition
+		xmlns="sap.ui.comp.valuehelpdialog"
+		xmlns:m="sap.m"
+		xmlns:fb="sap.ui.comp.filterbar"
+		xmlns:sf="sap.ui.comp.smartfield"
+		xmlns:mvc="sap.ui.core.mvc"
+		xmlns:core="sap.ui.core">
+	<ValueHelpDialog id="_IDGenValueHelpDialog1"
+			title="Freight Orders"
+			ok=".onValueHelpWithOkPressFo"
+			cancel=".onValueHelpWithCancelPressFo"
+			afterClose=".onValueHelpWithAfterCloseFo"
+			afterOpen=".onValueHelpWithAfterOpenFo"
+			supportRanges="false"
+			key="FreightOrderDocument"
+            >
+		<filterBar>
+			<fb:FilterBar id="_IDGenFilterBar1" 
+			showAllFilters="true" filterBarExpanded="true" advancedMode="true" 
+			search=".onFilterBarWithSearchFo" isRunningInValueHelpDialog="false"
+			useToolbar="true" >
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem id="_IDGenFilterGroupItemCO"
+							groupName="__$INTERNAL$"
+							name="CODocument"
+							label="Consignment Order"
+							visibleInFilterBar="true">
+						<fb:control>
+							<m:MultiInput id="_IDMultiInputCO" name="CODocument"
+									editable="true"
+									valueHelpOnly="false"
+									valueHelpRequest=".onSingleConditionVHCORequested"
+									width="100%"	
+									enabled="true"
+									showSuggestion="false"
+								>
+							</m:MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem>
+					<fb:FilterGroupItem id="_IDGenFilterGroupItem2"
+							groupName="__$INTERNAL$"
+							name="Carrier"
+							label="Carrier"
+							visibleInFilterBar="true">
+						<fb:control>
+							<m:MultiInput id="_IDMultiInputCarrier" name="Carrier"
+								editable="true"
+								enabled="true"								
+								showSuggestion="false"
+								showValueHelp="true"
+								valueHelpOnly="false"
+								valueHelpRequest=".onValueHelpRequestAuto"
+								>
+							</m:MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem> 
+					<fb:FilterGroupItem id="_IDGenFilterGroupShiptoParty"
+							groupName="__$INTERNAL$"
+							name="ShiptoParty"
+							label="Ship to Party"
+							visibleInFilterBar="true">
+						<fb:control>
+							<m:MultiInput id="_IDMultiInputShiptoParty" name="ShiptoParty"
+								editable="true"
+								enabled="true"								
+								showSuggestion="false"
+								showValueHelp="true"
+								valueHelpOnly="false"
+								valueHelpRequest=".onValueHelpRequestAuto"
+								>  
+							</m:MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem> 
+					<fb:FilterGroupItem id="_IDGenFilterGroupCreatedBy"
+							groupName="__$INTERNAL$"
+							name="CreatedBy"
+							label="Created By"
+							visibleInFilterBar="true">
+						<fb:control>
+							<m:MultiInput id="_IDMultiInputCreatedBy" name="CreatedBy"
+									editable="true"
+									enabled="true"								
+									showSuggestion="false"
+									showValueHelp="true"
+									valueHelpOnly="false"
+									valueHelpRequest=".onValueHelpRequestAuto"
+									>
+							</m:MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem> 
+					<fb:FilterGroupItem id="_IDGenFilterGroupDate1"
+							groupName="__$INTERNAL$"
+							name="Date1"
+							label="Created on"
+							visibleInFilterBar="true">
+						<fb:control>			
+							<m:MultiInput id="_IDMultiInputCreatedon" name="Date"
+									editable="true"
+									enabled="true"								
+									showSuggestion="false"
+									showValueHelp="true"
+									valueHelpOnly="false"
+									placeholder="DD.MM.YYYY"
+									valueHelpRequest=".onVHCreatedOnRequested"
+									>
+							</m:MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem> 
+					<fb:FilterGroupItem id="_IDGenFilterGroupLifeCycle"
+							groupName="__$INTERNAL$"
+							name="LifeCycle"
+							label="Life Cycle"
+							visibleInFilterBar="true">
+						<fb:control>
+							<m:MultiInput id="_IDMultiInputLifeCycle" name="LifeCycle"
+									editable="true"
+									enabled="true"								
+									showSuggestion="false"
+									showValueHelp="true"
+									valueHelpOnly="false"
+									valueHelpRequest=".onValueHelpRequestAuto"
+									>
+							</m:MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem> 
+					<fb:FilterGroupItem id="_IDGenFilterGroupPlantandExcGroup"
+							groupName="__$INTERNAL$"
+							name="OrgUnitGroup"
+							label="Plant And Execute Group"
+							visibleInFilterBar="true">
+						<fb:control>
+							<m:MultiInput id="_IDMultiInputPlantandExcGroup" name="OrgUnitGroup"
+									editable="true"
+									enabled="true"								
+									showSuggestion="false"
+									showValueHelp="true"
+									valueHelpOnly="false"
+									valueHelpRequest=".onValueHelpRequestAuto"
+									>
+							</m:MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem> 
+					<fb:FilterGroupItem id="_IDGenFilterGroupFreightOrderType"
+							groupName="__$INTERNAL$"
+							name="FreightOrderType"
+							label="Freight Order Type"
+							visibleInFilterBar="true">
+						<fb:control>
+							<m:MultiInput id="_IDMultiInputFreightOrderType" name="FreightOrderType"
+									editable="true"
+									enabled="true"								
+									showSuggestion="false"
+									showValueHelp="true"
+									valueHelpOnly="false"
+									valueHelpRequest=".onValueHelpRequestAuto"
+									>
+							</m:MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem> 
+					<fb:FilterGroupItem id="_IDGenFilterGroupTransportPlanningStatus"
+							groupName="__$INTERNAL$"
+							name="TransportPlanningStatus"
+							label="Transport Planning Status"
+							visibleInFilterBar="true">
+						<fb:control>
+							<m:MultiInput id="_IDMultiInputTransportPlanningStatus" name="PlanningStatus"
+									editable="true"
+									enabled="true"								
+									showSuggestion="false"
+									showValueHelp="true"
+									valueHelpOnly="false"
+									valueHelpRequest=".onValueHelpRequestAuto"
+									>
+							</m:MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem> 
+					<fb:FilterGroupItem id="_IDGenFilterGroupOrgUnit"
+							groupName="__$INTERNAL$"
+							name="OrgUnit"
+							label="Plan. and Exec. Org"
+							visibleInFilterBar="true">
+						<fb:control>
+							<m:MultiInput id="_IDMultiInputOrgUnit" name="OrgUnit"
+									editable="true"
+									enabled="true"								
+									showSuggestion="false"
+									showValueHelp="true"
+									valueHelpOnly="false"
+									valueHelpRequest=".onValueHelpRequestAuto"
+									>
+							</m:MultiInput>
+						</fb:control>
+					</fb:FilterGroupItem> 
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+		</filterBar>
+	</ValueHelpDialog>
+</core:FragmentDefinition>

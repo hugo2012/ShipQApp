@@ -1,0 +1,3 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+	<MessagePage title="{i18n>custom.central.notFoundTitle}" text="{i18n>custom.central.notFoundText}" icon="{sap-icon://document}" id="page"/>
+</mvc:View>

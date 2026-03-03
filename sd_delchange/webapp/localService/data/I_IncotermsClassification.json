@@ -1,0 +1,202 @@
+[
+    {
+        "IncotermsClassification": "cds",
+        "IncotermsClassification_Text": "IncotermsClassification_Text1",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "Auj",
+        "IncotermsClassification_Text": "IncotermsClassification_Text2",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "NwC",
+        "IncotermsClassification_Text": "IncotermsClassification_Text3",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "bPR",
+        "IncotermsClassification_Text": "IncotermsClassification_Text4",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "zCC",
+        "IncotermsClassification_Text": "IncotermsClassification_Text5",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "zcB",
+        "IncotermsClassification_Text": "IncotermsClassification_Text6",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "lOl",
+        "IncotermsClassification_Text": "IncotermsClassification_Text7",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "NDP",
+        "IncotermsClassification_Text": "IncotermsClassification_Text8",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "vkk",
+        "IncotermsClassification_Text": "IncotermsClassification_Text9",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "Tma",
+        "IncotermsClassification_Text": "IncotermsClassification_Text10",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "Vtp",
+        "IncotermsClassification_Text": "IncotermsClassification_Text11",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "oLw",
+        "IncotermsClassification_Text": "IncotermsClassification_Text12",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "iVF",
+        "IncotermsClassification_Text": "IncotermsClassification_Text13",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "Rcb",
+        "IncotermsClassification_Text": "IncotermsClassification_Text14",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "LLz",
+        "IncotermsClassification_Text": "IncotermsClassification_Text15",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "BRe",
+        "IncotermsClassification_Text": "IncotermsClassification_Text16",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "kan",
+        "IncotermsClassification_Text": "IncotermsClassification_Text17",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "rFH",
+        "IncotermsClassification_Text": "IncotermsClassification_Text18",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "HCN",
+        "IncotermsClassification_Text": "IncotermsClassification_Text19",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "tCZ",
+        "IncotermsClassification_Text": "IncotermsClassification_Text20",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "fRn",
+        "IncotermsClassification_Text": "IncotermsClassification_Text21",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "lvR",
+        "IncotermsClassification_Text": "IncotermsClassification_Text22",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "ZoL",
+        "IncotermsClassification_Text": "IncotermsClassification_Text23",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "xSs",
+        "IncotermsClassification_Text": "IncotermsClassification_Text24",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "oCe",
+        "IncotermsClassification_Text": "IncotermsClassification_Text25",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "KST",
+        "IncotermsClassification_Text": "IncotermsClassification_Text26",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "dpR",
+        "IncotermsClassification_Text": "IncotermsClassification_Text27",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "KRF",
+        "IncotermsClassification_Text": "IncotermsClassification_Text28",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "Umk",
+        "IncotermsClassification_Text": "IncotermsClassification_Text29",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "BRH",
+        "IncotermsClassification_Text": "IncotermsClassification_Text30",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "uOM",
+        "IncotermsClassification_Text": "IncotermsClassification_Text31",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "nCx",
+        "IncotermsClassification_Text": "IncotermsClassification_Text32",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "ihN",
+        "IncotermsClassification_Text": "IncotermsClassification_Text33",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "WQx",
+        "IncotermsClassification_Text": "IncotermsClassification_Text34",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "qmE",
+        "IncotermsClassification_Text": "IncotermsClassification_Text35",
+        "LocationIsMandatory": false
+    },
+    {
+        "IncotermsClassification": "Wlw",
+        "IncotermsClassification_Text": "IncotermsClassification_Text36",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "sae",
+        "IncotermsClassification_Text": "IncotermsClassification_Text37",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "Che",
+        "IncotermsClassification_Text": "IncotermsClassification_Text38",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "JpF",
+        "IncotermsClassification_Text": "IncotermsClassification_Text39",
+        "LocationIsMandatory": true
+    },
+    {
+        "IncotermsClassification": "VVb",
+        "IncotermsClassification_Text": "IncotermsClassification_Text40",
+        "LocationIsMandatory": false
+    }
+]

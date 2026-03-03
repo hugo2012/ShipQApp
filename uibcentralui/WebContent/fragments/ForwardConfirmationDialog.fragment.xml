@@ -1,0 +1,19 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog id="ForwardConfirmationDialog" title="{i18n>view.Forward.title}" type="Message" contentWidth="440px">
+		<content>
+			<Text
+				text="{parts: ['i18n>custom.central.requestInformation.forwardQuestion', 'settings>/currentSelectedUserName' ], formatter: '.formatMessage'}"
+				width="100%"></Text>
+			<FlexBox direction="Column">
+				<Label text="{i18n>XFLD_TextArea_Forward}" labelFor="fcd-comments" class="label_confirmDialogTextarea"></Label>
+				<TextArea id="fcd-comments" placeholder="{i18n>XMSG_COMMENT_OPTIONAL}" rows="3" width="100%"/>
+			</FlexBox>
+		</content>
+		<beginButton>
+			<Button id="fcd-submitBtn" text="{i18n>XBUT_FORWARD}" press="onForwardConfirmationDialogSubmitted"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>XBUT_CANCEL}" press="onForwardConfirmationDialogCancelled"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

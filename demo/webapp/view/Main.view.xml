@@ -1,0 +1,44 @@
+<mvc:View controllerName="com.bosh.svg.demo.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m" xmlns:custom="com.bosh.svg.demo.control">
+<!-- <Page id="_IDGenPage1" title="SVG Interactive Hardware Map">
+        <custom:ImageMap 
+            id="myImageMap"
+            imageSrc="{/ImageConfig/src}" 
+            viewBox="{/ImageConfig/viewBox}"
+            hotspots="{path: '/Hotspots'}"
+            press=".onHotspotPress">
+            
+            <custom:hotspots>
+                <core:Item id="_IDGenItem" />
+            </custom:hotspots>
+            
+        </custom:ImageMap>
+        
+    </Page> -->
+    <Page id="_IDGenPage1" title="SVG Editor">
+    <headerContent>
+        <ToggleButton id="_IDGenToggleButton" 
+            text="Add Hotspot Mode" 
+            pressed="{ui>/editMode}" 
+            press=".onAddBoxPress" 
+            icon="sap-icon://add-product" />
+        <Button id="_IDGenButton" text="Save Layout" press="onSaveLayout" type="Emphasized" />    
+    </headerContent>   
+    <VBox id="_IDGenVBox" height="100%" justifyContent="Center">      
+        <custom:ImageMap 
+            id="myImageMap"
+            imageSrc="{/ImageConfig/src}" 
+            viewBox="{/ImageConfig/viewBox}"
+            hotspots="{path: '/Hotspots'}"
+            addNew=".onAddNewBox"
+            deleteBox=".onDeleteBox">
+             <custom:hotspots>
+                <core:Item id="_IDGenItem" />
+            </custom:hotspots>    
+
+           </custom:ImageMap>  
+    </VBox>
+</Page>
+</mvc:View>

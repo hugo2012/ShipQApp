@@ -1,0 +1,24 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog id="ForwardDialog" title="{i18n>view.Forward.title}" contentWidth="480px" contentHeight="440px">
+		<subHeader>
+			<Bar>
+				<contentMiddle>
+					<SearchField id="fd-searchfield" search="onForwardDiaglogAgentSearch" tooltip="{i18n>search.user}"></SearchField>
+				</contentMiddle>
+			</Bar>
+		</subHeader>
+		<content>
+			<List id="fd-agents" items="{settings>/agents}" showNoData="true" noDataText="{i18n>view.Forward.noRecipients}"
+				includeItemInSelection="true">
+				<StandardListItem id="fd-agent"
+					title="{parts: [{path: 'settings>DisplayName'}, {path: 'settings>UniqueName'}], formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Conversions.formatterAgentName'}"
+					description="{settings>Department}"
+					icon="{path:'settings>__metadata/media_src', formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Conversions.formatterUserIcon'}"
+					iconDensityAware="false" type="DetailAndActive" press="onForwardDialogSelectAgent" detailPress="onForwardDialogDetailPress"></StandardListItem>
+			</List>
+		</content>
+		<endButton>
+			<Button press="onForwardDialogCancelled" text="{i18n>XBUT_CANCEL}" tooltip="{i18n>close.userdialog}"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

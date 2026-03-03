@@ -1,0 +1,54 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:mic="sap.suite.ui.microchart" height="100%">
+	<HBox height="100%" class="backgroundChart">
+		<FlexBox direction="Column" alignItems="Stretch" justifyContent="SpaceAround" width="70%" height="100%" class="flexMicro">
+			<items>
+				<Panel id="deltaPanelTop" height="100%" class="deltaPanelTop">
+					<mic:DeltaMicroChart id="deltaChart2" press="press" width="100%"
+						value1="{path: '/c02/OriginalEstimate', formatter: '.formatFloat'}"
+						value2="{path: '/c02/Eac', formatter: '.formatFloat'}" title1="{textModel>/textPool/T82} {textModel>/textPool/g_text_eac_s}" title2="{mainModel>/#textLabels/Eac/@sap:label}"
+						color="{ path: '/c02/deltaEacColor' }"
+						deltaDisplayValue="{ parts: [ '/c02/OriginalEstimate','/c02/Eac'], formatter: '.deltaCalculate'}"
+						displayValue1="{path: '/c02/OriginalEstimate', type: '.fnFloat0'}"
+						displayValue2="{path: '/c02/Eac', type: '.fnFloat0'}"
+						class="delEac"></mic:DeltaMicroChart>
+				</Panel>
+				<html:div class="deltaSeparator"></html:div>
+				<Panel id="deltaPanelBottom" height="100%" class="deltaPanelBottom">
+					<mic:DeltaMicroChart id="deltaChart1" press="press" width="100%"
+						value1="{path: '/c02/OriginalEstimate', formatter: '.formatFloat'}"
+						value2="{path: '/c02/CurrentBudget', formatter: '.formatFloat'}" title1="{textModel>/textPool/T82}" title2="{mainModel>/#textLabels/CurrentBudget/@sap:label}"
+						displayValue1="{path: '/c02/OriginalEstimate', type: '.fnFloat0'}"
+						displayValue2="{path: '/c02/CurrentBudget', type: '.fnFloat0'}"
+						deltaDisplayValue="{ parts: [ '/c02/OriginalEstimate','/c02/CurrentBudget'], formatter: '.deltaCalculate'}"
+						color="{ path: '/c02/deltaBudgetColor'}" class="delBudget"></mic:DeltaMicroChart>
+				</Panel>
+			</items>
+		</FlexBox>
+		<!--</FlexBox>-->
+		<VBox alignContent="Center" alignItems="Center" width="40%" justifyContent="Center">
+			<HBox id="deltaTileEac" alignContent="Center" justifyContent="Start" height="50%" class="deltaBox">
+				<VBox alignContent="Start" justifyContent="Center">
+					<Label text="EAC" textAlign="Begin" width="100%" class="idDeltaLabel"></Label>
+					<Text id="idEacKpi" textAlign="Begin" width="100%" text="-" class="deltaText deltaChangeLblColor"></Text>
+				</VBox>
+				<VBox justifyContent="Center" class="deltaTileRight">
+					<core:Icon id="idDeltaEacIcon" src="{ path: '/c02/deltaEacIcon' }" class="DeltaIcon"
+						color="{ path: '/c02/deltaEacIconColor' }" width="100%"/>
+					<Text text="%" width="100%" class="deltaChangeLblColor"></Text>
+				</VBox>
+			</HBox>
+			<HBox id="deltaTileBudget" alignContent="Start" justifyContent="Center" height="50%" class="deltaBox">
+				<VBox justifyContent="Center" alignItems="Center">
+					<Label text="Budget" textAlign="Begin" width="100%" class="idDeltaLabel"></Label>
+					<Text id="idBudgetKpi" text="-" textAlign="Begin" class="deltaText" width="100%"></Text>
+				</VBox>
+				<VBox justifyContent="Center" class="deltaTileRight">
+					<core:Icon id="idDeltaBudgetIcon" src="{ path: '/c02/deltaBudgetIcon' }" class="DeltaIcon"
+						color="{ path: '/c02/deltaBudgetIconColor' }" width="100%"/>
+					<Text text="%" width="100%"></Text>
+				</VBox>
+			</HBox>
+		</VBox>
+	</HBox>
+</core:FragmentDefinition>

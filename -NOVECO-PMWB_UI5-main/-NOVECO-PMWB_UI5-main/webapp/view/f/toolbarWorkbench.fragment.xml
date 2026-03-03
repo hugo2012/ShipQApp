@@ -1,0 +1,7 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Button id="idRotate" text="{i18n>res-067}" icon="sap-icon://share" press="onRotate" tooltip="{i18n>res-068}" type="Transparent" visible="{header>/ui/visible}">
+		<layoutData>
+			<OverflowToolbarLayoutData priority="NeverOverflow"/>
+		</layoutData>
+	</Button>
+</core:FragmentDefinition>

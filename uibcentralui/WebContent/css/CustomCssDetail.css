@@ -1,0 +1,147 @@
+/* Add SAP Icons font-family */
+
+.sapMLnk {
+    font-family: boschsans, "72", "72full", Arial, Helvetica, sans-serif, "SAP-icons" !important;
+}
+
+
+/* Custom Label for Decision Note */
+
+.label_confirmDialogTextarea {
+    padding-top: 1rem;
+}
+
+#label_confirmDialogTextarea {
+    padding-top: 1rem;
+}
+
+
+/* Custom line-height for Header title */
+
+@media screen and (max-device-width: 480px) {
+    .customHeaderArea .sapMTextMaxLine {
+        line-height: 1.5rem;
+    }
+}
+
+
+/* Full Source and Edit Accounting Table dialog */
+
+#idEditAccountingTableDialog-scrollCont {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+#idEditAccountingTableDialog-scrollCont iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.closeDialogButton {
+    padding: 0 10px;
+}
+
+
+/* Dynamic Custom Footer on Custom Footer mode */
+
+.sapUiSizeCompact .customDecision {
+    margin-bottom: 2.5rem !important;
+}
+
+.sapUiSizeCozy .customDecision {
+    margin-bottom: 3rem !important;
+}
+
+.sapUiTheme-boschfiori3 .sapUiSizeCompact .customDecision {
+    margin-bottom: 2.5rem !important;
+}
+
+.sapUiTheme-boschfiori3 .sapUiSizeCozy .customDecision {
+    margin-bottom: 2.75rem !important;
+}
+
+.sap-phone .customDecision {
+    margin-bottom: 0 !important;
+}
+
+.sapUiTheme-boschfiori3.sap-phone .customDecision {
+    margin-bottom: 0 !important;
+}
+
+
+/* Set min-height to Object Header and Tab Content */
+
+.customHeaderArea {
+    min-height: 211px;
+}
+
+@media screen and (max-device-width: 480px) {
+    .customHeaderArea {
+        min-height: 183px;
+    }
+
+    .breakAll {
+    	word-break: break-all;
+    }
+
+    .breakWord {
+    	word-break: break-word;
+    }
+}
+
+
+/* Margin bottom for Icon Tab Bar content */
+
+.customIconTabBar .sapMITBContainerContent {
+    margin-bottom: 2.5rem;
+}
+
+
+/* Fix Max Height of Object Attribute element on Bosch theme */
+
+.sapMOH .sapMOHAttr .sapMObjectAttributeDiv {
+	max-height: 2.5rem;
+}
+
+
+/* Custom background color for attachment section */
+
+.customIGpmAttachment .sapMGHLI {
+    background: #ebebeb !important;
+    height: 2rem !important;
+    border: 0 !important;
+}
+
+.customIGpmAttachment .sapUiIcon {
+    margin-right: 1rem !important;
+}
+
+
+/* Custom style on Exclude Last Row source systems */
+
+.customExcludeLastRow .sapMText {
+    font-weight: bold;
+}
+
+.customExcludeLastRow + tr .sapMListTblSubCntRow:nth-child(1),
+.customExcludeLastRow + tr .sapMListTblSubCntRow:nth-child(2),
+.customExcludeLastRow + tr .sapMListTblSubCntRow:nth-child(3),
+.customExcludeLastRow + tr .sapMListTblSubCntRow:nth-child(7) {
+    display: none;
+}
+
+.customExcludeLastRow + tr .sapMListTblSubCntRow:nth-child(4) .sapMListTblSubCntVal .sapMText,
+.customExcludeLastRow + tr .sapMListTblSubCntRow:nth-child(5) .sapMListTblSubCntVal .sapMText,
+.customExcludeLastRow + tr .sapMListTblSubCntRow:nth-child(6) .sapMListTblSubCntVal .sapMText {
+    font-weight: bold;
+}
+
+.customExcludeLastRow + tr .sapMListTblSubCntRow:nth-child(4) .sapMListTblSubCntHdr,
+.customExcludeLastRow + tr .sapMListTblSubCntRow:nth-child(4) .sapMListTblSubCntSpr {
+    display: none;
+}

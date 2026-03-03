@@ -1,0 +1,91 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:viz="sap.viz.ui5.controls" xmlns:ut="sap.ui.table"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:l="sap.ui.layout" xmlns:common="sap.suite.ui.commons"
+	controllerName="com.noveco.pmwb.controller.ValueCategory" height="100%">
+	<l:Splitter id="mainSplitter" width="100%">
+		<Panel height="100%">
+			<OverflowToolbar class="NovSmallToolBar" enabled="{header>/toolBar/toolBarsActive}" app:tableId='idTableValueCategory'>
+				<ToolbarSpacer/>
+				<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarPerso" type="XML"/>
+				
+				<!--<Button id="idVariantTableValueCategory" icon="sap-icon://provision" tooltip="{i18n>res-043}" press="onOpenPopover" class="NovSmallButton"/>-->
+				<!--<Button icon="sap-icon://action-settings" text="{i18n>btnLayout}" press="onPersoButtonPressed" class="NovSmallButton"/>-->
+				<!--<Button icon="sap-icon://download-from-cloud" text="{i18n>btnDefaultLayout}" press="onPersoRestore" class="NovSmallButton"/>-->
+			</OverflowToolbar>
+			<l:Splitter orientation="Vertical">
+				<ut:TreeTable id="idTableValueCategory" selectionMode="None" enableColumnReordering="true" rowHeight="28px" enableBusyIndicator="true"
+					expandFirstLevel="true" showNoData="true" visibleRowCountMode="Auto" fixedBottomRowCount="1" class="lineItems inputColorGrey"
+					showColumnVisibilityMenu="true">
+					<ut:extension></ut:extension>
+				</ut:TreeTable>
+				<Panel id="idVcChartPanel0" height="calc(100% - 20px)">
+					<common:ChartContainer id="idVcChartContainer0" showFullScreen="true" showZoom="false" showPersonalization="false" autoAdjustHeight="true"
+						class=" sapUiSizeCompact">
+						<common:content>
+							<common:ChartContainerContent>
+								<common:content>
+									<viz:VizFrame id="idGraphByValueCategory" uiConfig="{applicationSet:'fiori'}" height="100%" width="100%"
+										class="v-m-legends kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>
+								</common:content>
+							</common:ChartContainerContent>
+						</common:content>
+						<common:toolbar>
+							<OverflowToolbar enabled="{header>/toolBar/toolBarsActive}">
+								<Select id="idPeriodType" selectedKey="{textModel>/textPool/C04}" app:FieldName='GV_DIST_GRAPH_PERIOD_TYPE'
+									items="{ path:'/DDSet', filters: [{path: 'FieldName', operator: 'EQ', value1: 'GV_DIST_GRAPH_PERIOD_TYPE'}] }" change="onSelectionChange"
+									class="NovCombo">
+									<core:Item key="{Key}" text="{Text}"/>
+								</Select>
+								<Select id="idGraphType" selectedKey="{textModel>/textPool/C02}" app:FieldName='GV_DIST_GRAPH_TYPE' change="onSelectionChange"
+									items="{ path:'/DDSet', filters: [{path: 'FieldName', operator: 'EQ', value1: 'GV_DIST_GRAPH_TYPE'}] }" class="NovCombo">
+									<core:Item key="{Key}" text="{Text}"/>
+								</Select>
+								<ToolbarSpacer/>
+								<common:ChartContainerToolbarPlaceholder></common:ChartContainerToolbarPlaceholder>
+							</OverflowToolbar>
+						</common:toolbar>
+					</common:ChartContainer>
+				</Panel>
+			</l:Splitter>
+		</Panel>
+		<Panel height="100%">
+			<OverflowToolbar class="NovSmallToolBar" enabled="{header>/toolBar/toolBarsActive}">
+				<Select id="idPieTypeSelect" selectedKey="{textModel>/textPool/gc_dist_pie_type_val_cat}" app:FieldName='GV_DIST_PIE_TYPE'
+					items="{ path:'/DDSet', filters: [{path: 'FieldName', operator: 'EQ', value1: 'GV_DIST_PIE_TYPE'}] }" change="onSelectionChange"
+					class="sapUiTinyMargin NovCombo">
+					<core:Item key="{Key}" text="{Text}"/>
+				</Select>
+			</OverflowToolbar>
+			<Panel height="calc(100% - 1.5rem)">
+				<l:Splitter orientation="Vertical">
+					<Panel id="idVcChartPanel1" height="100%">
+						<common:ChartContainer id="idVcChartContainer1" showFullScreen="true" showZoom="false" showPersonalization="false" autoAdjustHeight="true"
+							class="hideChartToolbar sapUiSizeCompact">
+							<common:content>
+								<common:ChartContainerContent>
+									<common:content>
+										<viz:VizFrame id="idGraphVCPie1" uiConfig="{applicationSet:'fiori'}" height="100%" width="100%"
+											class="v-m-legends kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>
+									</common:content>
+								</common:ChartContainerContent>
+							</common:content>
+						</common:ChartContainer>
+					</Panel>
+					<Panel id="idVcChartPanel2" height="100%">
+						<common:ChartContainer id="idVcChartContainer2" showFullScreen="true" showZoom="false" showPersonalization="false" autoAdjustHeight="true"
+							class="hideChartToolbar sapUiSizeCompact">
+							<common:content>
+								<common:ChartContainerContent>
+									<common:content>
+										<viz:VizFrame id="idGraphVCPie2" uiConfig="{applicationSet:'fiori'}" height="100%" width="100%" vizType='column'
+											class="v-m-legends kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>
+									</common:content>
+								</common:ChartContainerContent>
+							</common:content>
+						</common:ChartContainer>
+					</Panel>
+				</l:Splitter>
+			</Panel>
+			<layoutData><l:SplitterLayoutData size="25%"/></layoutData>
+		</Panel>
+	</l:Splitter>
+</mvc:View>

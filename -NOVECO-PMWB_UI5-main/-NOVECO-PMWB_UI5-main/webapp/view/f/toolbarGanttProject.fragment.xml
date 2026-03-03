@@ -1,0 +1,34 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<!--<Button press="onProjBuilder" class="NovSmallButton" text='{i18n>labelProjectBuilder}' tooltip="Project Builder" icon="sap-icon://wrench"/>-->
+	<ToolbarSeparator/>
+	<!--<m:ToggleButton id='idBtnChartView' icon="sap-icon://extra/icon-line-bar-chart" press=".onGanttBarChartView"-->
+	<!--	tooltip="Cost Distribution Overview" pressed="false" visible="{/ganttGraph}" text="{i18n>labelViewCosts}"/>-->
+	<MenuButton text="{i18n>labelCostOverview} " buttonMode="Split" id="kpiMenuButton" defaultAction="onKpiToggle" useDefaultActionOnly="true"
+		type="Transparent" visible="{/ganttGraph}" icon="sap-icon://lead">
+		<menu>
+			<Menu itemSelected="onKpiMenuAction">
+				<MenuItem id="idKpiChart" key="perViewChart" text="{mainModel>/#textScreen/TabPerView/@sap:label} {i18n>labelChart}"
+					icon="sap-icon://extra/icon-line-bar-chart"/>
+				<MenuItem id="idKpiTab" key="perViewTab" text="{mainModel>/#textScreen/TabPerView/@sap:label} {i18n>labelTable}" icon="sap-icon://grid"/>
+				<MenuItem id="idKpiChartCum" key="perViewChartCum" text="{mainModel>/#textScreen/TabCumulByPer/@sap:label} {i18n>labelChart}"
+					icon="sap-icon://extra/icon-line-bar-chart"/>
+				<MenuItem id="idKpiTabCum" key="perViewTabCum" text="{mainModel>/#textScreen/TabCumulByPer/@sap:label} {i18n>labelTable}"
+					icon="sap-icon://grid"/>
+				<!--<MenuItem id="idResourceView" key="ResView" text="{i18n>res-063} {i18n>labelChart}" icon="sap-icon://extra/capacity"/>-->
+			</Menu>
+		</menu>
+	</MenuButton>
+	<ToggleButton text="{textModel>/textPool/res-063} {i18n>labelOverview}" icon="sap-icon://group" id="idResourceBtn"
+		visible="{=${header>/ui/btnResource}?${header>/config/fnResource}?true:false:false}" type="Transparent" pressed="false"
+		press="onResourceView"/>
+	<ToggleButton text="{i18n>labelCapacity} {i18n>labelOverview}" icon="sap-icon://extra/capacity" id="idCapacityBtn"
+		visible="{=${header>/ui/btnResource}?${header>/config/fnCapacity}?true:false:false}" type="Transparent" pressed="false"
+		press="onCapacityView"/>
+	<!--<Button icon="sap-icon://pdf-attachment" text="{i18n>labelExportToPDF}" press="onExportPDF" type="Transparent"/>-->
+	<ToolbarSeparator/>
+	<Button icon="sap-icon://settings" press=".onSettings" tooltip="Gantt Setings" id="idSettings" visible="true" type="Transparent"/>
+	<Button icon="sap-icon://alert" tooltip="Warnings" press=".onWarning" id="idWarnings" visible="{header>/ganttSettings/warnings}"
+		type="Transparent" class="warningIcon"/>
+	<!--<Button icon="sap-icon://source-code" press=".onTesting" visible="true"/>-->
+	<ToolbarSeparator/>
+</core:FragmentDefinition>

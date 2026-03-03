@@ -1,0 +1,1269 @@
+@colorGroupSubTotal: #eff4f9;
+
+:root {
+    --colorGroupSubTotal: #eff4f9;
+    --colorGroupSubTotalDrk: #d4e6f7;
+    --colorBorderHighlight: #d4e6f7;
+    --colorFixedColumn: aliceblue;
+    --colorToolBar: #bfcfe2;
+    --colorToolBarBorder: #475b6d;
+    --colorGreenIcon: #6084bb;
+    --colorBlueIcon: #6084bb;
+    --colorRedIcon: #a57e7e;
+    --colorRedText: #980000;
+    --colorRedText2: #690202;
+    --colorBlueText2: #0030b7;
+    --colorGreenText: #006925;
+    --colorBgDarkGray: #969696;
+    --colorLinkText: #333333;
+    --colorBgLightGray: #f7f7f7;
+    --colorTblGreyHdr: #efefef;
+    --colorBgGray: #dcd7d7;
+    --colorDeltaBlue: #5cb4dc;
+    --colorDeltaGreen: #C6DE7F;
+    --colorSubTotalRow: #FFF3BD;
+    --colorSubTotalLevel2: #fffae1;
+    --colorFixedBottomRow: #FEE056;
+    --colorEditInput: white;
+    --colorKPILabelHighlight: #0056a2;
+    --colorCellNav: #e4fffd;
+    /*#fffff6;*/
+    /*#FFF3BD;*/
+    /*--colorFixedBottomRow: #c7dbef;*/
+    --colorColumnTotal: #efefef;
+    --textOutline: rgba(255, 255, 255, 0.3);
+}
+
+.simple-form-padding {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* testing*/
+
+/*1.62 fix project name title full length*/
+.sapUshellShellHeadSubtitle {
+    max-width: unset !important;
+}
+
+/*set background for speedometer chart*/
+.backgroundChart,
+canvas[id^="gaugeArea"] {
+    background: #f9fdff;
+}
+
+/* Fix SAP Belize */
+.sapMMsgStripInformation {
+    background-color: #f5faff;
+    border-color: #0a6ed1;
+    color: #32363a;
+}
+
+.sapMMsgStripInformation .sapMMsgStripIcon {
+    color: #0a6ed1;
+}
+
+/* */
+
+.AllocationDetails .sapMObjectIdentifierTextBellow {
+    margin-top: 0 !important
+}
+
+.noWrap .sapMText {
+    white-space: nowrap;
+}
+
+div[data-type="message"].messageClass {
+    width: 95% !important;
+    left: 2.5% !important;
+}
+
+.alignSelf-Centre div:first-child {
+    align-self: center;
+}
+
+tr[data-color="aliceblue"] {
+    background: aliceblue;
+}
+
+tr[data-color="floralwhite"] {
+    background: floralwhite;
+}
+
+
+.intervalForm .sapMTB-Info-CTX.sapMTB {
+    background: #e6e6e6;
+    color: #333;
+}
+
+.sapUiSizeCompact .sapMSwtCont.milestoneOffset {
+    padding-top: 0.125rem;
+    padding-bottom: 0.125rem;
+}
+
+.topMarginFormFix {
+    margin-top: 0rem !important;
+}
+
+.buttonFormFix {
+    padding: 0rem !important;
+    height: 1.6rem !important;
+    margin-bottom: 3px;
+}
+
+.noBottomMargin {
+    margin-bottom: 0rem !important;
+}
+
+.novTopPadding {
+    padding-top: 5px;
+}
+
+.sapMBtn.warningIcon .sapMBtnIcon {
+    color: #ffbf00;
+}
+
+.sapUiMedia-Std-Desktop .sapUshellShellHeadSubtitle .sapUshellHeadTitle {
+    font-weight: bold !important;
+}
+
+.sapMDialog.selectScreenDialog {
+    height: unset !important;
+}
+
+.noveco_logo .sapUshellShellHeadItmCntnt,
+.noveco_logo .userImgSpan {
+    width: 104px !important;
+}
+
+.noveco_logo {
+    width: 110px !important;
+    pointer-events: none;
+}
+
+.noveco_logo.sapUshellShellHeadItm>span>img {
+    border-radius: 0;
+}
+
+
+.headerClear .sapMITBScrollContainer {
+    height: 35px;
+}
+
+.saveDialog.sapMMessageDialog .sapMDialogScrollCont {
+    padding: 2.7rem;
+    text-align: center;
+}
+
+.displayIconFix .sapMBtnIcon,
+.displayToggleIconFix.sapMBtnInverted .sapMBtnIcon {
+    line-height: 1.2rem !important;
+}
+
+.commentHigh :not(.sapUiTableRowHidden)>[aria-labelledby="idCommentsTableFcastComments-inner"][role="gridcell"],
+.commentHigh :not(.sapUiTableRowHidden)>[aria-labelledby="idProjectCommentsTableFcastComments-inner"][role="gridcell"] {
+    background: #007fff0d;
+}
+
+.medSizeDialog.sapMDialog.sapMDialogStretched {
+    top: 10% !important;
+    bottom: 10% !important;
+    left: 15.5% !important;
+    right: 15.5% !important;
+}
+
+.statusPercent .sapMObjStatusText {
+    width: 3.7rem;
+    text-align: center;
+}
+
+.avoid-clicks {
+    pointer-events: none;
+}
+
+.soSeparator {
+    margin-left: 10rem !important;
+}
+
+.soCustomer .sapMLabelTextWrapper {
+    color: #005eaf;
+}
+
+.sapContrast.sapTntToolHeader .sapFAvatar,
+.sapContrast .sapTntToolHeader .sapFAvatar {
+    background-color: #7a97b1 !important;
+    margin-left: 15rem;
+}
+
+.backgroundColor1 {
+    border: 1px solid #de0505 !important;
+    background-color: #ffefef !important;
+}
+
+.backgroundColor2 {
+    border: 1px solid #de9b05 !important;
+    background-color: #fff6c4 !important;
+}
+
+.backgroundColor3 {
+    border: 1px solid #02a20f !important;
+    background-color: #efffeb !important;
+}
+
+.backgroundColor3 .sapTntInfoLabelInner {
+    color: #333 !important
+}
+
+.sapMShellBrandingBar {
+    visibility: hidden;
+}
+
+/*drag gannt chart ghost*/
+.sapGanttDragGhostImg {
+    opacity: 0 !important;
+}
+
+.intervalForm.sapUiForm:not(.sapUiFormEdit) .sapMText {
+    padding-right: 5px;
+}
+
+.iconTabNoPadding .sapMITBContent {
+    padding: 0rem !important;
+}
+
+.iconTabNoPadding .sapMITH .sapMITBHead {
+    margin-top: 0rem;
+    padding-top: 0rem;
+}
+
+.iconTabNoPadding .sapMPanelContent {
+    padding: 0px !important;
+}
+
+.noBorder {
+    border-style: none !important;
+}
+
+.boldText {
+    font-weight: bold;
+}
+
+.padding1001 {
+    padding: 1rem 0rem 0rem 1rem;
+}
+
+.sapGanttDragGhost {
+    outline: 2px solid red;
+    outline-offset: -4px;
+}
+
+.hideSelect .sapGanttChartSelection {
+    display: none;
+}
+
+.hideSelect .sapGanttDragTextOverlay {
+    display: none;
+
+}
+
+/* gantt allocation*/
+.tableHdrRow29 .sapUiTableHeaderRow {
+    height: 2rem !important;
+}
+
+.SmallMap .sapSuiteUiCommonsNetworkGraphMapTitle {
+    height: 2rem;
+}
+
+.SmallMap .sapSuiteUiCommonsNetworkGraphMapContent {
+    margin: 2px;
+}
+
+.listRelations.sapMPopover.sapUiPopupWithPadding .sapMPopoverScroll {
+    padding: 0;
+}
+
+.listRelations {
+    padding: 0 !important;
+}
+
+.listRelations .sapMIBar-CTX .sapMTitle {
+    color: #fff;
+    text-shadow: 0 0 0.125rem #000;
+}
+
+.listRelations.sapMPopover .sapMIBar.sapMHeader-CTX {
+    background-color: #2f3c48;
+}
+
+.listRelations.sapUiSizeCompact .sapMTB.sapMTBHeader-CTX {
+    background-color: #e8eff6;
+}
+
+.vBoxProject .sapMFlexItem,
+.vBoxPerson .sapMFlexItem,
+.vBoxTotal .sapMFlexItem,
+.vBoxNeutral .sapMFlexItem {
+    padding: 3px 0px 3px 0px;
+}
+
+.vBoxProject .sapMLabel {
+    color: #002d5a;
+}
+
+.vBoxPerson .sapMLabel {
+    color: #163e05;
+}
+
+.subText {
+    color: #6b6b6b;
+}
+
+.vBoxProject.sapMText {
+    color: #002d5a;
+}
+
+.vBoxPerson.sapMText {
+    color: #163e05;
+}
+
+.iconTabNoPadding .sapUiSizeCompact .sapMSlt {
+    margin-top: 0rem;
+    margin-bottom: 0rem;
+}
+
+.resourceNoOverflow .sapUiTableDataCell>.sapUiTableCellInner {
+    overflow: unset;
+}
+
+.filterIcon .sapMBtnInner {
+    height: 1.425rem;
+    min-width: 1.425rem;
+}
+
+td[headers*="FILTER"] .sapUiTableCellInner {
+    text-align: center;
+}
+
+.listRelations {
+    padding-top: 2rem;
+}
+
+.intervalForm .sapUiFormResGrid>div {
+    padding: 12px 12px 20px 12px !important;
+    background-color: #f7f7f7 !important;
+}
+
+.intervalForm .sapUiRespGridMedia-Std-Tablet.sapUiFormResGridCont>.sapUiFormElementLbl:not(.sapUiRespGridSpanM12)>.sapMLabel {
+    text-align: left !important
+}
+
+.intervalDialog.sapMDialog.sapMPopup-CTX>header .sapMHeader-CTX {
+    background: #d4e0ec;
+    /*#2f3c48;*/
+}
+
+
+.intervalDialog.sapMDialog>header.sapMDialogTitle .sapMTitle {
+    color: #1e3642;
+    text-shadow: 0 0 #cacaca;
+}
+
+.sapUiForm:not(.sapUiFormEdit) .sapMText {
+    border-style: solid;
+    border-width: thin;
+    border-color: #cccccc;
+    border-radius: 2px;
+    height: 1.6rem;
+    line-height: 1.5rem;
+    padding-left: 5px;
+}
+
+.sapUiFormLblColon .sapUiFormElementLbl>.sapMLabel {
+    line-height: 1.5rem;
+}
+
+.sapUiRespGridBreak {
+    padding-right: 0.3em !important;
+}
+
+.sapUiFormM>.sapUiFormResGrid>.sapUiFormResGridMain>div {
+    padding: 0 0 0 0 !important;
+}
+
+.sapUiFormM:not(.sapUiFormEdit) .sapUiFormResGridCont>div {
+    padding-bottom: 0rem;
+}
+
+.sapUiFormResGrid>div {
+    padding: 0.25rem 0.75rem;
+}
+
+.sapUiLoSplitter.sapUiLoSplitterH>.sapUiLoSplitterBar {
+    width: 0.5rem;
+}
+
+.sapUiLoSplitter.sapUiLoSplitterV>.sapUiLoSplitterBar {
+    height: 0.5rem;
+}
+
+.sideNavigation .sapUiIcon {
+    font-size: 22px;
+}
+
+.sideNavigation .sapTntNavLIItem {
+    height: 3rem !important;
+}
+
+.sapUiTableOverlayArea {
+    height: auto;
+    top: 30px;
+}
+
+.sapUiTable.sapUiTableOverlay>div::after {
+    content: unset !important;
+}
+
+.sapUiTable.sapUiTableOverlay .sapUiTableExt {
+    pointer-events: unset !important;
+    -webkit-user-select: unset !important;
+    -moz-user-select: unset !important;
+    -ms-user-select: unset !important;
+    user-select: unset !important;
+}
+
+/* testing */
+div[id*="idForm"] .sapMText {
+    padding-right: 0.25rem;
+}
+
+.statusIcon {
+    position: absolute;
+    padding: 3px 0 0 8px;
+}
+
+.headerClear {
+    background-color: white !important;
+    margin-bottom: .2rem !important;
+}
+
+.headerClear.sapMITH.sapUiSizeCompact.sapMITBInLine.sapMITBTextOnly .sapMITBContentArrow {
+    height: 0rem !important;
+}
+
+.headerClear.sapMITH.sapUiSizeCompact.sapMITBInLine.sapMITBTextOnly .sapMITBVertical.sapMITBFilter {
+    height: 1.8rem;
+}
+
+.fontWeight600 {
+    font-weight: 600;
+}
+
+.fontWeight600-med {
+    font-weight: 600;
+    font-size: medium;
+}
+
+.fontWeight600-sml {
+    font-weight: 600;
+    font-size: small;
+}
+
+.NovPanel .sapUiTableHeaderRow {
+    background-color: var(--colorTblGreyHdr) !important;
+}
+
+.hideBusyIndicator .sapUiLocalBusyIndicatorAnimation {
+    visibility: hidden;
+}
+
+div[id$="idKpiSplitter-splitbar-0"] {
+    width: 0px !important;
+}
+
+
+span[id*='idTableLineItems'].sapUiTableTreeIcon {
+    margin-right: 5px;
+}
+
+.smallTableHeader .sapUiTableColHdrTr {
+    height: 34px !important;
+}
+
+.smallerToolbar.sapMTB {
+    height: 2rem;
+}
+
+.graph-expand {
+    position: absolute;
+    border-radius: 100%;
+    border: 1px solid #959595;
+    background: white;
+    width: 18px;
+    height: 18px;
+    z-index: 620;
+    line-height: 0;
+    padding-top: 2px;
+}
+
+.panelMinToolBar {
+    height: 90%;
+}
+
+.toolBarTopBorder {
+    margin-top: .7rem;
+    border-top: #eff4f9;
+    border-top-style: solid;
+    border-width: 1px;
+}
+
+span[id="idSaveDdialog"] {
+    padding-left: 4rem;
+    padding-top: 2rem;
+    text-align: center !important;
+}
+
+.hideOverflow>.sapMPageEnableScrolling {
+    overflow: hidden hidden !important;
+}
+
+.toolInfoClass .messageIcon .sapMBtnIcon {
+    color: #99fdae !important;
+}
+
+.toolWarningClass .messageIcon .sapMBtnIcon {
+    color: #f0e902 !important;
+}
+
+.toolErrorClass .messageIcon .sapMBtnIcon {
+    color: #ff5656 !important;
+}
+
+td.sapUiTableCellDummy {
+    background: white;
+}
+
+.validationError {
+    border: red;
+    border-style: solid;
+    border-width: 1px;
+}
+
+.colorToolBar {
+    background-color: var(--colorToolBar);
+}
+
+.openMenuPanel .sapMPanelContent {
+    height: -webkit-fill-available;
+}
+
+.maxTextHeight .sapMDialogScroll {
+    height: 100%;
+}
+
+.maxTextHeight .sapMDialogScrollCont {
+    height: 100% !important;
+}
+
+.maxTextHeight.sapUiSizeCompact .sapMInputBase.sapMTextArea {
+    height: 100%;
+}
+
+div[id="idFcastComments-scroll"].sapMDialogScroll,
+div[id="idProjectNotes-scroll"].sapMDialogScroll,
+div[id="idProjSelectDialog-scroll"].sapMDialogScroll {
+    height: 100% !important;
+}
+
+.chkBoxCenter.sapUiSizeCompact .sapMCbBg {
+    top: 0.35rem !important;
+}
+
+/*START OPEN PROJECT PANEL*/
+.sapMSplitContainerMaster {
+    width: 620px;
+}
+
+.sapMSplitContainerHideMode>.sapMSplitContainerMasterHidden {
+    transform: translate3d(-620px, 0, 0) !important;
+    transition: all 1000ms !important;
+    -webkit-transform: translate3d(-620px, 0, 0) !important;
+    -webkit-transition: all 1000ms !important;
+}
+
+.sapMSplitContainerHideMode>.sapMSplitContainerMasterVisible {
+    transition: all 1000ms !important;
+    -webkit-transition: all 1000ms !important;
+}
+
+.sapMSplitContainerHideMode>.sapMSplitContainerMaster {
+    transform: translate3d(0, 0, 0);
+    transition: all 1000ms;
+    -webkit-transform: translate3d(0, 0, 0);
+    -webkit-transition: all 1000ms;
+}
+
+.sapMPage>section[id*="idOpenProject"] {
+    top: 3.5rem !important;
+}
+
+section[id*="idOpenProject"] .sapMFlexBoxAlignContentStretch {
+    height: 36px !important;
+}
+
+.novOpenInput.sapMInputBase {
+    height: 2rem !important;
+    padding-right: 10px;
+    width: 280px !important;
+}
+
+.novOpenInput.sapMLabel {
+    padding-left: 10px;
+    padding-right: 10px;
+    width: 150px;
+}
+
+.CostElementPanel .sapMFlexItem {
+    width: 100%;
+}
+
+.novPersonResponsible {
+    padding: 3em 0em 2em 0em;
+}
+
+
+/*FINISH OPEN PROJECT PANEL*/
+
+div[id="idAddCost"] {
+    width: 50%;
+}
+
+.NovFlexPBP .sapUiFixFlexFixed {
+    padding-bottom: 20px;
+}
+
+
+/* Perso Dialog Box END*/
+.hideRootSelection div[aria-level="1"]>div.sapUiTableRowSelectionCell::after {
+    visibility: hidden;
+}
+
+span[data-totalfld="yes"] {
+    padding-right: 6px;
+}
+
+span[data-icontype="PD"] {
+    transform: rotate(90deg);
+}
+
+span[data-icontype="NP"] {
+    transform: scaley(.8) translatey(-1px);
+}
+
+span[data-icontype="NE"] {
+    transform: scale(1.1, 0.6) translatey(-1px);
+}
+
+
+/* span[data-planning-allowed="no"] {
+    color: var(--colorBgDarkGray) !important;
+}
+
+.ignorePlanning span[data-planning-allowed="no"] {
+    color: #333 !important;
+} */
+
+span[data-activity-element="yes"] {
+    font-size: .775rem !important;
+}
+
+
+button[data-buttoncolor="green"]>span>span.sapMBtnIcon {
+    color: var(--colorGreenIcon) !important;
+}
+
+button[data-buttoncolor="blue"]>span>span.sapMBtnIcon {
+    color: var(--colorBlueIcon) !important;
+}
+
+button[data-buttoncolor="red"]>span>span.sapMBtnIcon {
+    color: var(--colorRedIcon) !important;
+}
+
+.fontOutline {
+    text-shadow: 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px #fbfbfb, 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline), 0 0 3px var(--textOutline);
+}
+
+.sapGanttUlcDimensionPath {
+    fill-opacity: 1;
+    fill: #2775bd;
+}
+
+.hyperLinkColor.sapMLnk {
+    color: var(--colorLinkText);
+    text-decoration: underline;
+}
+
+a[data-text-color="green"].hyperLinkRiskColor.sapMLnk {
+    color: var(--colorGreenText);
+    text-decoration: underline;
+}
+
+a[data-text-color="red"].hyperLinkRiskColor.sapMLnk {
+    color: var(--colorRedText);
+    text-decoration: underline;
+}
+
+.sapUiTableCtrlScr span[data-text-color="red"] {
+    color: var(--colorRedText);
+}
+
+.sapUiTableCtrlScr span[data-text-color="green"] {
+    color: var(--colorGreenText);
+}
+
+
+.hyperLinkColor.sapMLnkDsbl,
+.hyperLinkRiskColor.sapMLnkDsbl {
+    opacity: unset;
+    text-decoration: unset !important;
+}
+
+.historyDialog .sapMDialogScroll {
+    height: 100% !important;
+}
+
+.deltaSeparator {
+    border-top: #dedede;
+    border-width: 1px 0 0 0;
+    border-style: dotted;
+    /*padding-top: 5px;*/
+}
+
+.deltaText {
+    font-size: 1rem !important;
+    font-weight: bold !important;
+}
+
+.colorNegative .sapMText.deltaChangeLblColor {
+    color: var(--colorRedText) !important;
+}
+
+.colorPositive .sapMText.deltaChangeLblColor {
+    color: var(--colorGreenText) !important;
+}
+
+.colorNegative .sapUiIcon {
+    transform: rotate(180deg);
+}
+
+.deltaTileRight {
+    margin: 0rem 0rem 0rem 0.5rem !important;
+}
+
+.idDeltaLabel .sapMLabel {
+    font-weight: bold !important;
+}
+
+.flexMicro {
+    margin-left: 1rem;
+}
+
+.delBudget .sapSuiteDMCBarInternal {
+    background-color: var(--colorDeltaBlue);
+    /*height: 1rem;*/
+}
+
+.delEac .sapSuiteDMCBarInternal {
+    background-color: var(--colorDeltaGreen);
+}
+
+.delEac .sapSuiteDMCBar {
+    height: 0.7rem;
+}
+
+.delBudget .sapSuiteDMCBar {
+    height: 0.7rem;
+}
+
+.sapSuiteDMCLbls {
+    justify-content: space-evenly !important;
+}
+
+img[id="idLogo"] {
+    width: 7rem;
+}
+
+.logo {
+    width: 2rem;
+    padding: 0 0 0 20px;
+}
+
+.NovProjectSelectBar {
+    background-color: var(--colorToolBar) !important;
+    border-top: 1px solid var(--colorToolBarBorder) !important;
+}
+
+.NovToolbar .sapMBarRight {
+    /*left: 20px!important;*/
+    right: unset;
+}
+
+.sapUiTableRowHidden .sapUiTableCell {
+    box-sizing: border-box;
+    border-right: 0px;
+    border-bottom: 0px;
+    background-color: white;
+}
+
+.PBPinput .sapMInputBaseContentWrapper {
+    border: none;
+    background: #ffffff;
+}
+
+tr[id*="idPlanByPeriodTable"]:not([id$="fixed"]):not([aria-selected="true"]) {
+    background-color: var(--colorBgLightGray);
+
+}
+
+.PBPStatus {
+    margin-left: 5px;
+}
+
+.PBPInfo {
+    text-align: left;
+    border-color: #d2d2d2;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 3px;
+    padding: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-right: 5px;
+}
+
+.redStatus .PBPInfo {
+    -webkit-text-fill-color: red !important;
+}
+
+
+/* need to change*/
+
+.sapUiBlockLayer,
+.sapUiLocalBusyIndicator {
+    background-color: rgba(250, 250, 250, 0.3) !important;
+}
+
+
+.sapMPersoDialog:not(.sapMDialogPhone) .sapMDialogScroll {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.sapMILI {
+    height: 2.025rem;
+}
+
+.sapMCbBg {
+    height: .8rem;
+    width: .8rem;
+    line-height: .85rem;
+}
+
+.sapMILILabel {
+    font-size: 0.9rem;
+}
+
+.treeText {
+    margin-left: 10px;
+}
+
+.initRows {
+    border-bottom: aliceblue;
+}
+
+.lineItem .sapUiTableTreeIcon {
+    -webkit-text-fill-color: lightgrey;
+}
+
+
+/* need to change*/
+
+.sapUiTableTreeIcon {
+    width: 1rem;
+}
+
+/* group heading color*/
+
+.rollUp tr[aria-level="1"]:not([id$="fixed"]) {
+    /*background-color: var(--colorBgLightGray);*/
+    background-color: var(--colorSubTotalRow);
+    /*font-weight: normal!important;*/
+}
+
+.rollUp tr[aria-level="1"][id$="fixed"] {
+    background-color: var(--colorFixedColumn) !important;
+    /*font-weight: normal!important;*/
+}
+
+
+/* ui5 1.60 fix*/
+.lineItems .sapUiTableFixedFirstBottomRow,
+.lineItemsPer .sapUiTableFixedFirstBottomRow,
+.subTotal .sapUiTableFixedFirstBottomRow,
+.rollUp .sapUiTableFixedFirstBottomRow,
+.risk .sapUiTableFixedFirstBottomRow {
+    background-color: var(--colorFixedBottomRow) !important;
+    font-weight: bold !important;
+}
+
+.lineItems tr[aria-level="1"]:not(.sapUiTableRowFirstFixedBottom):not(.sapUiTableFixedFirstBottomRow):not(.sapUiTableRowHidden),
+.lineItemsPer tr[aria-level="1"]:not(.sapUiTableRowFirstFixedBottom):not(.sapUiTableFixedFirstBottomRow):not(.sapUiTableRowHidden),
+.subTotal tr[aria-level="1"]:not(.sapUiTableRowFirstFixedBottom):not(.sapUiTableFixedFirstBottomRow):not(.sapUiTableRowHidden),
+.risk tr[aria-level="1"]:not(.sapUiTableRowFirstFixedBottom):not(.sapUiTableFixedFirstBottomRow):not(.sapUiTableRowHidden) {
+    background-color: var(--colorSubTotalRow) !important;
+    font-weight: bold !important;
+}
+
+.lineItems .sapUiTableRowFirstFixedBottom,
+.lineItemsPer .sapUiTableRowFirstFixedBottom,
+.subTotal .sapUiTableRowFirstFixedBottom,
+.rollUp .sapUiTableRowFirstFixedBottom,
+.risk .sapUiTableRowFirstFixedBottom {
+    background-color: var(--colorFixedBottomRow) !important;
+    font-weight: bold !important;
+}
+
+.lineItemsPer tr[aria-level="2"] {
+    background-color: var(--colorSubTotalLevel2);
+    font-weight: bold;
+}
+
+.kpiHeading {
+    min-width: -webkit-fill-available;
+    border-bottom-color: #dcecf0;
+    border-style: solid;
+    border-width: 0.1em;
+}
+
+.kpiGraphBorder {
+    border: #dcecf0;
+    border-style: solid;
+    border-width: 1px;
+}
+
+tr[id*="idDetForecastDist"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idCumPeriodViewTable"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idPeriodViewTable"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idKPIVariationsTable"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idPlanByPeriodTable"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idPlanByPeriodKPITable"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idProgressTable"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idTableLineItems-"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idTableLineItemsPer"][id$="fixed"][aria-level="3"],
+tr[id*="idTableValueCategory"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idTableForecast"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idTablePO"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idScenarioTable"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idDetailForecast"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idScenarioKpiTable"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idAllocationTable"][id$="fixed"]:not([aria-level="1"]),
+tr[id*="idVariationsTable"][id$="fixed"],
+tr[id*="idDeliverySh"][id$="fixed"] {
+    background-color: var(--colorFixedColumn) !important;
+}
+
+table[id*="GanttResourcesTable-header"].sapUiTableHeaderRow {
+    height: 29px !important;
+}
+
+td[data-sap-ui-colid*="idCumPeriodViewTableActual"],
+td[data-sap-ui-colid*="idCumPeriodViewTablePrev.P"] {
+    background-color: var(--colorBgLightGray);
+}
+
+:not(.sapUiTableRowHidden)>td[id*="idPlanByPeriodKPITable-rows"].sapUiTableCellLastFixed,
+:not(.sapUiTableRowHidden)>td[id*="idPeriodViewTable-rows"].sapUiTableCellLastFixed,
+:not(.sapUiTableRowHidden)>td[id*="idPlanByPeriodTable-rows"].sapUiTableCellLastFixed,
+:not(.sapUiTableRowHidden)>td[id*="idDetForecastDist-rows"].sapUiTableCellLastFixed,
+:not(.sapUiTableRowHidden)>td[id*="idKPIVariationsTable-rows"].sapUiTableCellLastFixed,
+:not(.sapUiTableRowHidden)>td[id*="idDeliverySh-rows"].sapUiTableCellLastFixed,
+.totalRows :not(.sapUiTableRowHidden)>td[id*="idCumPeriodViewTable-rows"].sapUiTableCellLastFixed,
+.totalRows :not(.sapUiTableRowHidden)>td[id*="idCumPeriodViewTable-rows"].sapUiTableCellLastFixed {
+    background-color: var(--colorColumnTotal);
+}
+
+:not(.sapUiTableRowHidden):not([aria-level="1"]):not(.sapUiTableRowFirstFixedBottom)>td[id*="idAllocationTable-rows"].sapUiTableCellLastFixed {
+    background-color: var(--colorColumnTotal);
+}
+
+
+.kpiLabel {
+    padding-top: 0.4em;
+}
+
+.kpiValueHighlight {
+    border-color: var(--colorToolBar) !important;
+    color: var(--colorKPILabelHighlight);
+}
+
+.budgetInRed {
+    color: var(--colorRedText);
+}
+
+.valueBox {
+    border-radius: 2px;
+    text-align: center;
+    margin: 0.1em;
+    border-color: var(--colorBgGray);
+    /*#dcd7d7;*/
+    border-style: solid;
+    border-width: 1px;
+    padding-right: .2em;
+    margin-left: 5px;
+    height: 27px;
+    padding-top: 0.2em;
+    font-size: .9rem;
+}
+
+.NovIconTab .sapMITBContent {
+    padding: 0.25rem;
+    position: relative;
+    background-color: white;
+}
+
+.NovIconTab .sapMITBHead {
+    margin: 0 0.75rem 0 0.25rem;
+    padding-top: 0 !important;
+}
+
+.NovPanel .sapMPanelContent {
+    padding: 0 0.25rem 2px 0;
+    overflow: hidden;
+    white-space: normal;
+    border-bottom: none;
+}
+
+.allocationPanel {
+    padding: 0.25rem .25rem 0 0.25rem !important;
+}
+
+.allocationPanel .sapMPanelContent {
+    padding: 0 !important;
+}
+
+.NovPanel .sapUiTf {
+    font-size: 14px;
+}
+
+.NovPanel .sapMBar {
+    height: 2rem !important;
+    line-height: 2rem;
+}
+
+.NovPanel .sapMTB {
+    height: 2rem !important;
+}
+
+.hideChartToolbar .sapMTB {
+    height: 0 !important;
+    /*visibility: hidden;*/
+}
+
+.NovMainPage .sapMBtn {
+    height: 2rem;
+}
+
+.NovMainPage .sapMBtnInner {
+    height: 1.6rem;
+}
+
+.NovMainPage .sapMBtnIcon {
+    line-height: 1.375rem;
+}
+
+.NovMainPage .sapMBtnContent {
+    line-height: 1.375rem;
+}
+
+.NovCombo {
+    border-radius: 5px !important;
+}
+
+.NovPanel .sapMSlt {
+    height: 1.5rem;
+    margin: 0px 0px 1px 11px !important;
+    /*margin: 0!important;*/
+    vertical-align: unset;
+}
+
+.NovPanel .sapMSlt>.sapMSltLabel {
+    line-height: 1.5rem;
+}
+
+.NovPanel .sapMSltArrow {
+    line-height: 1.5rem;
+}
+
+.idApp {
+    height: calc(100% - 0rem) !important;
+}
+
+.NovToolBarSpacer {
+    width: 3000px !important;
+}
+
+.noveSubTotal {
+    background-color: lightgoldenrodyellow !important
+}
+
+tr[data-mydata="ST"] {
+    background-color: lightgoldenrodyellow !important;
+}
+
+@font-face {
+    font-family: 'BusinessSuiteInAppSymbols';
+    src: url('../fonts/BusinessSuiteInAppSymbols.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'SAP-icons-TNT';
+    src: url('../fonts/SAP-icons-TNT.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'SAP-workbench';
+    src: url('../fonts/SAP-workbench.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+.noveNotifBtnRed .sapMBtnInner .sapMBtnContent {
+    color: white;
+    top: -0.4rem;
+    font-size: 0.50rem;
+    font-weight: lighter;
+    background: #bb0000;
+    border-radius: 0.5rem;
+    position: relative;
+    height: 0.9rem;
+    line-height: 1rem;
+    /*font-weight: bold;*/
+    text-align: center;
+    box-sizing: border-box;
+    min-width: 1rem;
+    margin-left: -0.75rem;
+}
+
+.noveNotifBtnGreen .sapMBtnInner .sapMBtnContent {
+    color: white;
+    top: -0.4rem;
+    font-size: 0.50rem;
+    font-weight: lighter;
+    background: rgb(25, 169, 121);
+    border-radius: 0.5rem;
+    position: relative;
+    height: 0.9rem;
+    line-height: 1rem;
+    /*font-weight: bold;*/
+    text-align: center;
+    box-sizing: border-box;
+    min-width: 1rem;
+    margin-left: -0.75rem;
+}
+
+
+.sapMSplitContainerMaster .sapMPageHeader {
+    background-color: #e8eff6 !important;
+}
+
+.logoImg {
+    margin-left: -2px !important;
+}
+
+
+/* SHELL BAR*/
+
+.sapFShellBar {
+    height: 2rem !important;
+    padding-left: .5rem !important;
+    background-color: #c9d8e7;
+}
+
+.sapFShellBar .sapFShellBarOTB {
+    height: 2rem !important;
+    padding: 0 0rem !important;
+}
+
+.sapFShellBar .sapFShellBarHomeIcon {
+    height: 1.5rem !important;
+}
+
+.sapFShellBar.sapFShellBarSizeTablet .sapFShellBarOTB {
+    padding: 0px 0rem !important;
+}
+
+.sapFAvatarXS {
+    height: 1.5rem !important;
+    width: 1.5rem !important;
+}
+
+.sapFShellBar .sapFShellBarOTB .sapFShellBarSecondTitle {
+    width: fit-content !important;
+    font-size: 1rem !important;
+}
+
+
+.NovIconTab .sapMITBInLine.sapMITBTextOnly .sapMITBVertical.sapMITBFilter {
+    height: 2rem;
+}
+
+.NovIconTab .sapMITBTextOnly .sapMITBVertical {
+    height: 2rem;
+}
+
+.NovIconTab .sapMITBTextOnly .sapMITBFilter .sapMITBText {
+    height: 1.5rem;
+    line-height: 1.5rem !important;
+    padding-top: 0 !important;
+}
+
+.NovIconTab .sapMITBInLine.sapMITBTextOnly .sapMITBVertical.sapMITBFilter .sapMITBContentArrow {
+    height: 0 !important;
+}
+
+.NovIconTab .sapMITBInLine .sapMITBHead .sapMITBFilter .sapMITBText {
+    margin: 0.1875rem 0 .1875rem 0 !important;
+}
+
+
+/* Table Header width*/
+
+.sapUiTableColHdrCnt {
+    min-height: 0rem !important;
+    height: 1.7rem !important;
+}
+
+.sapUiTableHeaderDataCell {
+    padding-top: 2px !important;
+    padding-bottom: 7px !important;
+}
+
+
+.sapMLnkEmphasized {
+    text-decoration: underline;
+}
+
+.rangeIcon {
+    margin-right: 10px;
+}
+
+
+/*sapMBtnCustomIcon sapMBtnIcon sapMBtnIconLeft sapUiIcon*/

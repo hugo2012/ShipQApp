@@ -1,0 +1,31 @@
+<mvc:View id="viewResGanttChart" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	controllerName="com.noveco.pmwb.controller.resourceGanttChart" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:gantt="sap.gantt.simple"
+	xmlns:l="sap.ui.layout" xmlns:config="sap.gantt.config" height="100%" width="100%">
+	<Page id="idResGanttChart" showHeader="false">
+		<gantt:GanttChartContainer id="resGanttContainer" enableCursorLine="false" class="sapUiSizeCompact resourceNoOverflow" enableTimeScrollSync="true">
+			<gantt:toolbar>
+				<gantt:ContainerToolbar id="resGanttToolbar" stepCountOfSlider="5">
+					<HBox >
+						<Button icon="sap-icon://cart-2" press="onClearSimulation" class="NovSmallButton" text="{i18n>res-005}" tooltip="{i18n>res-001}"
+							type="Transparent" enabled="{= ${header>/resGantt/allowDeallocate} ? ${header>/ctrl/edit} : false }"/>
+						<Button icon="sap-icon://family-care" text="{i18n>res-013}" press="onProjAllocated" class="NovSmallButton" tooltip="{i18n>res-013}"
+							type="Transparent" enabled="{header>/resGantt/allocExists}"/>
+						<MultiComboBox id="multiSelectBox"  selectionChange="handleSelectionChange" selectionFinish="fnProjFilter" placeholder="Filter"
+							items="{ path: '/resnames', sorter: { path: 'Name' } }">
+							<core:Item key="{name}" text="{Name}"/>
+						</MultiComboBox>
+					</HBox>
+					<ToolbarSeparator/>
+					<!--<Button icon="sap-icon://manager-insight" press="onReport" class="NovSmallButton" tooltip="Report"-->
+					<!--		type="Transparent"/>-->
+					<Button icon="sap-icon://document-text" text="{i18n>report}" press="onReport" app:key="REPORT" type="Transparent"/>
+					<Button icon="sap-icon://manager-insight" text="{i18n>report2Label}" press="onReport" app:key="REPORT2" tooltip="{i18n>report2Label}" type="Transparent"/>	
+							
+				</gantt:ContainerToolbar>
+			</gantt:toolbar>
+			<core:Fragment fragmentName="com.noveco.pmwb.view.f.GanttProjectSim" type="XML"/>
+			<core:Fragment fragmentName="com.noveco.pmwb.view.f.GanttResources" type="XML"/>
+		</gantt:GanttChartContainer>
+	</Page>
+</mvc:View>

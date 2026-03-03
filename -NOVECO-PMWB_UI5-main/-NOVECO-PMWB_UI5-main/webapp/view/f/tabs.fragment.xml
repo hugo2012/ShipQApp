@@ -1,0 +1,61 @@
+<core:FragmentDefinition fragmentName="my.Fragment" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" height="100%">
+	<IconTabBar expandable="false" expanded="true" id="idIconTabBar" select="onIconTabBarSelect" stretchContentHeight="true"
+		applyContentPadding="false" class="NovIconTab sapUiSizeCompact"  tabDensityMode="Compact">
+		<items>
+			<IconTabFilter id="_IDGenIconTabFilter1" text="{i18n>screen-TabProjectKpi}" key="TAB_PROJECT_KPI" >
+				<mvc:XMLView id="_IDGenXMLView1" viewName="com.noveco.pmwb.view.ProjectKPI" width="100%" height="100%" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter2" text="{i18n>screen-TabGraphKpi}" key="TAB_GRAPH_KPI" >
+				<mvc:XMLView id="_IDGenXMLView2" viewName="com.noveco.pmwb.view.ProjectKPIGraphs" width="100%" height="800px" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter3" text="{i18n>screen-TabForecast}" key="TAB_FORECAST" >
+				<mvc:XMLView id="_IDGenXMLView3" viewName="com.noveco.pmwb.view.Forecast" width="100%" height="100%" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter4" text="{i18n>screen-TabPlanByPeriod}" key="TAB_PLAN_BY_PERIOD">
+				<mvc:XMLView id="_IDGenXMLView4" viewName="com.noveco.pmwb.view.PlanByPeriod" height="100%" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter5" text="{i18n>screen-TabProjProgress}" key="TAB_PROJ_PROGRESS" visible="{header>/toolBar/progressTab}" >
+				<mvc:XMLView id="_IDGenXMLView5" viewName="com.noveco.pmwb.view.Progress" height="100%" class="NovPanel"/>
+			</IconTabFilter>
+			
+			<IconTabFilter id="_IDGenIconTabFilter6" text="{i18n>screen-TabPerView}" key="TAB_PER_VIEW"  >
+				<mvc:XMLView id="_IDGenXMLView6" viewName="com.noveco.pmwb.view.PeriodView" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter7" text="{i18n>screen-TabCumulByPer}" key="TAB_CUMUL_BY_PER"  >
+				<mvc:XMLView id="_IDGenXMLView7" viewName="com.noveco.pmwb.view.CumulativeByPeriod" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter8" text="{i18n>screen-TabFcstLineItms}" key="TAB_FCST_LINE_ITMS"  >
+				<mvc:XMLView id="_IDGenXMLView8" viewName="com.noveco.pmwb.view.LineItems" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter9" text="{textModel>/textPool/tab_line_itms_by_per}" key="TAB_LINE_ITMS_BY_PER"  >
+				<mvc:XMLView id="_IDGenXMLView9" viewName="com.noveco.pmwb.view.LineItemsByPeriod" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter10" text="{i18n>screen-TabValueCategory}" key="TAB_VAL_CAT_BY_PER"  >
+				<mvc:XMLView id="_IDGenXMLView10" viewName="com.noveco.pmwb.view.ValueCategory" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter11" text="{i18n>screen-TabProjectNotes}" key="TAB_PROJECT_NOTES" >
+				<mvc:XMLView id="_IDGenXMLView11" viewName="com.noveco.pmwb.view.ProjectNotes"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter12" text="{i18n>screen-TabVarAndIssues}" key="TAB_VAR_AND_ISSUES" >
+				<mvc:XMLView id="_IDGenXMLView12" viewName="com.noveco.pmwb.view.Variations" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter13" text="{i18n>screen-TabDetailedCtcPlan}" key="TAB_DET_CTC_PLAN"
+				visible="{header>/toolBar/detCtcPlanTab}">
+				<mvc:XMLView id="_IDGenXMLView13" viewName="com.noveco.pmwb.view.DetailForecasting" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter14" text="{i18n>screen-TabRiskManagement}" key="TAB_RISKS"  visible="{header>/toolBar/riskManagementTab}">
+				<mvc:XMLView id="_IDGenXMLView14" viewName="com.noveco.pmwb.view.RiskAnalysis" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter15" text="{i18n>screen-TabPoDetails}" key="TAB_PO_DETAILS" visible="{header>/toolBar/PurchaseOrdersTab}">
+				<mvc:XMLView id="_IDGenXMLView15" viewName="com.noveco.pmwb.view.PurchaseOrders" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter16" text="{i18n>screen-TabSoDetails}" key="TAB_SO_DETAILS" visible="{header>/toolBar/SalesOrdersTab}">
+				<mvc:XMLView id="_IDGenXMLView16" viewName="com.noveco.pmwb.view.SalesOrders" class="NovPanel"/>
+			</IconTabFilter>
+			<IconTabFilter id="_IDGenIconTabFilter17" text="{i18n>screen-TabMilestone}" key="TAB_MILESTONES" visible="{header>/toolBar/milestoneTab}">
+				<mvc:XMLView id="_IDGenXMLView17" viewName="com.noveco.pmwb.view.Milestone" class="NovPanel"/>
+			</IconTabFilter>
+
+		</items>
+	</IconTabBar>
+</core:FragmentDefinition>

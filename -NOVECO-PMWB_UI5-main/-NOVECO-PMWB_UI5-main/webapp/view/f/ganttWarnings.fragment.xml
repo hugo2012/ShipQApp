@@ -1,0 +1,35 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:ut="sap.ui.table" height="100%">
+	<Dialog showHeader="false" contentWidth="700px" contentHeight="300px">
+		<content>
+			<Table id="idWarnings" fixedLayout="false" items="{path: '/warnings'}" mode="SingleSelectMaster">
+				<columns>
+					<Column width="2rem">
+						<Text text=""/>
+					</Column>
+					<Column width="20rem">
+						<Text text="Description"/>
+					</Column>
+					<Column width="10rem">
+						<Text text="Id"/>
+					</Column>
+					<Column>
+						<Text text="Reason"/>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<core:Icon src="{Type}" color="{Color}"/>
+							<Link text="{ path: 'Text' }" press="onLinkPress"/>
+							<Label text="{ path: 'Title' }"/>
+							<Text text="{ path: 'Reason'}"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</content>
+		<beginButton>
+			<Button text="Close" press="onCloseDialog" type="Emphasized"/>
+		</beginButton>
+	</Dialog>
+</core:FragmentDefinition>

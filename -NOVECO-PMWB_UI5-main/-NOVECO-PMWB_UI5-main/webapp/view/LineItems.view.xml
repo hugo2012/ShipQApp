@@ -1,0 +1,20 @@
+<mvc:View xmlns="sap.m" 
+xmlns:core="sap.ui.core"
+xmlns:mvc="sap.ui.core.mvc" 
+xmlns:ut="sap.ui.table" 
+xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+controllerName="com.noveco.pmwb.controller.LineItems" 
+height="100%">
+	<Panel height="100%">
+		<ut:TreeTable id="idTableLineItems" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true" showNoData="true" enableColumnFreeze="true"
+		visibleRowCountMode="Auto" minAutoRowCount="1" fixedBottomRowCount="1" expandFirstLevel="true" fixedColumnCount="2" class="lineItems inputColorGrey" showColumnVisibilityMenu="true">
+			<ut:extension>
+				<OverflowToolbar class="NovSmallToolBar" app:tableId='idTableLineItems'>
+					<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarPerso" type="XML"/>
+				</OverflowToolbar>
+			</ut:extension>
+		</ut:TreeTable>
+
+	</Panel>
+
+</mvc:View>

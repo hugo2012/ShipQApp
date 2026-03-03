@@ -1,0 +1,1 @@
+{"version":3,"file":"MasterData.controller.js","names":["sap","ui","define","Controller","extend","onInit"],"sources":["MasterData-dbg.controller.js"],"mappings":"AAAAA,IAAIC,GAAGC,OAAO,CACb,8BACE,SAAUC,GACZ,aAEA,OAAOA,EAAWC,OAAO,wCAAyC,CAOjEC,OAAQ,WAER,GA8BF"}

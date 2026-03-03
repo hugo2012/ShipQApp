@@ -1,0 +1,15 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog
+		title="Cost Elements"
+		class="sapUiPopupWithPadding"
+		items="{/ChartOfAccountsSet}"
+		search="_handleValueHelpSearch_type"
+		confirm="_handleValueHelpClose_type"
+		cancel="_handleValueHelpClose_type">
+		<StandardListItem
+			title="{Ktopl}"
+			description="{Ktplt}" />
+	</SelectDialog>
+</core:FragmentDefinition>

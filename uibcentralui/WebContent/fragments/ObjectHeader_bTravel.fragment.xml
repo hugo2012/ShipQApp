@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<ObjectHeader id="ObjectHeader" title="{detail>/TaskTitle}" number="{detail>/Amount}" numberUnit="{detail>/Currency}">
+		<statuses>
+			<ObjectStatus
+				text="{parts: [{path: 'config>/viewMode/outbox'}, {path: 'additionalDetail>/CreatedOn'}, {path: 'additionalDetail>/CompletedOn'}], formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.fnFormatDateMode'}"
+				tooltip="{parts: [{path: 'config>/viewMode/outbox'}, {path: 'i18n>custom.tooltip.creationDate'}, {path: 'i18n>custom.tooltip.completedDate'}], formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.fnFormatDateTooltipMode'}"/>
+		</statuses>
+		<attributes>
+			<ObjectAttribute text="{detail>/Name}"/>
+			<ObjectAttribute text=""/>
+		</attributes>
+	</ObjectHeader>
+</core:FragmentDefinition>

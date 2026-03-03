@@ -1,0 +1,1 @@
+{"version":3,"file":"Slider.js","names":["sap","ui","define","Slider","prototype","onclick","oEvent","extend","renderer"],"sources":["Slider-dbg.js"],"mappings":"AAAAA,IAAIC,GAAGC,OAAO,CACZ,yBACC,SAASC,GACV,aAEDA,EAAOC,UAAUC,QAAU,SAASC,GAEpC,EAEC,OAAOH,EAAOI,OAAO,eAAgB,CACnCC,SAAU,CAAE,GAEhB"}

@@ -1,0 +1,14 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:ut="sap.ui.table"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" height="100%">
+	<Panel height="100%" class="NovPanel sapUiNoContentPadding sapUiSizeCompact">
+		<ut:Table id="idCommentsTable" selectionMode="None" selectionBehavior="RowOnly" enableColumnReordering="true" rowHeight="26px"
+			showColumnVisibilityMenu="true" visibleRowCountMode="Auto" alternateRowColors="true" class="novInputBox inputColorGrey">
+			<ut:extension>
+				<OverflowToolbar id="idCommentToolbar" class="sapUiSizeCompact" app:persoId="idCommentsTable">
+					<ToolbarSpacer/>
+					<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarPerso" type="XML"/>
+				</OverflowToolbar>
+			</ut:extension>
+		</ut:Table>
+	</Panel>
+</core:FragmentDefinition>

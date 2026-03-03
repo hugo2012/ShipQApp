@@ -1,0 +1,22 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<UploadCollection id="Attachments" items="{path: 'attachments>/', sorter: [{path:'CreatedAt', descending: true}]}"
+		uploadEnabled="{settings>/AddAttachments}" uploadUrl="{settings>/UploadUrl}" multiple="{settings>/MultipleFilesUpload}"
+		sameFilenameAllowed="true" noDataText="{i18n>view.Attachments.noAttachments}" maximumFileSize="{settings>/MaximumFileSize}"
+		mimeType="{settings>/MimeType}" fileSizeExceed="onAttachmentFileSizeExceed" typeMissmatch="onAttachmentTypeMissmatch"
+		beforeUploadStarts="onAttachmentBeforeUploadStarts" change="onAttachmentChange" fileDeleted="onAttachmentFileDeleted"
+		uploadComplete="onAttachmentUploadComplete">
+		<items>
+			<UploadCollectionItem contributor="{attachments>CreatedByName}" documentId="{attachments>ID}" fileName="{attachments>FileName}"
+				mimeType="{attachments>mime_type}"
+				uploadedDate="{path: 'attachments>CreatedAt', formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.fnFormatFragmentDate'}"
+				url="{ path: 'attachments>__metadata/media_src', formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.getRelativeMediaSrcAtt' }"
+				enableEdit="false" visibleEdit="false" enableDelete="{attachments>AttachmentSupports/Delete}"
+				visibleDelete="{attachments>AttachmentSupports/Delete}">
+				<attributes>
+					<ObjectAttribute text="{path: 'attachments>FileSize', formatter:'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.formatFileSize_Att'}"/>
+				</attributes>
+			</UploadCollectionItem>
+		</items>
+		<parameters/>
+	</UploadCollection>
+</core:FragmentDefinition>

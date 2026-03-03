@@ -1,0 +1,53 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.noveco.pmwb.controller.ProjectKPIGraphs" xmlns:core="sap.ui.core"
+	xmlns:mic="sap.suite.ui.microchart" xmlns:viz="sap.viz.ui5.controls" xmlns:l="sap.ui.layout" xmlns:html="http://www.w3.org/1999/xhtml"
+	height="100%" width="100%">
+	<Panel id="graphPanel" height="100%" width="100%">
+		<l:Splitter id='splitter1' orientation="Vertical">
+			<Panel height="100%" width="auto">
+				<l:Splitter id='splitter2'>
+					<Panel height="100%" id="id11" width="100%">
+						<layoutData><l:SplitterLayoutData size="25%"/></layoutData>
+					</Panel>
+					<Panel id="id12" height="100%" width="100%">
+						<layoutData><l:SplitterLayoutData size="25%"/></layoutData>
+					</Panel>
+					<Panel height="100%" id="id13" width="auto">
+						<layoutData><l:SplitterLayoutData size="25%"/></layoutData>
+					</Panel>
+					<Panel height="100%" id="id14" width="100%">
+						<layoutData><l:SplitterLayoutData size="25%"/></layoutData>
+					</Panel>
+				</l:Splitter>
+				<layoutData><l:SplitterLayoutData size="33%"/></layoutData>
+			</Panel>
+			<Panel height="100%" width="100%">
+				<l:Splitter id='splitter3'>
+					<Panel height="100%" id="id21" width="100%">
+						<layoutData><l:SplitterLayoutData size="25%"/></layoutData>
+					</Panel>
+					<Panel height="100%" id="id22" width="100%">
+						<layoutData><l:SplitterLayoutData size="25%"/></layoutData>
+					</Panel>
+					<Panel height="100%" id="id23" width="100%">
+						<layoutData><l:SplitterLayoutData size="25%"/></layoutData>
+					</Panel>
+					<Panel height="100%" id="id24" width="100%">
+						<layoutData><l:SplitterLayoutData size="25%"/></layoutData>
+					</Panel>
+				</l:Splitter>
+				<layoutData><l:SplitterLayoutData size="33%"/></layoutData>
+			</Panel>
+			<Panel height="100%" width="100%">
+				<l:Splitter id='splitter4'>
+					<Panel height="100%" id="id31" width="100%">
+						<layoutData><l:SplitterLayoutData size="50%"/></layoutData>
+					</Panel>
+					<Panel height="100%" id="id32" width="100%">
+						<layoutData><l:SplitterLayoutData size="50%"/></layoutData>
+					</Panel>
+				</l:Splitter>
+				<layoutData><l:SplitterLayoutData size="33%"/></layoutData>
+			</Panel>
+		</l:Splitter>
+	</Panel>
+</mvc:View>

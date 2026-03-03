@@ -1,0 +1,31 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Button id="idOpenButton" enabled="{header>/toolBar/btnOpen}" icon="sap-icon://open-folder" press="onOpenPress"
+		text="{=${header>/ui/position} === 'Vertical' ? ${i18n>labelOpen} : ''}" tooltip="{i18n>T12}" type="Transparent">
+		<layoutData>
+			<OverflowToolbarLayoutData id="_IDGenOverflowToolbarLayoutData1" priority="NeverOverflow"/>
+		</layoutData>
+	</Button>
+	<Button id="idEditButton" icon="{=${header>/toolBar/chgMode} ? 'sap-icon://display' : 'sap-icon://edit'}"
+		enabled="{header>/toolBar/btnEdit}" press="onEditPress" class="displayToggleIconFix"
+		text="{=${header>/ui/position} !== 'Vertical' ? '' : ${header>/toolBar/chgMode} ? ${i18n>S13} : ${i18n>S14}}"
+		tooltip="{i18n>S13}/{i18n>S14}" type="{=${header>/toolBar/chgMode} ? 'Emphasized' : 'Transparent' }">
+		<layoutData>
+			<OverflowToolbarLayoutData id="_IDGenOverflowToolbarLayoutData2" priority="NeverOverflow"/>
+		</layoutData>
+	</Button>
+	<Button id="idSaveButton" enabled="{header>/toolBar/btnSave}" icon="sap-icon://save" press="onSavePress"
+		text="{=${header>/ui/position} === 'Vertical' ? ${i18n>labelSave} : ''}" tooltip="{i18n>labelSave}" type="Transparent">
+		<layoutData>
+			<OverflowToolbarLayoutData id="_IDGenOverflowToolbarLayoutData3" priority="NeverOverflow"/>
+		</layoutData>
+	</Button>
+	<Button id="idRefresh" enabled="{header>/toolBar/btnRecalc}" icon="sap-icon://synchronize" press="onRecalculate" text="{i18n>P51}"
+		tooltip="{i18n>P51}" type="Transparent" visible="{header>/ui/btnRecalcVisible}"/>
+	<Button id="idCancel" icon="sap-icon://sys-cancel-2" press="onCancel" text="{i18n>P29}" tooltip="{i18n>P29}" type="Transparent"
+		enabled="{header>/toolBar/btnEdit}"/>
+	<ToolbarSeparator id="_IDGenToolbarSeparator4"/>
+	<Button id="_IDGenButton5" icon="sap-icon://accelerated" press=".fnGanttSchedule" class="NovSmallButton" text="{i18n>labelSchedule}"
+		visible="{header>/ui/btnReschedule}" type="Transparent" enabled="{header>/ctrl/edit}" tooltip="{i18n>labelSchedule}"/>
+	<Button id="_IDGenButton6" icon="sap-icon://refresh" press=".fnReloadSimulation" text="{mainModel>/#textLabels/Reload/@sap:label}" class="NovSmallButton"
+		tooltip="{mainModel>/#textLabels/Reload/@sap:label}" type="Transparent" visible="{header>/ui/btnResGanttReload}"/>
+</core:FragmentDefinition>

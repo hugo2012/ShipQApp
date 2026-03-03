@@ -1,0 +1,86 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.noveco.pmwb.controller.Variations" height="100%"
+xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:common="sap.suite.ui.commons" xmlns:viz="sap.viz.ui5.controls" xmlns:l="sap.ui.layout" xmlns:ut="sap.ui.table" >
+	<l:Splitter orientation="Vertical" class="sapUiNoContentPadding">
+		<Panel height="100%">
+			<l:Splitter orientation="Horizontal">
+				<Panel id="idVarChartPanel10" height="100%">
+					<common:ChartContainer id="idVarChartContainer10" showFullScreen="true" showZoom="false" showPersonalization="false" autoAdjustHeight="true"
+						class="hideChartToolbar sapUiSizeCompact">
+						<common:content>
+							<common:ChartContainerContent>
+								<common:content>
+									<viz:VizFrame id="id10" uiConfig="{applicationSet:'fiori'}" height="100%" width="100%" vizType='bar' class="kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>
+								</common:content>
+							</common:ChartContainerContent>
+						</common:content>
+					</common:ChartContainer>
+					<layoutData><l:SplitterLayoutData size="50%"/></layoutData>
+				</Panel>
+				<Panel id="idVarChartPanel12" height="100%">
+					<common:ChartContainer id="idVarChartContainer12" showFullScreen="true" showZoom="false" showPersonalization="false" autoAdjustHeight="true"
+						class="hideChartToolbar sapUiSizeCompact">
+						<common:content>
+							<common:ChartContainerContent>
+								<common:content>
+									<viz:VizFrame id="id12" uiConfig="{applicationSet:'fiori'}" height="100%" width="100%" vizType='pie' class="kpiGraphBorder sapUiSizeCompact"/>
+								</common:content>
+							</common:ChartContainerContent>
+						</common:content>
+					</common:ChartContainer>
+				</Panel>
+				<Panel id="idVarChartPanel11" height="100%">
+					<common:ChartContainer id="idVarChartContainer11" showFullScreen="true" showZoom="false" showPersonalization="false" autoAdjustHeight="true"
+						class="hideChartToolbar sapUiSizeCompact">
+						<common:content>
+							<common:ChartContainerContent>
+								<common:content>
+									<viz:VizFrame id="id11" uiConfig="{applicationSet:'fiori'}" height="100%" width="100%" vizType='pie' class="kpiGraphBorder sapUiSizeCompact"/>
+								</common:content>
+							</common:ChartContainerContent>
+						</common:content>
+					</common:ChartContainer>
+					<layoutData><l:SplitterLayoutData size="25%"/></layoutData>
+				</Panel>
+			</l:Splitter>
+			<layoutData><l:SplitterLayoutData size="40%"/></layoutData>
+		</Panel>
+		<Panel height="100%">
+			<l:Splitter orientation="Horizontal">
+				<Panel height="100%">
+					<l:Splitter orientation="Vertical">
+						<Panel id="idVarChartPanel20" height="100%">
+							<common:ChartContainer id="idVarChartContainer20" showFullScreen="true" showZoom="false" showPersonalization="false" autoAdjustHeight="true"
+								class="hideChartToolbar sapUiSizeCompact">
+								<common:content>
+									<common:ChartContainerContent>
+										<common:content>
+											<viz:VizFrame id="id20" uiConfig="{applicationSet:'fiori'}" height="100%" width="100%" vizType='bar' class="kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>
+										</common:content>
+									</common:ChartContainerContent>
+								</common:content>
+							</common:ChartContainer>
+							<layoutData><l:SplitterLayoutData size="200px"/></layoutData>
+						</Panel>
+						<Panel height="100%">
+							<ut:Table id="idKPIVariationsTable" selectionMode="None" enableColumnReordering="false" rowHeight="26px" enableBusyIndicator="true"
+								showNoData="true" fixedColumnCount="1" visibleRowCountMode="Auto"  class="inputColorGrey"></ut:Table>
+						</Panel>
+					</l:Splitter>
+				</Panel>
+				<Panel height="100%">
+					<ut:Table id="idVariationsTable" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true" enableColumnFreeze="true"
+						showNoData="true" fixedColumnCount="1" visibleRowCountMode="Auto" fixedBottomRowCount="1" class="inputColorGrey subTotal">
+						<ut:extension>
+							<OverflowToolbar class="NovSmallToolBar" enabled="{header>/toolBar/toolBarsActive}" app:tableId='idVariationsTable'>
+								<Button id="idVarianWB" icon="sap-icon://collections-management" press="onWBVariations" class="NovSmallButton" tooltip="{i18n>S11}"/>
+								<ToolbarSpacer/>
+								<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarPerso" type="XML"/>
+							</OverflowToolbar>
+						</ut:extension>
+					</ut:Table>
+				</Panel>
+			</l:Splitter>
+		</Panel>
+	</l:Splitter>
+</mvc:View>

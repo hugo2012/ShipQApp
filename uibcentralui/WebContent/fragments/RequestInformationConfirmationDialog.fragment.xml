@@ -1,0 +1,25 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog id="RequestInformationConfirmationDialog"
+		title="{= ${settings>/requestMode} === 'FORWARD' ? ${i18n>view.Forward.title} : ${i18n>custom.central.requestInformation.title}}"
+		type="Message" contentWidth="440px">
+		<content>
+			<Text
+				text="{parts: ['i18n>custom.central.requestInformation.forwardQuestion', 'settings>/currentSelectedUserName' ], formatter: '.formatMessage'}"
+				width="100%"></Text>
+			<FlexBox direction="Column">
+				<Label text="{= ${settings>/requestMode} === 'FORWARD' ? ${i18n>XFLD_TextArea_Forward} : ${i18n>custom.central.requestInformation.note}}"
+					labelFor="ricd-comments" class="label_confirmDialogTextarea"></Label>
+				<TextArea id="ricd-comments"
+					placeholder="{= ${settings>/requiredComments} ? ${i18n>XMSG_COMMENT_MANDATORY} : ${i18n>XMSG_COMMENT_OPTIONAL}}"
+					required="{settings>/requiredComments}" liveChange="onRequestInformationConfirmationDialogCommentsLiveChanged" rows="3" width="100%"/>
+			</FlexBox>
+		</content>
+		<beginButton>
+			<Button id="ricd-submitBtn" text="{= ${settings>/requestMode} === 'FORWARD' ? ${i18n>XBUT_FORWARD} : ${i18n>XBUT_SUBMIT}}"
+				enabled="{= ${settings>/requiredComments} ? false : true }" press="onRequestInformationConfirmationDialogSubmitted"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>XBUT_CANCEL}" press="onRequestInformationConfirmationDialogCancelled"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

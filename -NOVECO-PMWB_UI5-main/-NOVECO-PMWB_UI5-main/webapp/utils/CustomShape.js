@@ -1,0 +1,2 @@
+sap.ui.define(["sap/gantt/simple/BasePath"],function(t){"use strict";const e=t.extend("com.noveco.pmwb.utils.CustomPath");e.prototype.getD=function(){const t=this.getAxisTime(),e=t.timeToView(this.getTime()),i=this.getRowYCenter();if(!e||!i){return null}return"M "+e+" "+(i-5)+"L "+(e-5)+" "+(i+5)+" "+"L "+(e+5)+" "+(i+5)+"\tZ"};return e});
+//# sourceMappingURL=CustomShape.js.map

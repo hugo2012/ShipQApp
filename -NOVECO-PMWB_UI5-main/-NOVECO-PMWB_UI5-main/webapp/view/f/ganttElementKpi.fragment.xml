@@ -1,0 +1,71 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form">
+	<f:Form editable="false" class="intervalForm sapUiSizeCompact">
+		<f:layout>
+			<f:ResponsiveGridLayout labelSpanM="5" adjustLabelSpan="false" emptySpanM="1" columnsM="2" singleContainerFullSize="false"/>
+		</f:layout>
+		<f:formContainers>
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#textLabels/CurrentBudget/@sap:label}">
+						<f:fields>
+							<Text textAlign="Right"
+								text="{ path: '/elementDetail/CurrentBudget', type: '.fnFloat2'}"></Text>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#textLabels/Eac/@sap:label}">
+						<f:fields>
+							<Text textAlign="Right"
+								text="{ path: '/elementDetail/Eac', type: '.fnFloat2'}"></Text>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#textLabels/ActualCost/@sap:label}">
+						<f:fields>
+							<Text textAlign="Right"
+								text="{ path: '/elementDetail/CostActual', type: '.fnFloat2'}"></Text>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="Commitmets">
+						<f:fields>
+							<Text textAlign="Right"
+								text="{ path: '/elementDetail/Commitments', type: '.fnFloat2'}"></Text>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="Cost To Complete">
+						<f:fields>
+							<Text textAlign="Right"
+								text="{ path: '/elementDetail/Ctc', type: '.fnFloat2'}"></Text>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="Plan POC, %">
+						<f:fields>
+							<Text textAlign="Right"
+								text="{ path: '/elementDetail/PocPlan', type: '.fnFloat1'}"></Text>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="Actual POC,%">
+						<f:fields>
+							<Text textAlign="Right"
+								text="{ path: '/elementDetail/PocActual', type: '.fnFloat1'}"></Text>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="BCWS">
+						<f:fields>
+							<Text textAlign="Right"
+								text="{ path: '/elementDetail/Bcws', type: '.fnFloat2'}"></Text>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="BCWP">
+						<f:fields>
+							<Text textAlign="Right"
+								text="{ path: '/elementDetail/Bcwp', type: '.fnFloat2'}"></Text>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+		</f:formContainers>
+	</f:Form>
+</core:FragmentDefinition>

@@ -1,0 +1,25 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<ActionSheet id="MoreActionSheet" placement="Top">
+		<buttons>
+			<Button text="{settings>/sendBack/text}" type="Default" visible="{= ${settings>/sendBack/visible} &amp;&amp; !${settings>/isOutBox}}"
+				enabled="{= ${settings>/sendBack/enabled}}" press="onSendBackBtnPressed"/>
+			<Button text="{settings>/addApproverAfter/text}" type="Default"
+				visible="{= ${settings>/addApproverAfter/visible} &amp;&amp; !${settings>/isOutBox}}" enabled="{= ${settings>/addApproverAfter/enabled}}"
+				press="onAddApproverAfterBtnPressed"/>
+			<Button text="{settings>/addApproverBefore/text}" type="Default"
+				visible="{= ${settings>/addApproverBefore/visible} &amp;&amp; !${settings>/isOutBox}}" enabled="{= ${settings>/addApproverBefore/enabled}}"
+				press="onAddApproverBeforeBtnPressed"/>
+			<Button text="{i18n>XBUT_MARK_AS_PROCESSED}" type="Default"
+				visible="{= ${settings>/markAsProcessed/visible} &amp;&amp; !${settings>/isOutBox}}" enabled="{= ${settings>/markAsProcessed/enabled}}"
+				press="onMarkAsProcessedPressed"/>
+			<Button text="{i18n>XBUT_FORWARD}" type="Default" visible="{= ${settings>/forward/visible} &amp;&amp; !${settings>/isOutBox}}"
+				enabled="{= ${settings>/forward/enabled}}" press="onForwardBtnPressed"/>
+			<Button text="{i18n>XBUT_FORWARD}" type="Default"
+				visible="{= ${settings>/customForward/visible} &amp;&amp; !${settings>/reply/visible} &amp;&amp; !${settings>/isOutBox}}"
+				enabled="{= ${settings>/customForward/enabled}}" press="onCustomForwardBtnPressed"/>
+			<Button text="{i18n>custom.central.requestInformation.button}" type="Default"
+				visible="{= ${settings>/request/visible} &amp;&amp; !${settings>/reply/visible} &amp;&amp; !${settings>/isOutBox}}"
+				enabled="{= ${settings>/request/enabled}}" press="onRequestBtnPressed"/>
+		</buttons>
+	</ActionSheet>
+</core:FragmentDefinition>

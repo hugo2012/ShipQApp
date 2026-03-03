@@ -1,0 +1,75 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.noveco.pmwb.controller.SalesOrders"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:ut="sap.ui.table" xmlns:f="sap.ui.layout.form"
+	xmlns:common="sap.suite.ui.commons" xmlns:viz="sap.viz.ui5.controls" xmlns:l="sap.ui.layout" xmlns:html="http://www.w3.org/1999/xhtml"
+	height="100%">
+	<Panel height="100%">
+		<headerToolbar>
+			<Toolbar>
+				<Label text="Sold-To Party: "/>
+				<Label text="{/ui/CustomerDetails}" class="soCustomer"/>
+				<ToolbarSeparator class="soSeparator"/>
+				<Label text="{i18n>labelSalesOrder}"/>
+				<Select id="idSalesOrder" selectedKey="{/ui/SalesOrderSelKey}" items="{/so_sel}" change="onDDSelectionChange" width="20rem"
+					enabled="{=${/ui/DistStatusLight} ? false:true}" app:FieldName='GV_SALES_ORDER_DETAILS_750' class="NovCombo">
+					<core:Item key="{vbelp}" text="{ path: 'vbelp'}"/>
+				</Select>
+				<Button type="Transparent" id="idDetails" icon="sap-icon://display" app:Action='DETAILS' tooltip="View Sales Order"
+					press="onToolBarBtnPressed" class="displayIconFix"/>
+				<Button type="Transparent" id="idTools" icon="sap-icon://edit" app:Action='EDIT' tooltip="Change Sales Order"
+					press="onToolBarBtnPressed"/>
+			</Toolbar>
+		</headerToolbar>
+		<Panel height="100%">
+			<Panel height="100%" id='kpiPanel'>
+				<l:Splitter id="idSplitterSO" orientation="Vertical">
+					<Panel height="100%">
+						<l:Splitter id="idSplitterSO2" orientation="Horizontal">
+							<Panel height="100%">
+								<core:Fragment fragmentName="com.noveco.pmwb.view.f.so_kpi_form" type="XML"/>
+								<Panel height="calc(100% - 160px)">
+									<common:ChartContainer id="idSOChartContainer" showFullScreen="true" showZoom="false" showPersonalization="false" autoAdjustHeight="true"
+										class="hideChartToolbar sapUiSizeCompact">
+										<common:content>
+											<common:ChartContainerContent>
+												<common:content>
+													<viz:VizFrame id="id10" uiConfig="{applicationSet:'fiori'}" width="100%" class="v-m-legends kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>
+												</common:content>
+											</common:ChartContainerContent>
+										</common:content>
+									</common:ChartContainer>
+								</Panel>
+							</Panel>
+							<Panel height="100%" width="100%" id="invPaymentPanel">
+								<ut:Table id="idBills" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true"
+									minAutoRowCount="1" showNoData="true" fixedColumnCount="2" visibleRowCountMode="Auto" class="inputColorGrey lineItems"
+									fixedBottomRowCount="1"></ut:Table>
+								<layoutData><l:SplitterLayoutData size="900px"/></layoutData>
+							</Panel>
+						</l:Splitter>
+						<!--</Panel>-->
+					</Panel>
+					<Panel height="100%">
+						<ut:Table id="idBillingPlan" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true"
+							minAutoRowCount="1" showNoData="true" fixedColumnCount="2" visibleRowCountMode="Auto" class="lineItems inputColorGrey novInputBox">
+							<ut:extension>
+								<OverflowToolbar class="NovSmallToolBar toolBarTopBorder">
+									<Button type="Ghost" id="idCreateBtn" icon="sap-icon://sys-add" app:Action='ADD_YEAR' tooltip="Add Year" press="onToolBarBtnPressed"
+										enabled="{/edit}"/>
+									<Button type="Ghost" id="idCopyBtnD" icon="sap-icon://copy" app:Action='COPY_REV_FCAST' tooltip="Copy Forcast -> Billing Plan" press="onToolBarBtnPressed"
+										enabled="{/edit}"/>
+									<ToolbarSeparator/>
+									<HBox id="idDistpributePanelSO">
+										<Text id="idDistributedValueSO" text="{/ui/DistributedValue}" visible="true" class="PBPInfo"/>
+										<Text id="idRemDistPercValueSO" text="{/ui/RemainingValue}" visible="true" class="PBPInfo"/>
+										<ObjectStatus text="{/ui/DistributedPercent}" state="{=${/ui/DistStatusLight} ? 'Error':'Success'}" inverted="true" class="statusPercent"/>
+									</HBox>
+								</OverflowToolbar>
+							</ut:extension>
+						</ut:Table>
+						<layoutData><l:SplitterLayoutData size="195px"/></layoutData>
+					</Panel>
+				</l:Splitter>
+			</Panel>
+		</Panel>
+	</Panel>
+</mvc:View>

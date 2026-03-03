@@ -1,0 +1,125 @@
+<mvc:View xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:layout="sap.ui.layout" xmlns:form="sap.ui.layout.form"
+	controllerName="com.bosch.uib.rb0g.uib_central_ui.controller.Object" displayBlock="true">
+	<App id="idAppControl" autoFocus="false">
+		<Page id="object" navButtonPress="onNavBack" showHeader="false">
+			<content>
+				<VBox width="100%" id="headerContainer" busy="true"/>
+				<VBox width="100%" id="messageStripContainer" visible="false">
+					<items>
+						<layout:VerticalLayout class="sapUiContentPadding" width="100%">
+							<layout:content>
+								<MessageStrip id="messageStrip" type="Warning" showIcon="true" enableFormattedText="true">
+									<link>
+										<Link id="messageStripContactUs" text="{i18n>custom.message.itspDataSyncUp.contactUs}" href="#" visible="false"
+											press="fnHandleContactUsPress"/>
+									</link>
+								</MessageStrip>
+							</layout:content>
+						</layout:VerticalLayout>
+					</items>
+				</VBox>
+				<IconTabBar id="idIconTabBarMulti" select="handleIconTabBarSelect" expandable="false" class="sapUiResponsiveContentPadding">
+					<items>
+						<IconTabFilter icon="sap-icon://hint" key="INFORMATION" iconColor="Default" tooltip="{i18n>comments.tooltip}">
+							<content>
+								<VBox id="informationContainer" width="100%" busy="true">
+									<VBox id="editAccountingTableContainer" width="100%" class="sapUiContentPadding" visible="false">
+										<Button id="editAccountingTableButton" type="Default" text="{i18n>custom.central.editAccountingTable.button}"/>
+									</VBox>
+									<form:Form>
+										<form:formContainers>
+											<form:FormContainer id="customAttributesContainer"/>
+										</form:formContainers>
+										<form:layout>
+											<form:ResponsiveLayout/>
+										</form:layout>
+									</form:Form>
+								</VBox>
+							</content>
+						</IconTabFilter>
+						<IconTabFilter icon="sap-icon://notes" key="COMMENTS" count="{settings>/commentsCount}" iconColor="Default" tooltip="{i18n>notes.tooltip}">
+							<content>
+								<VBox width="100%" id="commentsContainer"/>
+							</content>
+						</IconTabFilter>
+						<IconTabFilter icon="sap-icon://attachment" key="ATTACHMENTS" count="{settings>/attachmentsCount}" iconColor="Default"
+							tooltip="{i18n>attachments.tooltip}">
+							<content>
+								<VBox width="100%" id="attachmentsContainer"/>
+							</content>
+						</IconTabFilter>
+						<IconTabFilter icon="sap-icon://chain-link" key="OBJECTS" count="{settings>/objectsCount}" visible="{settings>/ObjectsTab}"
+							iconColor="Default" tooltip="{i18n>relatedObjects.tooltip}">
+							<content>
+								<VBox width="100%" id="objectsContainer"/>
+							</content>
+						</IconTabFilter>
+						<IconTabFilter icon="sap-icon://feedback" key="FEEDBACK" visible="{settings>/FeedbackTab}" iconColor="Default"
+							tooltip="{i18n>custom.feedbackTabTooltip}"/>
+					</items>
+				</IconTabBar>
+				<VBox width="100%" id="msalSignIn" class="sapUiResponsiveMargin" height="100%" alignItems="Center" justifyContent="Center" visible="false">
+					<items>
+						<Title text="{i18n>custom.central.powerPlatform.title}" titleStyle="H2" class="sapUiTinyMarginBottom sapUiSmallMarginBeginEnd"/>
+						<Text text="{i18n>custom.central.powerPlatform.message}" textAlign="Center" class="sapUiMediumMarginBottom sapUiSmallMarginBeginEnd"/>
+						<Button text="{i18n>custom.central.powerPlatform.signIn}" press="onMsalSignInPress" type="Emphasized" class="sapUiSmallMarginBeginEnd"/>
+					</items>
+				</VBox>
+			</content>
+			<footer>
+				<Bar design="Auto" visible="{settings>/enableFooter}" class="customDecision">
+					<contentRight>
+						<Button text="{i18n>XBUT_APPROVE}" type="Accept"
+							visible="{= ${settings>/approve/visible} &amp;&amp; ${settings>/enableApproveReject} &amp;&amp; !${settings>/reply/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/approve/enabled}}" press="onApproveBtnPressed"/>
+						<Button text="{i18n>XBUT_REJECT}" type="Reject"
+							visible="{= ${settings>/reject/visible} &amp;&amp; ${settings>/enableApproveReject} &amp;&amp; !${settings>/reply/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/reject/enabled}}" press="onRejectBtnPressed"/>
+						<Button text="{i18n>custom.central.viewSc.button}" type="Accept"
+							visible="{= !${device>/system/phone} &amp;&amp; ${settings>/viewSc/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/viewSc/enabled}}" press="onViewScBtnPressed"/>
+						<Button text="{i18n>custom.central.stopGr.button}" type="Reject" visible="{= ${settings>/stopGr/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/stopGr/enabled}}" press="onStopGrBtnPressed"/>
+						<Button text="{settings>/send/text}" type="Accept"
+							visible="{= ${settings>/send/visible} &amp;&amp; ${settings>/enableApproveReject} &amp;&amp; !${settings>/reply/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/send/enabled}}" press="onApproveBtnPressed"/>
+						<Button text="{i18n>custom.central.reply.button}" type="Default" visible="{= ${settings>/reply/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/reply/enabled}}" press="onReplyBtnPressed"/>
+						<Button text="{settings>/sendBack/text}" type="Default"
+							visible="{= !${device>/system/phone} &amp;&amp; ${settings>/sendBack/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/sendBack/enabled}}" press="onSendBackBtnPressed"/>
+						<Button text="{settings>/addApproverAfter/text}" type="Default"
+							visible="{= !${device>/system/phone} &amp;&amp; ${settings>/addApproverAfter/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/addApproverAfter/enabled}}" press="onAddApproverAfterBtnPressed"/>
+						<Button text="{settings>/addApproverBefore/text}" type="Default"
+							visible="{= !${device>/system/phone} &amp;&amp; ${settings>/addApproverBefore/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/addApproverBefore/enabled}}" press="onAddApproverBeforeBtnPressed"/>
+						<Button text="{i18n>XBUT_MARK_AS_PROCESSED}" type="Default"
+							visible="{= !${device>/system/phone} &amp;&amp; ${settings>/markAsProcessed/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/markAsProcessed/enabled}}" press="onMarkAsProcessedPressed"/>
+						<Button text="{i18n>XBUT_FORWARD}" type="Default"
+							visible="{= !${device>/system/phone} &amp;&amp; ${settings>/forward/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/forward/enabled}}" press="onForwardBtnPressed"/>
+						<Button text="{i18n>XBUT_FORWARD}" type="Default"
+							visible="{= !${device>/system/phone} &amp;&amp; ${settings>/customForward/visible} &amp;&amp; !${settings>/reply/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/customForward/enabled}}" press="onCustomForwardBtnPressed"/>
+						<Button text="{i18n>custom.central.requestInformation.button}" type="Default"
+							visible="{= !${device>/system/phone} &amp;&amp; ${settings>/request/visible} &amp;&amp; !${settings>/reply/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/request/enabled}}" press="onRequestBtnPressed"/>
+						<Button text="{i18n>XBUT_OPEN}" type="Default" visible="{= ${device>/system/desktop} &amp;&amp; ${settings>/open/visible}}"
+							enabled="{= ${settings>/open/enabled}}" press="onOpenBtnPressed"/>
+						<Button text="{i18n>custom.central.myaChatbot.button}" type="Default" icon="sap-icon://discussion"
+							visible="{= !${device>/system/phone} &amp;&amp; ${settings>/myaChatbot/visible}}" enabled="{= ${settings>/myaChatbot/enabled}}"
+							press="onMyaChatbotBtnPressed"/>
+						<Button icon="sap-icon://overflow" type="Default" tooltip="{i18n>custom.central.more.button}"
+							visible="{= ${device>/system/phone} &amp;&amp; ${settings>/enableApproveReject} &amp;&amp; ${settings>/more/visible} &amp;&amp; !${settings>/reply/visible} &amp;&amp; !${settings>/isOutBox}}"
+							enabled="{= ${settings>/more/enabled}}" press="onMoreBtnPressed"/>
+						<Button icon="sap-icon://action" type="Default" tooltip="{i18n>custom.central.share.share}"
+							visible="{= ${settings>/share/visible} &amp;&amp; !${settings>/isOutBox}}" enabled="{= ${settings>/share/enabled}}"
+							press="onActionBtnPressed"/>
+					</contentRight>
+				</Bar>
+			</footer>
+		</Page>
+	</App>
+</mvc:View>

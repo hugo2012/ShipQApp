@@ -1,0 +1,32 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<ViewSettingsDialog confirm="onSettingsConfirm" cancel="onSettingsCancel" sortItems="{settingsModel>/sortItems}"
+		groupItems="{settingsModel>/groupItems}" filterItems="{settingsModel>/filterItems}">
+		<sortItems>
+			<ViewSettingsItem text="{settingsModel>text}" key="{settingsModel>key}"/>
+		</sortItems>
+		<groupItems>
+			<ViewSettingsItem text="{settingsModel>text}" key="{settingsModel>key}"/>
+		</groupItems>
+		<filterItems>
+			<ViewSettingsFilterItem text="{settingsModel>text}" key="{settingsModel>key}" items="{settingsModel>filters}">
+				<items>
+					<ViewSettingsItem text="{settingsModel>text}" key="{settingsModel>key}"/>
+				</items>
+			</ViewSettingsFilterItem>
+		</filterItems>
+		<customTabs>
+			<ViewSettingsCustomTab icon="sap-icon://filter-fields" tooltip="Select Fields">
+				<content>
+					<!--<List selectionChange="onFieldsSettingsChange" items="{settingsModel>/visibilityItems}" mode="MultiSelect" includeItemInSelection="true">-->
+					<!--	<StandardListItem cd:myKey="{settingsModel>key}" title="{settingsModel>text}"/>-->
+					<!--</List>-->
+					<VBox items="{settingsModel>/visibilityItems}">
+						<items>
+							<CheckBox selected="{settingsModel>visible}" name="{settingsModel>key}" text="{settingsModel>text}"/>
+						</items>
+					</VBox>
+				</content>
+			</ViewSettingsCustomTab>
+		</customTabs>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

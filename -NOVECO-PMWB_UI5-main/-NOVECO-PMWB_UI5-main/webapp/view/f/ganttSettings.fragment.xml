@@ -1,0 +1,51 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Dialog title="Settings" >
+		<endButton>
+			<Button text="OK" type="Emphasized" press=".closeFragment" app:btn='Settings'></Button>
+		</endButton>
+		<content>
+			<VBox class="sapUiSmallMargin sapUiSizeCompact" height="350px" width="400px">
+
+				<List headerText="Operational">
+					<InputListItem label="Auto Reschedule">
+						<Switch state="{header>/ganttSettings/autoReschedule}"/>
+					</InputListItem>
+					<InputListItem label="Remove interval on reschedule" visible="false">
+						<Switch state="{header>/ganttSettings/resNoGaps}"/>
+					</InputListItem>
+					<!-- <InputListItem label="Basic Dates Alignment">
+						<SegmentedButton selectedKey="{header>/ganttSettings/earlyStart}"><items>
+						<SegmentedButtonItem text="Earliest Dates" key="true" />
+						<SegmentedButtonItem text="Latest Dates" key="false"/>
+					</items>
+				</SegmentedButton>
+					</InputListItem> -->
+
+				</List>
+				<List headerText="Display">
+					<InputListItem label="{mainModel>/#textLabels/Relations/@sap:label}">
+						<Switch state="{header>/ganttSettings/relationsVisible}"/>
+					</InputListItem>
+					<InputListItem label="Critical Path">
+						<Switch state="{header>/ganttSettings/criticalPath}"/>
+					</InputListItem>
+					<InputListItem label="POC Plan and Actual">
+						<Switch state="{header>/ganttSettings/pocVisible}"/>
+					</InputListItem>
+					<InputListItem label="Earliest Dates">
+						<Switch state="{header>/ganttSettings/earliestDatesVisible}"/>
+					</InputListItem>
+					<InputListItem label="Latest Dates">
+						<Switch state="{header>/ganttSettings/latestDatesVisible}"/>
+					</InputListItem>
+					<InputListItem label="Actual Duration">
+						<Switch state="{header>/ganttSettings/durationVisible}"/>
+					</InputListItem>
+					<InputListItem label="Milestones" visible="{header>/toolBar/milestoneTab}">
+						<Switch state="{header>/ganttSettings/milestonesVisible}"/>
+					</InputListItem>
+				</List>
+			</VBox>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

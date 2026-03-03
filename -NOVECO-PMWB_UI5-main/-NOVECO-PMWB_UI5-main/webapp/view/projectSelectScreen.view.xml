@@ -1,0 +1,13 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.noveco.pmwb.controller.projectSelectScreen"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+
+<Page title="{i18n>appTitle}">
+		<content>
+			<core:ComponentContainer
+			    name="selectScreen"			    
+			    component="com.noveco.ProjectSelectScreen">
+			</core:ComponentContainer>
+		</content>
+	</Page>
+
+</mvc:View>

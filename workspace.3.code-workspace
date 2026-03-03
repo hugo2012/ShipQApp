@@ -1,0 +1,10 @@
+{
+    "folders": [
+        {
+            "path": "cara_ui_cc"
+        }
+    ],
+    "settings": {
+        "SAP HANA Database Explorer.ShowXsAdvancedConnections": true
+    }
+}

@@ -1,0 +1,1 @@
+{"version":3,"file":"tableProfile.controller.js","names":["sap","ui","define","Controller","extend","onInit"],"sources":["tableProfile-dbg.controller.js"],"mappings":"AAAAA,IAAIC,GAAGC,OAAO,CACb,8BACE,SAAUC,GACZ,aAEA,OAAOA,EAAWC,OAAO,0CAA2C,CAOnEC,OAAQ,WAER,GA8BF"}

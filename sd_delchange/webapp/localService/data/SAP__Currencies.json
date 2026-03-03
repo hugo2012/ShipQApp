@@ -1,0 +1,242 @@
+[
+    {
+        "CurrencyCode": "TPxvC",
+        "ISOCode": "IS1",
+        "Text": "Text1",
+        "DecimalPlaces": 68
+    },
+    {
+        "CurrencyCode": "YkfIF",
+        "ISOCode": "IS2",
+        "Text": "Text2",
+        "DecimalPlaces": 232
+    },
+    {
+        "CurrencyCode": "yiNSi",
+        "ISOCode": "IS3",
+        "Text": "Text3",
+        "DecimalPlaces": 49
+    },
+    {
+        "CurrencyCode": "QnACL",
+        "ISOCode": "IS4",
+        "Text": "Text4",
+        "DecimalPlaces": 60
+    },
+    {
+        "CurrencyCode": "iVnWX",
+        "ISOCode": "IS5",
+        "Text": "Text5",
+        "DecimalPlaces": 139
+    },
+    {
+        "CurrencyCode": "pEbNl",
+        "ISOCode": "IS6",
+        "Text": "Text6",
+        "DecimalPlaces": 66
+    },
+    {
+        "CurrencyCode": "rJbrL",
+        "ISOCode": "IS7",
+        "Text": "Text7",
+        "DecimalPlaces": 116
+    },
+    {
+        "CurrencyCode": "uqdXH",
+        "ISOCode": "IS8",
+        "Text": "Text8",
+        "DecimalPlaces": 40
+    },
+    {
+        "CurrencyCode": "yKaoF",
+        "ISOCode": "IS9",
+        "Text": "Text9",
+        "DecimalPlaces": 110
+    },
+    {
+        "CurrencyCode": "SfEeN",
+        "ISOCode": "I10",
+        "Text": "Text10",
+        "DecimalPlaces": 250
+    },
+    {
+        "CurrencyCode": "Egjfz",
+        "ISOCode": "I11",
+        "Text": "Text11",
+        "DecimalPlaces": 21
+    },
+    {
+        "CurrencyCode": "CeRbo",
+        "ISOCode": "I12",
+        "Text": "Text12",
+        "DecimalPlaces": 138
+    },
+    {
+        "CurrencyCode": "GZksU",
+        "ISOCode": "I13",
+        "Text": "Text13",
+        "DecimalPlaces": 31
+    },
+    {
+        "CurrencyCode": "LRCNH",
+        "ISOCode": "I14",
+        "Text": "Text14",
+        "DecimalPlaces": 144
+    },
+    {
+        "CurrencyCode": "raKlR",
+        "ISOCode": "I15",
+        "Text": "Text15",
+        "DecimalPlaces": 216
+    },
+    {
+        "CurrencyCode": "ALoJy",
+        "ISOCode": "I16",
+        "Text": "Text16",
+        "DecimalPlaces": 38
+    },
+    {
+        "CurrencyCode": "RjEIe",
+        "ISOCode": "I17",
+        "Text": "Text17",
+        "DecimalPlaces": 121
+    },
+    {
+        "CurrencyCode": "TpHRJ",
+        "ISOCode": "I18",
+        "Text": "Text18",
+        "DecimalPlaces": 23
+    },
+    {
+        "CurrencyCode": "gqkMY",
+        "ISOCode": "I19",
+        "Text": "Text19",
+        "DecimalPlaces": 17
+    },
+    {
+        "CurrencyCode": "NCKeC",
+        "ISOCode": "I20",
+        "Text": "Text20",
+        "DecimalPlaces": 194
+    },
+    {
+        "CurrencyCode": "OnJXL",
+        "ISOCode": "I21",
+        "Text": "Text21",
+        "DecimalPlaces": 55
+    },
+    {
+        "CurrencyCode": "iCKll",
+        "ISOCode": "I22",
+        "Text": "Text22",
+        "DecimalPlaces": 83
+    },
+    {
+        "CurrencyCode": "tqxVY",
+        "ISOCode": "I23",
+        "Text": "Text23",
+        "DecimalPlaces": 185
+    },
+    {
+        "CurrencyCode": "GzcgH",
+        "ISOCode": "I24",
+        "Text": "Text24",
+        "DecimalPlaces": 235
+    },
+    {
+        "CurrencyCode": "pYuoC",
+        "ISOCode": "I25",
+        "Text": "Text25",
+        "DecimalPlaces": 174
+    },
+    {
+        "CurrencyCode": "pojHd",
+        "ISOCode": "I26",
+        "Text": "Text26",
+        "DecimalPlaces": 1
+    },
+    {
+        "CurrencyCode": "XSPWT",
+        "ISOCode": "I27",
+        "Text": "Text27",
+        "DecimalPlaces": 219
+    },
+    {
+        "CurrencyCode": "gCnkE",
+        "ISOCode": "I28",
+        "Text": "Text28",
+        "DecimalPlaces": 14
+    },
+    {
+        "CurrencyCode": "mWiLq",
+        "ISOCode": "I29",
+        "Text": "Text29",
+        "DecimalPlaces": 58
+    },
+    {
+        "CurrencyCode": "tULqk",
+        "ISOCode": "I30",
+        "Text": "Text30",
+        "DecimalPlaces": 168
+    },
+    {
+        "CurrencyCode": "xlacd",
+        "ISOCode": "I31",
+        "Text": "Text31",
+        "DecimalPlaces": 193
+    },
+    {
+        "CurrencyCode": "bkTTj",
+        "ISOCode": "I32",
+        "Text": "Text32",
+        "DecimalPlaces": 146
+    },
+    {
+        "CurrencyCode": "nPFBC",
+        "ISOCode": "I33",
+        "Text": "Text33",
+        "DecimalPlaces": 176
+    },
+    {
+        "CurrencyCode": "gNMdl",
+        "ISOCode": "I34",
+        "Text": "Text34",
+        "DecimalPlaces": 15
+    },
+    {
+        "CurrencyCode": "CFcCE",
+        "ISOCode": "I35",
+        "Text": "Text35",
+        "DecimalPlaces": 240
+    },
+    {
+        "CurrencyCode": "RdOed",
+        "ISOCode": "I36",
+        "Text": "Text36",
+        "DecimalPlaces": 36
+    },
+    {
+        "CurrencyCode": "DkWSi",
+        "ISOCode": "I37",
+        "Text": "Text37",
+        "DecimalPlaces": 215
+    },
+    {
+        "CurrencyCode": "VJPma",
+        "ISOCode": "I38",
+        "Text": "Text38",
+        "DecimalPlaces": 190
+    },
+    {
+        "CurrencyCode": "LnfOY",
+        "ISOCode": "I39",
+        "Text": "Text39",
+        "DecimalPlaces": 55
+    },
+    {
+        "CurrencyCode": "AuUKS",
+        "ISOCode": "I40",
+        "Text": "Text40",
+        "DecimalPlaces": 118
+    }
+]

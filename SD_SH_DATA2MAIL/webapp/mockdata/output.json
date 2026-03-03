@@ -1,0 +1,26 @@
+{
+	"OutputCollection": [
+		{
+			"Application": "V2",
+			"MessageType": "YO2A",
+			"Description": "Delivery note"
+			
+		},
+		{
+			"Application": "V2",
+			"MessageType": "YO2B",
+			"Description": "Galia Delivery note"
+		},
+		{
+			"Application": "V7",
+			"MessageType": "YO7A",
+			"Description": "Transport Order"
+		},
+        {
+			"Application": "V7",
+			"MessageType": "YO7D",
+			"Description": "Issue slip VDA4939"
+		}
+		]
+	}
+

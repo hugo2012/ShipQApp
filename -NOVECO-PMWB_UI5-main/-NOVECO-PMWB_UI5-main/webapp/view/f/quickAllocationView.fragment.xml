@@ -1,0 +1,32 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog title="{/elementDetail/elTitle}" contentHeight="580px" contentWidth="720px" class="sapUiSmallMargin sapUiSizeCompact intervalDialog"
+		draggable="true">
+		<endButton>
+			<Button text="OK" type="Emphasized" press=".closeFragment"></Button>
+		</endButton>
+		<content>
+			<Table id="idAllocView" fixedLayout="false" items="{ path : '/Allocations', sorter : { path : 'Name', descending : false } }">
+				<columns>
+					<Column>
+						<Text text="Name"/>
+					</Column>
+					<Column width="15rem">
+						<Text text="Identifier"/>
+					</Column>
+					<Column>
+						<Text text="Allocated (Hrs)"/>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<ObjectIdentifier title="{Name}" text="{Id}" />
+							<Text text="{ path: 'Identifier' }"/>
+							<Text text="{ path: 'TotalAllocations' }"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

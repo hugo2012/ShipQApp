@@ -1,0 +1,372 @@
+<mvc:View xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:grid="sap.ui.layout.cssgrid" xmlns:l="sap.ui.layout"
+	xmlns:html="http://www.w3.org/1999/xhtml" controllerName="com.noveco.pmwb.controller.ProjectKPI"
+	xmlns:core="sap.ui.core" height="100%">
+	<l:FixFlex id="idKPIFlex" fixContentSize="225px">
+		<l:fixContent>
+			<Panel id="idKPIPanel" height="223px">
+				<l:Splitter id="idKpiSplitter">
+					<Panel>
+						<HBox>
+							<IconTabHeader id="header0" select="onIconTabBarSelect" tabDensityMode="Compact" class="headerClear">
+								<items >
+									<IconTabFilter text="{mainModel>/#textScreen/Costs/@sap:label}" id="cost" key="0"/>
+									<IconTabFilter text="{mainModel>/#textScreen/Revenues/@sap:label}" id="revenue" visible="false"/></items>
+								<layoutData>
+									<FlexItemData growFactor='1'/>
+								</layoutData>
+							</IconTabHeader>
+							<core:Icon src="{header>/toolBar/statusIcon}" size="1.2rem" color="{header>/toolBar/statusColor}">
+								<core:layoutData>
+									<FlexItemData styleClass="statusIcon"/>
+								</core:layoutData>
+							</core:Icon>
+						</HBox>
+						<grid:CSSGrid id="idGridBox" gridTemplateRows="auto" gridTemplateColumns="255px 255px 255px" gridRowGap="0.5rem" gridColumnGap="1rem">
+							<grid:items>
+								<VBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/Eac/@sap:label}"/>
+										</FlexBox>
+										<FlexBox id="box1" width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox kpiValueHighlight">
+											<Text
+												text="{path: '/data/Eac', type: '.fnFloat0'}"
+												class="kpiValueHighlight"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/CurrentBudget/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox kpiValueHighlight">
+											<Text
+												text="{path: '/data/CurrentBudget',type: '.fnFloat0'}"
+												class="kpiValueHighlight"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/OriginalEstimate/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/OriginalEstimate',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/VarCostAppr/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/VarCostAppr',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/Adjustments/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/Adjustments',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/Contingency/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/Contingency',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+								</VBox>
+								<VBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/TotalAssigned/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/TotalAssigned',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/ActualCosts/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/ActualCosts',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/Commitments/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/Commitments',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/BudgetDeficit/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox kpiValueHighlight">
+											<Text id="idBudgetText"
+												text="{path: '/data/BudgetDeficit',type: '.fnFloat0'}"
+												class="kpiValueHighlight"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/BudgetVariance/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/BudgetVariance',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/VariationCostPending/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/VariationCostPending',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+								</VBox>
+								<!--3-->
+								<VBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/Ctc/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox kpiValueHighlight">
+											<Text
+												text="{path: '/data/Ctc',type: '.fnFloat0'}"
+												class="kpiValueHighlight"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/NumApprovedVar/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text text="{path: '/data/NumApprovedVar', formatter: '.formatFloat' }"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/NumNonApprVar/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text text="{path: '/data/NumNonApprVar', formatter: '.formatFloat' }"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/WorkBudgeted/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/WorkBudgeted',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/WorkActual/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/WorkActual',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/PocActual/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/PocActual',type: '.fnFloat2'}"/>
+										</FlexBox>
+									</HBox>
+								</VBox>
+							</grid:items>
+						</grid:CSSGrid>
+						<grid:CSSGrid id="idGridBoxRev" visible="false" gridTemplateRows="auto" gridTemplateColumns="255px 255px 255px" gridRowGap="0.5rem"
+							gridColumnGap="1rem">
+							<grid:items>
+								<VBox id="rev1">
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/RevenueCurrentPlan/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox kpiValueHighlight">
+											<Text
+												text="{path: '/data/RevenueCurrentPlan',type: '.fnFloat0'}"
+												class="kpiValueHighlight"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/RevenueOriginalPlan/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/RevenueOriginalPlan',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/VariationRevApproved/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/VariationRevApproved', type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/VariationRevPending/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/VariationRevPending',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/ProfitCurrentValue/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox kpiValueHighlight">
+											<Text
+												text="{path: '/data/ProfitCurrentValue',type: '.fnFloat0'}"
+												class="kpiValueHighlight"/>
+										</FlexBox>
+									</HBox>
+								</VBox>
+								<!--2-->
+								<VBox id="rev2">
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/RevenueActual/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/RevenueActual',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/RevenueRecognized/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/RevenueRecognized',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/Cos/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/Cos',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/Wip/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/Wip',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/ProfitCurrentPerc/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox kpiValueHighlight">
+											<Text
+												text="{path: '/data/ProfitCurrentPerc',type: '.fnFloat1'}"
+												class="kpiValueHighlight"/>
+										</FlexBox>
+									</HBox>
+								</VBox>
+								<!--3-->
+								<VBox id="rev3">
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/RevenueRemaining/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/RevenueRemaining',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/ProfitRemainValue/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/ProfitRemainValue',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/ProfitRecognValue/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/ProfitRecognValue',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/ProfitOrigValue/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text
+												text="{path: '/data/ProfitOrigValue',type: '.fnFloat0'}"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<FlexBox width="45%" class="kpiLabel" backgroundDesign="Solid" justifyContent="End">
+											<Label text="{mainModel>/#KPI/ProfitOrigPerc/@sap:label}"/>
+										</FlexBox>
+										<FlexBox width="47%" justifyContent="End" backgroundDesign="Solid" class="valueBox">
+											<Text text="{ path: '/data/ProfitOrigPerc', type: '.fnFloat1' }"/>
+										</FlexBox>
+									</HBox>
+									<HBox>
+										<Panel height="30px"></Panel>
+									</HBox>
+								</VBox>
+							</grid:items>
+						</grid:CSSGrid>
+						<layoutData><l:SplitterLayoutData size="800px" resizable="false" id="idHiddenSplitter"/></layoutData>
+					</Panel>
+					<Panel id="id01" width="100%" height="100%"></Panel>
+					<Panel width="100%" height="100%" id="id02">
+						<layoutData><l:SplitterLayoutData size="20%"/></layoutData>
+					</Panel>
+				</l:Splitter>
+			</Panel>
+		</l:fixContent>
+		<l:flexContent>
+			<Panel height="100%">
+				<l:Splitter id="bottomSplitter" height="100%">
+					<Panel height="100%" id="id03"></Panel>
+					<Panel height="100%" id="id04">
+						<layoutData><l:SplitterLayoutData size="20%"/></layoutData>
+					</Panel>
+				</l:Splitter>
+			</Panel>
+		</l:flexContent>
+	</l:FixFlex>
+</mvc:View>

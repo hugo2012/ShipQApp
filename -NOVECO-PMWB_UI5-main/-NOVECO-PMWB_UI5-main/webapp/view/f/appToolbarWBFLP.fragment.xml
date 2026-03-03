@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Button id="sideNavigationToggleButton" icon="sap-icon://menu2" type="Transparent" press="onMenuButtonPress"/>
+	<Button icon="sap-icon://expand-all" press="onExpand" class="NovSmallButton" enabled="{header>/toolBar/btnEdit}" app:FieldName='onExpandAll'
+		type="Transparent"/>
+	<Button icon="sap-icon://collapse-all" press="onExpand" class="NovSmallButton" enabled="{header>/toolBar/btnEdit}"
+		app:FieldName='onCollapseAll' type="Transparent"/>
+	<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarCommon" type="XML"/>
+	<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarWorkbench" type="XML"/>
+	<ToolbarSpacer/>
+	<HBox app:persoId="{header>/ui/persoId}" app:tableId='idTreeTable' visible="{=${header>/ctrl/defaultApp}?true:false}">
+		<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarPerso" type="XML"/>
+	</HBox>
+</core:FragmentDefinition>

@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:ut="sap.ui.table" height="100%">
+	
+	<!--<ut:Table id="idSelProjTree" selectionMode="None" selectionBehavior="RowOnly" enableColumnReordering="true" rowHeight="26px"-->
+	<!--	visibleRowCountMode="Auto"></ut:Table>-->
+	
+	<ut:TreeTable id="idSelProjTree"              
+        enableSelectAll="false" selectionMode="MultiToggle"
+		rowHeight="26px" visibleRowCountMode="Auto" selectionBehavior="RowSelector"
+		alternateRowColors="true"
+		enableColumnFreeze="true" fixedColumnCount="1"/>
+	</core:FragmentDefinition>

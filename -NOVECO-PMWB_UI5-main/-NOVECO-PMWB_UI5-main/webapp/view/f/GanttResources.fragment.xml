@@ -1,0 +1,67 @@
+<core:FragmentDefinition id="idResFragment" fragmentName="my.Fragment" xmlns:core="sap.ui.core" xmlns="sap.gantt.simple"
+	xmlns:axistime="sap.gantt.axistime" xmlns:cal="sap.gantt.def.cal" xmlns:l="sap.ui.layout" xmlns:config="sap.gantt.config"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:table="sap.ui.table" xmlns:shapes="sap.gantt.simple.shapes" xmlns:dnd="sap.ui.core.dnd"
+	xmlns:custom="com.noveco.pmwb.custom" height="100%" width="100%"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<!--<m:Panel height="100%">-->
+	<custom:GanttChartWithTable id="GanttResources" shapeSelectionMode="Single" width="100%" class="sapUiSizeCompact">
+		<custom:axisTimeStrategy>
+			<axistime:StepwiseZoomStrategy id="zoomStrategyRes" zoomLevels="5">
+				<axistime:totalHorizon></axistime:totalHorizon>
+				<axistime:visibleHorizon></axistime:visibleHorizon>
+			</axistime:StepwiseZoomStrategy>
+		</custom:axisTimeStrategy>
+		<custom:table>
+			<table:TreeTable id="GanttResourcesTable" selectionMode="Single" selectionBehavior="RowOnly" visibleRowCountMode="Auto" minAutoRowCount="1"
+				showColumnVisibilityMenu="true" enableColumnReordering="true" enableCellFilter="true"
+				core:require="{ BackSlashPattern: 'sap/gantt/def/pattern/BackSlashPattern' }" rowSelectionChange="onGanttRowSelectionChangeRes"
+				expandFirstLevel='true' class="smallTableHeader">
+				<table:extension>
+					<m:OverflowToolbar class="NovSmallToolBar" app:persoId='GanttResourcesTable'>
+						<m:Button icon="sap-icon://expand-all" press=".chartUtil.onGanttExpandAll" class="NovSmallButton" app:persoId='GanttResourcesTable'
+							type="Transparent"/>
+						<m:Button icon="sap-icon://collapse-all" press=".chartUtil.onGanttCollapseAll" class="NovSmallButton" app:persoId='GanttResourcesTable'
+							type="Transparent"/>
+						<m:ToolbarSeparator/>
+						
+						<m:Button type="Transparent" id="idAddBtn" icon="sap-icon://sys-add" press="manageResources" app:action='addResource' visible="{header>/resGantt/treeView}" enabled="{header>/resGantt/enableMng}" tooltip="{textModel>/textPool/res-053}"/>
+						<m:Button type="Transparent" id="idRemoveBtn" icon="sap-icon://sys-minus" press="manageResources" app:action='removeResource' visible="{header>/resGantt/treeView}" enabled="{header>/resGantt/enableDelMng}" tooltip="{textModel>/textPool/res-020}"/>
+						
+						<m:ToolbarSeparator/>
+						<m:Button icon="{header>/resGantt/allocIcon}" text="{textModel>/textPool/res-013}" press="onProjAllocatedRes" class="NovSmallButton" tooltip="{textModel>/textPool/res-013}"
+							type="Transparent"/>
+						<m:ToggleButton id="idResourceFilter" icon="sap-icon://filter" type="Transparent" press="resourceFilterToggle" pressed="false"
+							enabled="false" visible="{header>/resGantt/filterBtnVisible}"/>
+						<m:ToolbarSpacer/>
+						<m:ToggleButton icon="sap-icon://tree" press="setResourceViewMode" class="sapUiSizeCompact" id='idFlat' pressed="{header>/resGantt/treeView}"
+							type="Transparent"/>
+						<m:Button icon="sap-icon://action-settings" press="onPersoButtonPressed" class="sapUiSizeCompact" app:persoId='GanttResourcesTable'
+							type="Transparent"/>
+						<m:Button icon="sap-icon://download-from-cloud" press="onPersoRestore" class="sapUiSizeCompact" app:persoId='GanttResourcesTable'
+							type="Transparent"/>
+					</m:OverflowToolbar>
+				</table:extension>
+				<table:rowSettingsTemplate>
+					<GanttRowSettings id="ganttRowSettingRes" rowId="{Objid}" shapes1="{path: 'mainBody', templateShareable: 'true' }">
+						<shapes1>
+							<BaseGroup shapeId="{Objid}" visible='{/ganttV1}' core:require="{ formatMessage: 'sap/base/strings/formatMessage' }"
+								tooltip="{ parts: ['i18n>ResourceToolTip','AllocatedHrs','NonAllocatedHrs'],formatter: 'formatMessage'}">
+								<shapes>
+									<BaseRectangle time="{path: 'StartDate', formatter: '.chartUtil.fnTimeConverter'}"
+										endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" height="30" fill="{statusColor}"/>
+									<BaseText shapeId="{Objid}" time="{path: 'Middle' , formatter: '.chartUtil.fnTimeConverter'}"
+										endTime="{path: 'Middle', formatter: '.chartUtil.fnTimeConverter'}" text="{LABEL}" yBias="-1" textAnchor="middle" fontSize="12"
+										fill="#000000"></BaseText>
+								</shapes>
+							</BaseGroup>
+						</shapes1>
+					</GanttRowSettings>
+				</table:rowSettingsTemplate>
+				<table:dragDropConfig>
+					<dnd:DragInfo groupName="FromResource" sourceAggregation="rows" dragStart="onDragFromResources"/>
+				</table:dragDropConfig>
+			</table:TreeTable>
+		</custom:table>
+	</custom:GanttChartWithTable>
+	<!--</m:Panel>-->
+</core:FragmentDefinition>

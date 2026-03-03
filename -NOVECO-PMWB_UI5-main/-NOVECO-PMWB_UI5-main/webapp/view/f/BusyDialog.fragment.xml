@@ -1,0 +1,9 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<BusyDialog
+		title="Loading Data"
+		text="{/message}"
+		showCancelButton="false"
+		close="onBusyDialogClosed" />
+</core:FragmentDefinition>

@@ -1,0 +1,9 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+	<Button id="idExcelBtn" icon="sap-icon://excel-attachment" press="exportToExcel" type="Transparent" enabled="{header>/toolBar/toolBarsActive}"/>
+	<Button id="idVarianTreeTable" icon="sap-icon://provision" tooltip="{i18n>res-043}" press="onOpenPopover" type="Transparent" enabled="{header>/toolBar/toolBarsActive}"/>
+	<Button id="idTreePerso" icon="sap-icon://action-settings" text="{i18n>btnLayout}" press="onPersoButtonPressed" type="Transparent"
+		tooltip="{i18n>labelLayoutSettings}" app:FieldName='idTreeTable' enabled="{header>/toolBar/toolBarsActive}"/>
+	<Button id="idTreePersoRestore" icon="sap-icon://download-from-cloud" text="{i18n>btnDefaultLayout}" press="onPersoRestore"
+		type="Transparent" tooltip="{i18n>labelRestoreLayout}" app:FieldName='idTreeTable' enabled="{header>/toolBar/toolBarsActive}"/>
+</core:FragmentDefinition>

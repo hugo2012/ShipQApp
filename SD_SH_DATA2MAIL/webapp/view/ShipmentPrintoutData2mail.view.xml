@@ -1,0 +1,247 @@
+<mvc:View xmlns:richtexteditor="sap.ui.richtexteditor"
+ xmlns:mvc="sap.ui.core.mvc" 
+ xmlns="sap.m" xmlns:l="sap.ui.layout"
+ xmlns:f="sap.f"
+ xmlns:cards="sap.f.cards"
+ xmlns:sf="sap.ui.comp.smartfield"
+ xmlns:f1="sap.ui.layout.form" 
+ xmlns:core="sap.ui.core" 
+ xmlns:grid="sap.ui.layout.cssgrid"
+controllerName="com.bosch.rb1m.sd.data2mail.sdddata2mail.controller.ShipmentPrintoutData2mail" 
+displayBlock="true">
+<Page id="_IDGenPage1" title="{i18n>pageTile}" enableScrolling="true" 
+class="sapUiResponsivePadding--header sapUiResponsiveContentPadding sapUiResponsivePadding--footer">
+ 	<content>
+		<VBox id="_IDGenVBox1" width="100%"  class="sapUiResponsiveContentPadding">
+			<grid:CSSGrid id="grid19"
+					gridTemplateRows="auto"
+					gridTemplateColumns="40% 35% 25%"
+					gridGap="1rem" class="gridLayoutContentPadding"
+					>			
+			<grid:customLayout>
+			<grid:GridResponsiveLayout id="_IDGenGridResponsiveLayout1" >
+				<grid:layoutS>
+					<grid:GridSettings id="_IDGenGridSettings1"
+						gridTemplateRows="auto"
+						gridTemplateColumns="auto"
+						gridGap="1rem" class="gridLayoutContentPadding">	
+					</grid:GridSettings>
+				</grid:layoutS>
+				<grid:layout>
+					<grid:GridSettings id="_IDGenGridSettings2"
+						gridTemplateRows="auto"
+						gridTemplateColumns="40% 35% 25%"
+						gridGap="1rem" class="gridLayoutContentPadding">	
+					</grid:GridSettings>
+				</grid:layout>
+				<grid:layoutXL>
+					<grid:GridSettings id="_IDGenGridSettings3"
+						gridTemplateRows="auto"
+						gridTemplateColumns="40% 35% 25%"
+						gridGap="1rem" class="gridLayoutContentPadding">	
+					</grid:GridSettings>
+				</grid:layoutXL>
+			</grid:GridResponsiveLayout>
+			</grid:customLayout>
+			<f:Card id="_IDGenCard1">
+				<f:layoutData>
+					<grid:ResponsiveColumnItemLayoutData id="_IDGenResponsiveColumnItemLayoutData1" columns="auto" rows="auto"  />
+				</f:layoutData>
+				<f:content>
+				<VBox id="_IDGenVBox2" class="sapUiSmallMargin" width="100%" >
+				<Title id="_IDGenTitle3" text="{i18n>input}" wrapping="true" />	 
+				<f1:SimpleForm id="imgForm" editable="true"  >
+					<Label id="FO" text="{i18n>fo}" labelFor="multiInputFOs" class="label-tab"/>
+					<grid:CSSGrid id="grid1FO" gridTemplateColumns="auto" gridTemplateRows="auto" gridGap="0.5rem">
+					<grid:items>				 
+						<MultiInput
+								id="multiInputFOs"
+								editable="true"
+								valueHelpRequest=".onValueHelpFos"
+								width="100%"	
+								enabled="{settings>/foEnable}"
+								showSuggestion="false"
+								tokenUpdate=".onTokenUpdate"
+								liveChange=".onFOChange">
+							</MultiInput>
+							</grid:items>
+							</grid:CSSGrid>	
+							<Label id="CO" text="{i18n>co}" labelFor="multiInputCos" class="label-tab"/>
+							<grid:CSSGrid id="grid1CO" gridTemplateColumns="auto" gridTemplateRows="auto" gridGap="0.5rem">
+							<grid:items>
+							<MultiInput
+								id="multiInputCos"
+								editable="true"
+								valueHelpRequest=".onValueHelpCos"
+								width="100%"	
+								enabled="{settings>/coEnable}"
+								required="false"
+								showSuggestion="false"
+								tokenUpdate=".onTokenUpdate"
+								liveChange=".onCOChange">
+							</MultiInput>
+						</grid:items>
+					    </grid:CSSGrid>	
+				</f1:SimpleForm>	
+				<VBox id ="_table_outputtype" width="100%">
+				<grid:CSSGrid id="gridTableOutputType" gridTemplateColumns="auto" 
+							 gridTemplateRows="auto" gridGap="0.5rem" >
+					<grid:items>				 
+					<Table id="idTableOutputType" 
+						inset="false"
+						mode="MultiSelect"
+						noDataText="No data"
+						updateFinished=".onSetDefaultItemsOutputType"
+						items ="{settings>/outputtypes}"					
+						>
+						<headerToolbar>
+							<OverflowToolbar id="_IDGenOverflowToolbar1">
+								<Label id="_IDGenTitle1" text="{i18n>tblOutputTypeTitle}" required="false" class=".label-tab"/> 
+								<ToolbarSpacer id="_IDGenToolbarSpacer2"/>
+							</OverflowToolbar>
+						</headerToolbar>			
+						<columns>
+							<Column id="_IDGenColumn4"  width="100%">
+								<header>
+								<Text id="_IDGenText2" text="Output Type"/>
+								</header>
+							</Column>
+							<Column id="_IDGenColumn3" mergeDuplicates="false" minScreenWidth="Tablet" demandPopin="true" width="100px">
+								<header>
+									<Text id="_IDGenText1" text="Application" />
+								</header>
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem id="_IDGenColumnListItem2" vAlign="Middle">
+								<cells>
+									<ObjectIdentifier id="_IDGenObjectIdentifier1"
+									title="{settings>Description}"		
+									text="{settings>MessageType}"/>
+									<Text id="_IDGenText3"
+										text="{settings>Application}" />
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				  </grid:items>
+				  </grid:CSSGrid>	
+				</VBox>		
+				<VBox id="_IDGenVBox3">	
+				<f1:SimpleForm id="imgForm_23" editable="false" >	
+					<grid:CSSGrid id="grid1InvExcel" gridTemplateColumns="1fr 1fr" gridTemplateRows="auto" gridGap="0.5rem">
+					<grid:items>
+						<!-- <CheckBox id="chk_incl_invoice" text="{i18n>tblDirectInvCopyTitle}" selected="false" enabled="true"></CheckBox> -->
+						<CheckBox id="chk_eprt_excel" text="{i18n>chk_exprt_excel}" selected="false" enabled="true"></CheckBox>					
+					</grid:items>
+					</grid:CSSGrid>		
+					<Label id="lbl_Grp_Invoice" text="{i18n>lbl_grp_Invoice}"   visible="true"/> 
+					<grid:CSSGrid id="gridInvoice" gridTemplateColumns="1fr 1fr" gridTemplateRows="auto" gridGap="0.5rem">
+					<grid:items>
+						<CheckBox id="chk_dir_invoice" text="{i18n>lbl_direct_invoice}" selected="false" enabled="true"></CheckBox>
+						<CheckBox id="chk_pro_dir_invoice" text="{i18n>lbl_prof_direct_invoice}" selected="false" enabled="true"></CheckBox>	
+						<CheckBox id="chk_mlb_invoice" text="{i18n>lbl_mlb_invoice}" selected="false" enabled="true"></CheckBox>								
+						<CheckBox id="chk_pro_mlb_invoice" text="{i18n>lbl_prof_mlb_invoice}" selected="false" enabled="true"></CheckBox>				
+					</grid:items>
+					</grid:CSSGrid>		  
+				     <Label id="lbl_unprocessed" text="{i18n>lbl_unprocessed}"   visible="true"> 
+					</Label> 
+					   	<grid:CSSGrid id="grid1Mess" gridTemplateColumns="1fr 1fr" gridTemplateRows="auto" gridGap="0.5rem">
+						<grid:items>
+							<CheckBox id="_IDGenItem1Green" text="Green" width="100px" selected="true" select=".onSelectGenItem1Green" enabled="true"/>   								
+							<CheckBox id="_IDGenItemYellow" text="Yellow"  selected="false" select=".onSelectGenItem1Yellow" enabled="true"/>							
+						</grid:items>
+						</grid:CSSGrid>
+						<Label id="_IDGenMergeOption" text="Select Merge Option" labelFor="idCbMergeOption" class="label-tab"></Label>
+							 <ComboBox
+								id="idCbMergeOption" class="sapUiSmallMarginBottom"
+								    showSecondaryValues= "true"
+									filterSecondaryValues= "true"		
+									selectedKey="{settings>/selectedmergeopt}"
+									items="{ path: 'settings>/mergeOptions' }"
+									change=".onHandleChangeMergeOption">
+								<core:ListItem id="_IDGenListMergeOption" key="{settings>key}" text="{settings>text}" additionalText="{settings>key}" />
+							</ComboBox>	
+					</f1:SimpleForm>
+				   </VBox>	
+				</VBox>
+				</f:content>
+				</f:Card>				
+				<f:Card id="_IDGenCard2">
+				<f:layoutData>
+					<grid:ResponsiveColumnItemLayoutData id="_IDGenResponsiveColumnItemLayoutData2" columns="auto" rows="auto" />
+				</f:layoutData>
+				<f:content>
+				<VBox id="_IDGenVBox221" class="sapUiSmallMargin" width="100%" >
+				<Title id="_IDGenTitle322" text="{i18n>emailText}" wrapping="true" />	 
+					<grid:CSSGrid id="grid122" gridTemplateColumns="auto" gridTemplateRows="auto"  gridGap="0rem" >
+					 <grid:items>
+						<f1:SimpleForm id="imgFormLangu" editable="true" layout="ResponsiveGridLayout">
+							<Label id="_IDGenLabel1" text="{i18n>lbl_select_language}" labelFor="idComboBoxLangu" class="label-tab"></Label>
+							<ComboBox id="idComboBoxLangu" class="sapUiSmallMarginBottom"
+									showSecondaryValues= "false"
+									filterSecondaryValues= "false"
+									selectedKey="{settings>/selectedlangu}"
+									items="{ path: 'settings>/languages' }"
+									loadItems="onHandleLoadItemsLangu"
+									selectionChange="onSelectionChangeLangu"
+									change=".onHandleChangeLangu" >
+								<core:ListItem id="_IDGenListItem1" key="{settings>Laiso}" text="{settings>Sptxt}" additionalText="{settings>Laiso}"/>
+							</ComboBox>
+							<Label id="_IDGenLabelGetText" text="{i18n>lbl_select_txt_option}" labelFor="rbg1" class="label-tab"></Label>
+							<RadioButtonGroup id="rbg1" columns="3" width="100%" >
+							<RadioButton id="RB1_Predf" text="{i18n>predefinedText}" selected="true"  select=".onSelectRadPredf" />
+							<RadioButton id="RB1_free" text="{i18n>freeText}"  selected="false"  select=".onSelectRadFree" />
+							</RadioButtonGroup> 							
+						</f1:SimpleForm>					 		
+						<l:VerticalLayout id="idVerticalLayout"  width="100%">				
+						<richtexteditor:RichTextEditor required="false" id="_IDGenRichTextEditor1" editorType="TinyMCE6" height="550px" width="100%" 
+						customToolbar="false" showGroupFont="true"  showGroupFontStyle="true" value=""  editable="false" beforeEditorInit=".onbeforeEditorInit" change=".onUpdateFreetext">   
+						</richtexteditor:RichTextEditor>	
+						</l:VerticalLayout>
+					 </grid:items>
+					</grid:CSSGrid>										
+				</VBox>
+				</f:content>
+				</f:Card>			
+					<f:Card id="_IDGenCard3">
+				<f:layoutData>
+					<grid:ResponsiveColumnItemLayoutData id="_IDGenResponsiveColumnItemLayoutData3" columns="auto" rows="auto" />
+				</f:layoutData>
+				<f:content>
+					<VBox id="_IDGenVBox23" class="sapUiSmallMargin" width="100%" >
+				   	<Title id="_IDGenTitle333" text="{i18n>emailAddress}" wrapping="true" />	 
+					<f1:SimpleForm id="imgForm_232" editable="false" >
+				   	<f1:content>											
+						<grid:CSSGrid id="grid1" gridTemplateColumns="auto" gridTemplateRows="auto"  gridGap="0.5rem" >					
+						<grid:items>						
+							<Input required="false" placeholder="Enter Email 1..." value="{settings>/email1}" id="txtEmail_1" change="onValidateEmail"/>
+							<Input placeholder="Enter Email 2..." value="" id="txtEmail_2" change="onValidateEmail"/>		
+							<Input placeholder="Enter Email 3..." value="" id="txtEmail_3" change="onValidateEmail"/>
+							<Input placeholder="Enter Email 4..." value="" id="txtEmail_4" change="onValidateEmail"/>
+							<Input placeholder="Enter Email 5..." value="" id="txtEmail_5" change="onValidateEmail"/>
+							<Input placeholder="Enter Email 6..." value="" id="txtEmail_6" change="onValidateEmail"/>
+							<Input placeholder="Enter Email 7..." value="" id="txtEmail_7" change="onValidateEmail"/>
+							<Input placeholder="Enter Email 8..." value="" id="txtEmail_8" change="onValidateEmail"/>
+							<Input placeholder="Enter Email 9..." value="" id="txtEmail_9" change="onValidateEmail"/>
+							<Input placeholder="Enter Email 10..." value="" id="txtEmail_10" change="onValidateEmail"/>
+						</grid:items>
+						</grid:CSSGrid>
+				   </f1:content>
+				    </f1:SimpleForm>
+				</VBox>
+				</f:content>
+				</f:Card>				
+			</grid:CSSGrid>
+         </VBox>
+ 	</content>
+ 	<footer>
+	<OverflowToolbar id="otbFooter">	
+		<ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+		<Button id="_IDGenButton1" tooltip="{i18n>group.status.execute}"  type="Emphasized" text="{i18n>group.status.execute}" press=".onExecuteBtnPress" icon="sap-icon://email">
+			<layoutData><OverflowToolbarLayoutData id="_IDGenOverflowToolbarLayoutData1" priority="NeverOverflow" /></layoutData>
+		</Button>		
+	</OverflowToolbar>
+	</footer>
+</Page>      
+</mvc:View>

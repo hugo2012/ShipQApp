@@ -1,0 +1,373 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="idGanttIntevalFragment">
+	<Dialog title="{/elementDetail/elTitle}" contentHeight="{/elementDetail/height}" contentWidth="900px"
+		class="sapUiSmallMargin sapUiSizeCompact intervalDialog" draggable="true">
+		<endButton>
+			<Button text="OK" type="Emphasized" press=".closeFragment" app:btn='Interval'></Button>
+		</endButton>
+		<content>
+			<Panel height="{/elementDetail/panelHeight}" class="iconTabNoPadding">
+				<IconTabBar id="idIconTabBarNoIcons" expanded="true" class="sapUiSizeCompact iconTabNoPadding" stretchContentHeight="true"
+					tabDensityMode="Compact" applyContentPadding="false">
+					<items>
+						<IconTabFilter text="Dates" key="dates">
+							<Panel height="100%" width="100%">
+								<f:Form id="idConstraints" editable="false" class="intervalForm">
+									<f:layout>
+										<f:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="2" labelSpanS="2" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+											emptySpanM="1" emptySpanS="1" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true"/>
+									</f:layout>
+									<f:formContainers>
+										<f:FormContainer visible="{path:'/elementDetail/Type', formatter: '.fnIsNV'}">
+											<f:toolbar>
+												<Toolbar design="Info">
+													<Title text="Constraints"/>
+												</Toolbar>
+											</f:toolbar>
+											<f:formElements>
+												<f:FormElement label="{mainModel>/#ProjectNode/Plfaz/@sap:label}">
+													<f:fields>
+														<Select width="209px" id="idStartType" editable="{=${header>/ctrl/edit}?${/elementDetail/noSchedule}?false:true:false}" selectedKey="{/elementDetail/Einsa}" forceSelection="false" change="onSelectChange">
+															<core:Item key="1" text="{textModel>/textPool/constr_start_1}"/>
+															<core:Item key="2" text="{textModel>/textPool/constr_start_2}"/>
+															<core:Item key="3" text="{textModel>/textPool/constr_start_3}"/>
+															<core:Item key="0" text=""/>
+															<layoutData>
+																<l:GridData span="XL2 L1 M3 S3"/>
+															</layoutData>
+														</Select>
+														<DatePicker id="idStartDate" dateValue="{path:'/elementDetail/Ntanf'}" change=".onSelectChange" valueFormat="yyyyMMdd"
+															editable="{=${header>/ctrl/edit}?${/elementDetail/noSchedule}?false:true:false}" initialFocusedDateValue="{/elementDetail/StartDate}" displayFormat="dd/MM/yyyy" class="topMarginFormFix"
+															placeholder="-">
+															<layoutData>
+																<l:GridData span="XL2 L1 M3 S3"/>
+															</layoutData>
+														</DatePicker>
+														<Button id="idClearStart" icon="sap-icon://sys-cancel-2" type="Reject" class="topMarginFormFix buttonFormFix" visible="{=${header>/ctrl/edit}?${/elementDetail/noSchedule}?false:true:false}"
+															press="onClearConstraints">
+															<layoutData>
+																<l:GridData span="XL2 L1 M1 S3"/>
+															</layoutData>
+														</Button>
+													</f:fields>
+												</f:FormElement>
+												<f:FormElement label="{mainModel>/#ProjectNode/Plsez/@sap:label}">
+													<f:fields>
+														<Select width="209px" id="idFinishType" editable="{=${header>/ctrl/edit}?${/elementDetail/noSchedule}?false:true:false}" forceSelection="false" selectedKey="{/elementDetail/Einse}" change="onSelectChange">
+															<core:Item key="1" text="{textModel>/textPool/constr_end_1}"/>
+															<core:Item key="2" text="{textModel>/textPool/constr_end_2}"/>
+															<core:Item key="3" text="{textModel>/textPool/constr_end_3}"/>
+															<core:Item key="0" text=""/>
+															<layoutData>
+																<l:GridData span="XL2 L1 M3 S3"/>
+															</layoutData>
+														</Select>
+														<DatePicker id="idFinishDate" dateValue="{path: '/elementDetail/Ntend'}" change=".onSelectChange" valueFormat="yyyyMMdd"
+															editable="{=${header>/ctrl/edit}?${/elementDetail/noSchedule}?false:true:false}" initialFocusedDateValue="{/elementDetail/FinishDate}" displayFormat="dd/MM/yyyy" class="topMarginFormFix"
+															placeholder="-">
+															<layoutData>
+																<l:GridData span="XL2 L1 M3 S3"/>
+															</layoutData>
+														</DatePicker>
+														<Button id="idClearFinish" icon="sap-icon://sys-cancel-2" type="Reject" class="topMarginFormFix buttonFormFix" visible="{=${header>/ctrl/edit}?${/elementDetail/noSchedule}?false:true:false}"
+															press="onClearConstraints">
+															<layoutData>
+																<l:GridData span="XL2 L1 M1 S3"/>
+															</layoutData>
+														</Button>
+													</f:fields>
+												</f:FormElement>
+											</f:formElements>
+										</f:FormContainer>
+										<f:FormContainer>
+											<f:toolbar>
+												<Toolbar design="Info" class="noBottomMargin" visible="{path:'/elementDetail/Type', formatter: '.fnIsNV'}">
+													<Title text="Dates"/>
+												</Toolbar>
+											</f:toolbar>
+											<f:formElements>
+												<f:FormElement label=" ">
+													<f:fields>
+														<Text text="{mainModel>/#ProjectNode/Plfaz/@sap:label}" class="noBorder" textAlign="Center">
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</Text>
+														<Text text="{mainModel>/#ProjectNode/Plsez/@sap:label}" class="noBorder" textAlign="Center">
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</Text>
+														<Text text=" " class="noBorder">
+															<layoutData>
+																<l:GridData span="M2"/>
+															</layoutData>
+														</Text>
+														<Text text=" " class="noBorder">
+															<layoutData>
+																<l:GridData span="M2"/>
+															</layoutData>
+														</Text>
+													</f:fields>
+												</f:FormElement>
+												<f:FormElement label="Dates">
+													<f:fields>
+														<DatePicker id="idStart" dateValue="{/elementDetail/StartDate}" change=".datePickerIntDialog"
+															initialFocusedDateValue="{/elementDetail/StartDate}" 
+															editable="{ parts:[{ path: 'header>/ctrl/edit'},{path: '/elementDetail'}, {value: 'Plfaz'}], formatter: '.fnPickerDateEditable'}" 
+															displayFormat="dd/MM/yyyy" class="topMarginFormFix"
+															placeholder="-">
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</DatePicker>
+														<DatePicker id="idFinish" dateValue="{/elementDetail/FinishDate}" change=".datePickerIntDialog" displayFormat="dd/MM/yyyy"
+															editable="{ parts:[{ path: 'header>/ctrl/edit'},{path: '/elementDetail'}, {value: 'Plsez'}], formatter: '.fnPickerDateEditable'}" 
+															class="topMarginFormFix" placeholder="-">
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</DatePicker>
+														<Text text="{mainModel>/#ProjectNode/Pufgs/@sap:label}" class="noBorder" textAlign="End"
+															visible="{=${/elementDetail/Type}==='NV'?true:false}">
+															<layoutData>
+																<l:GridData span="M2"/>
+															</layoutData>
+														</Text>
+														<Text text="{ path: '/elementDetail/Pufgs' }" visible="{=${/elementDetail/Type}==='NV'?true:false}" textAlign="Right">
+															<layoutData>
+																<l:GridData span="M1"/>
+															</layoutData>
+														</Text>
+													</f:fields>
+												</f:FormElement>
+												<f:FormElement label="{i18n>Early}">
+													<f:fields>
+														<!-- <Text text="{ path: '/elementDetail/EarlyStartDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd MMM yyyy' } }">
+															<layoutData>
+																<l:GridData span="XL2 L1 M3 S3"/>
+															</layoutData>
+														</Text> -->
+														<DatePicker dateValue="{/elementDetail/EarlyStartDate}" change="notUpdateDatePicker"
+															initialFocusedDateValue="{/elementDetail/EarlyStartDate}" 
+															editable="{ parts:[{ path: 'header>/ctrl/edit'}], formatter: '.fnPickerDateEditable'}" 
+															displayFormat="dd/MM/yyyy" class="topMarginFormFix"
+															placeholder="-">
+															<customData>
+																<core:CustomData key="color" value="notEditable" writeToDom="true"/>
+															</customData>
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</DatePicker>
+														<DatePicker dateValue="{/elementDetail/EarlyFinishDate}" change="notUpdateDatePicker"
+															initialFocusedDateValue="{/elementDetail/EarlyFinishDate}" 
+															editable="{ parts:[{ path: 'header>/ctrl/edit'}], formatter: '.fnPickerDateEditable'}" 
+															displayFormat="dd/MM/yyyy" class="topMarginFormFix"
+															placeholder="-">
+															<customData>
+																<core:CustomData key="color" value="notEditable" writeToDom="true"/>
+															</customData>
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</DatePicker>
+														<!-- <Text text="{ path: '/elementDetail/EarlyFinishDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd MMM yyyy' } }">
+															<layoutData>
+																<l:GridData span="XL2 L1 M3 S3"/>
+															</layoutData>
+														</Text> -->
+														<Text text="{mainModel>/#ProjectNode/Puffr/@sap:label}" class="noBorder " textAlign="End"
+															visible="{=${/elementDetail/Type}==='NV'?true:false}">
+															<layoutData>
+																<l:GridData span="M2"/>
+															</layoutData>
+														</Text>
+														<Text text="{ path: '/elementDetail/Puffr' }" visible="{=${/elementDetail/Type}==='NV'?true:false}" textAlign="Right">
+															<layoutData>
+																<l:GridData span="M1"/>
+															</layoutData>
+														</Text>
+													</f:fields>
+												</f:FormElement>
+												<f:FormElement label="{i18n>Latest}">
+													<f:fields>
+														<DatePicker dateValue="{/elementDetail/LatestStartDate}" change="notUpdateDatePicker"
+															initialFocusedDateValue="{/elementDetail/LatestStartDate}" 
+															editable="{ parts:[{ path: 'header>/ctrl/edit'}], formatter: '.fnPickerDateEditable'}" 
+															displayFormat="dd/MM/yyyy" class="topMarginFormFix"
+															placeholder="-">
+															<customData>
+																<core:CustomData key="color" value="notEditable" writeToDom="true"/>
+															</customData>
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</DatePicker>
+														<!-- <Text text="{ path: '/elementDetail/LatestStartDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd MMM yyyy' } }">
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</Text> -->
+														<DatePicker dateValue="{/elementDetail/LatestFinishDate}" change="notUpdateDatePicker"
+															initialFocusedDateValue="{/elementDetail/LatestFinishDate}" 
+															editable="{ parts:[{ path: 'header>/ctrl/edit'}], formatter: '.fnPickerDateEditable'}" 
+															displayFormat="dd/MM/yyyy" class="topMarginFormFix"
+															placeholder="-">
+															<customData>
+																<core:CustomData key="color" value="notEditable" writeToDom="true"/>
+															</customData>
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</DatePicker>
+														<!-- <Text text="{ path: '/elementDetail/LatestFinishDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd MMM yyyy' } }">
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</Text> -->
+														<Text text="{mainModel>/#ProjectNode/DurationScheduled/@sap:label}" class="noBorder" textAlign="End">
+															<layoutData>
+																<l:GridData span="M2"/>
+															</layoutData>
+														</Text>
+														<Input value="{path: '/elementDetail/Duration'}"
+															editable="{ parts:[{ path: 'header>/ctrl/edit'},{path: '/elementDetail'}], formatter: '.fnDurationEditable'}"
+															change=".fnDurationChange" textAlign="Right">
+															<layoutData>
+																<l:GridData span="M1"/>
+															</layoutData>
+														</Input>
+														<!--<Text text="{ path: '/elementDetail/Duration' }" textAlign="Right">-->
+														<!--</Text>-->
+													</f:fields>
+												</f:FormElement>
+												<f:FormElement label="{i18n>Actual}">
+													<f:fields>
+														<DatePicker id="idActualStartDate" dateValue="{/elementDetail/ActualStartDate}" change="notUpdateDatePicker"
+															initialFocusedDateValue="{/elementDetail/ActualStartDate}" 
+															editable="{ parts:[{ path: 'header>/ctrl/edit'}], formatter: '.fnPickerDateEditable'}" 
+															displayFormat="dd/MM/yyyy" class="topMarginFormFix"
+															placeholder="-">
+															<customData>
+																<core:CustomData key="color" value="notEditable" writeToDom="true"/>
+															</customData>
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</DatePicker>													
+														<!-- <Text text="{ path: '/elementDetail/ActualStartDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd MMM yyyy' } }">
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</Text> -->
+														<DatePicker id="idActualFinishDate" dateValue="{/elementDetail/ActualFinishDate}" change="notUpdateDatePicker"
+															initialFocusedDateValue="{/elementDetail/ActualFinishDate}" 
+															editable="{ parts:[{ path: 'header>/ctrl/edit'}], formatter: '.fnPickerDateEditable'}" 
+															displayFormat="dd/MM/yyyy" class="topMarginFormFix"
+															placeholder="-">
+															<customData>
+																<core:CustomData key="color" value="notEditable" writeToDom="true"/>
+															</customData>
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</DatePicker>														
+														<!-- <Text text="{ path: '/elementDetail/ActualFinishDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd MMM yyyy' } }">
+															<layoutData>
+																<l:GridData span="M3"/>
+															</layoutData>
+														</Text> -->
+														<Text text="{textModel>/textPool/shedule_type}" class="noBorder " textAlign="End"
+															visible="{path:'/elementDetail/Type', formatter: '.fnIsNVorNP'}">
+															<layoutData>
+																<l:GridData span="M2"/>
+															</layoutData>
+														</Text>
+														<Select editable="{ parts: [{path: 'header>/ctrl/edit'} , {path: '/elementDetail'}], formatter: '.chartUtil.fnSelectEditable'}"
+															selectedKey="{/elementDetail/SchedType}" change=".chartUtil.fnSelectionChange"
+															visible="{path:'/elementDetail/Type', formatter: '.fnIsNVorNP'}">
+															<items>
+																<core:Item text="Forward" key="1"></core:Item>
+																<core:Item text="Backward" key="2"></core:Item>
+															</items>
+															<layoutData>
+																<l:GridData span="M2"/>
+															</layoutData>
+														</Select>
+													</f:fields>
+												</f:FormElement>
+											</f:formElements>
+										</f:FormContainer>
+									</f:formContainers>
+								</f:Form>
+								<Panel height="195px" visible="{path:'/elementDetail/Type', formatter: '.fnIsNV'}">
+									<Table fixedLayout="false" items="{path: '/formRelations'}">
+										<columns>
+											<Column>
+												<Text text=""/>
+											</Column>
+											<Column>
+												<Text text="{mainModel>/#ProjectNode/ProjId/@sap:label}"/>
+											</Column>
+											<Column width="17rem">
+												<Text text="{mainModel>/#ProjectNode/Description/@sap:label}"/>
+											</Column>
+											<Column>
+												<Text text="Type"/>
+											</Column>
+											<Column>
+												<Text text="Start"/>
+											</Column>
+											<Column>
+												<Text text="Finish"/>
+											</Column>
+											<Column>
+												<Text text="{textModel>/textPool/interval}"/>
+											</Column>
+											<Column>
+												<Text text="{textModel>/textPool/unit_of_measure}"/>
+											</Column>
+											<Column>
+												<Text text="{i18n>FixedInterval}"/>
+											</Column>
+											<Column>
+												<Text text="{i18n>Action}"/>
+											</Column>
+										</columns>
+										<items>
+											<ColumnListItem>
+												<!--<customData>-->
+												<!--				<core:CustomData key="color" value="{color}" writeToDom="true"/>-->
+												<!--</customData>-->
+												<cells>
+													<core:Icon src="{icon}"/>
+													<Link text="{ path: 'neibour', formatter: '.fnObjnrToId' }" press="onLinkPress"/>
+													<Text text="{ path: 'neibour', formatter: '.fnObjnrToDescr' }"/>
+													<Text text="{ path: 'Relation' , formatter: '.fnRelationFormat'}"/>
+													<Text text="{ path: 'Plfaz', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yy' } }"/>
+													<Text text="{ path: 'Plsez', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yy' } }"/>
+													<Input value="{Interval}" width="3.5rem" editable="{=${header>/ctrl/edit}?${/elementDetail/noSchedule}?false:true:false}" liveChange=".fnIntervalValidation"  change=".fnIntervalChange" textAlign="Right"></Input>
+													<Text text="DAY"/>
+													<CheckBox selected="{LockedInterval}" editable="{=${header>/ctrl/edit}?${/elementDetail/noSchedule}?false:true:false}" select="lockChange"/>
+													<Button icon="sap-icon://delete" press="fnDeletePress" enabled="{=${header>/ctrl/edit}?${/elementDetail/noSchedule}?false:true:false}"/>
+												</cells>
+											</ColumnListItem>
+										</items>
+									</Table>
+								</Panel>
+							</Panel>
+						</IconTabFilter>
+						<IconTabFilter text="{i18n>KPI}" key="kpi"
+							visible="{= ${/elementDetail/Type}==='NP' || ${/elementDetail/Type}==='PR' || ${/elementDetail/Type}==='PD' ?false:true}">
+							<core:Fragment fragmentName="com.noveco.pmwb.view.f.ganttElementKpi" type="XML"/>
+						</IconTabFilter>
+					</items>
+				</IconTabBar>
+			</Panel>
+			<Panel visible="{= ${/elementDetail/Type}==='PR' || ${/elementDetail/Type}==='PD' ?true:false}" class="iconTabNoPadding">
+				<core:Fragment fragmentName="com.noveco.pmwb.view.f.ganttElementKpi" type="XML"/>
+			</Panel>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

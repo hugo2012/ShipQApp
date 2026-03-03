@@ -1,0 +1,7 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<ActionSheet id="ShareActionSheet" placement="Top">
+		<buttons>
+			<Button text="{i18n>custom.central.share.sendEmail}" icon="sap-icon://email" press="onSendEmailPressed"/>
+		</buttons>
+	</ActionSheet>
+</core:FragmentDefinition>

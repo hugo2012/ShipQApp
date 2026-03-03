@@ -1,0 +1,52 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Panel id="Comments">
+		<VBox width="100%">
+			<items>
+				<MessageStrip type="Warning" text="{i18n>custom.notes.history.message}" showIcon="true" enableFormattedText="true"
+					class="sapUiResponsiveMargin"/>
+			</items>
+		</VBox>
+		<Table items="{path: 'comments>/', sorter: [{path:'EndDate', descending: true}]}">
+			<columns>
+				<Column visible="{= ${device>/system/phone}}"></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true">
+					<Text text="{i18n>custom.notes.table.header.swapuser}"/>
+				</Column>
+				<Column minScreenWidth="Tablet" demandPopin="true">
+					<Text text="{i18n>custom.notes.table.header.swaprole}"/>
+				</Column>
+				<Column minScreenWidth="Tablet" demandPopin="true">
+					<Text text="{i18n>custom.notes.table.header.swapfunction}"/>
+				</Column>
+				<Column minScreenWidth="Tablet" demandPopin="true">
+					<Text text="{i18n>custom.notes.table.header.swapaction}"/>
+				</Column>
+				<Column minScreenWidth="Tablet" demandPopin="true">
+					<Text
+						text="{i18n>custom.notes.table.header.swapstarttime} { path: '', formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.fnFormatTimezone'}"/>
+				</Column>
+				<Column minScreenWidth="Tablet" demandPopin="true">
+					<Text
+						text="{i18n>custom.notes.table.header.swapendtime} { path: '', formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.fnFormatTimezone'}"/>
+				</Column>
+				<Column minScreenWidth="Tablet" demandPopin="true">
+					<Text text="{i18n>custom.notes.table.header.comment}"/>
+				</Column>
+			</columns>
+			<items>
+				<ColumnListItem>
+					<cells>
+						<ObjectIdentifier visible="{= ${device>/system/phone}}" title="{comments>CreatedByName}" titleActive="true"/>
+						<Text text="{comments>CreatedByName}"/>
+						<Text text="{comments>Role}"/>
+						<Text text="{comments>Function}"/>
+						<Text text="{comments>Action}"/>
+						<Text text="{path: 'comments>StartDate', formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.fnFormatFragmentDate'}"/>
+						<Text text="{path: 'comments>EndDate', formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.fnFormatFragmentDate'}"/>
+						<Text text="{comments>Comments}"/>
+					</cells>
+				</ColumnListItem>
+			</items>
+		</Table>
+	</Panel>
+</core:FragmentDefinition>

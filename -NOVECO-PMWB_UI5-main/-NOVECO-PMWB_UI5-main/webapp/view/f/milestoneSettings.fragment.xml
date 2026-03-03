@@ -1,0 +1,19 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog title="{/elementDetail/elTitle}" class="sapUiSmallMargin sapUiSizeCompact intervalDialog">
+		<endButton>
+			<Button type="Reject" text="{i18n>labelOk}" press="closeFragment"/>
+		</endButton>
+		<content>
+			<Table id="idPreListRel" fixedLayout="false" items="{path: '/mltDetails', factory: '.milColumnFactory'}">
+				<columns>
+					<Column width="10rem">
+						<Text text=""/>
+					</Column>
+					<Column>
+						<Text text=""/>
+					</Column>
+				</columns>
+			</Table>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

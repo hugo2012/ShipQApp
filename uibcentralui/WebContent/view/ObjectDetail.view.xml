@@ -1,0 +1,32 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	controllerName="com.bosch.uib.rb0g.uib_central_ui.controller.ObjectDetail">
+	<Page id="objectDetail" navButtonPress="onNavBack" showHeader="false">
+		<content id="content01">
+			<VBox width="100%">
+				<Button icon="sap-icon://nav-back" type="Default" press=".onNavBack" class="sapUiResponsiveMargin"/>
+				<ObjectHeader/>
+			</VBox>
+			<IconTabBar id="idIconTabBarMultiDetail" expandable="false">
+				<items>
+					<IconTabFilter icon="sap-icon://hint" key="id_infomation_tab" iconColor="Default" tooltip="{i18n>comments.tooltip}">
+						<content>
+							<ScrollContainer height="100%" width="100%" horizontal="true" vertical="true" focusable="true">
+								<form:Form xmlns:form="sap.ui.layout.form" visible="true" class="informationCustomTable">
+									<form:formContainers>
+										<form:FormContainer id="customAttributesFormContainer"/>
+									</form:formContainers>
+									<form:layout>
+										<form:ResponsiveLayout/>
+									</form:layout>
+								</form:Form>
+							</ScrollContainer>
+						</content>
+					</IconTabFilter>
+					<IconTabFilter key="id_hidden_tab" visible="false">
+						<content></content>
+					</IconTabFilter>
+				</items>
+			</IconTabBar>
+		</content>
+	</Page>
+</mvc:View>

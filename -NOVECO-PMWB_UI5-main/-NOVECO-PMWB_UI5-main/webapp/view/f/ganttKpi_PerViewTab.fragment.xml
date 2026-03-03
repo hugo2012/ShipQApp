@@ -1,0 +1,5 @@
+<core:FragmentDefinition fragmentName="kpiPerViewTab" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:common="sap.suite.ui.commons"
+	xmlns:ut="sap.ui.table" height="100%">
+	<ut:Table id="idPeriodViewTable" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true"
+		showNoData="true" fixedColumnCount="1" visibleRowCountMode="Auto" class="inputColorGrey"></ut:Table>
+</core:FragmentDefinition>

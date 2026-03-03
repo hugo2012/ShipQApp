@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog id="RequestInformationDialog"
+		title="{= ${settings>/requestMode} === 'FORWARD' ? ${i18n>view.Forward.title} : ${i18n>custom.central.requestInformation.title} }"
+		contentWidth="480px" contentHeight="440px">
+		<subHeader>
+			<Bar>
+				<contentMiddle>
+					<SearchField id="rid-searchfield" search="onRequestInformationDialogAgentSearch" tooltip="{i18n>search.user}"></SearchField>
+				</contentMiddle>
+			</Bar>
+		</subHeader>
+		<content>
+			<List id="rid-agents" items="{settings>/agents}" showNoData="true" noDataText="{i18n>view.Forward.noRecipients}"
+				includeItemInSelection="true">
+				<StandardListItem id="rid-agent"
+					title="{parts: [{path: 'settings>DisplayName'}, {path: 'settings>UniqueName'}], formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Conversions.formatterAgentName'}"
+					description="{settings>Department}"
+					icon="{path:'settings>__metadata/media_src', formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Conversions.formatterUserIcon'}"
+					iconDensityAware="false" type="DetailAndActive" press="onRequestInformationDialogSelectAgent"
+					detailPress="onRequestInformationDialogDetailPress"></StandardListItem>
+			</List>
+		</content>
+		<endButton>
+			<Button press="onRequestInformationDialogCancelled" text="{i18n>XBUT_CANCEL}" tooltip="{i18n>close.userdialog}"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

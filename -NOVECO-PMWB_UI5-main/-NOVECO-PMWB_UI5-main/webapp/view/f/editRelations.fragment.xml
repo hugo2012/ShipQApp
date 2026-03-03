@@ -1,0 +1,73 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<Dialog
+		title="{/elementDetail/elTitle}"
+		class="sapUiSmallMargin sapUiSizeCompact intervalDialog"
+		>
+		<endButton>
+			<Button type="Reject"  text="{i18n>labelOk}" press="closeFragment" />
+		</endButton>
+		<content>
+	
+				<Table id="idPreListRel" fixedLayout="false" items="{path: '/Relations'}">
+				<headerToolbar>
+					<Toolbar>
+						<Title text="Predecessor" level="H2"/>
+						<ToolbarSpacer></ToolbarSpacer>
+					</Toolbar>
+				</headerToolbar>
+				<columns>
+					<Column width="15rem">
+						<Text text="Description"/>
+					</Column>
+					<Column>
+						<Text text="Relation"/>
+					</Column>
+					<Column>
+						<Text text="Action"/>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<!--<Text text="{ path: 'Destination', formatter: '.fnObjnrToId' }"/>-->
+							<Text text="{ path: 'Source', formatter: '.fnObjnrToDescr' }"/>
+							<Text text="{ path: 'Relation' , formatter: '.fnRelationFormat'}"/>
+							<Button icon="sap-icon://delete" press="fnDeletePress"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+			<Table id="idPostListRel" fixedLayout="false" items="{path: '/Relations'}" class="listRelations">
+				<headerToolbar>
+					<Toolbar>
+						<Title text="Successors" level="H2"/>
+						<ToolbarSpacer></ToolbarSpacer>
+					</Toolbar>
+				</headerToolbar>
+				<columns>
+					<Column width="15rem">
+						<Text text="Description"/>
+					</Column>
+					<Column>
+						<Text text="Relation"/>
+					</Column>
+					<Column>
+						<Text text="Action"/>
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<!--<Text text="{ path: 'Destination', formatter: '.fnObjnrToId' }"/>-->
+							<Text text="{ path: 'Destination', formatter: '.fnObjnrToDescr'}"/>
+							<Text text="{ path: 'Relation' , formatter: '.fnRelationFormat'}"/>
+							<Button icon="sap-icon://delete" press="fnDeletePress"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

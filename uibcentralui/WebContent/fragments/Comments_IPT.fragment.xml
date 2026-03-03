@@ -1,0 +1,30 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Table id="Comments" items="{path: 'comments>/'}">
+		<columns>
+			<Column visible="{= ${device>/system/phone}}"></Column>
+			<Column minScreenWidth="Tablet" width="25%" demandPopin="true">
+				<Text text="{i18n>custom.notes.table.header.iptstep}"/>
+			</Column>
+			<Column minScreenWidth="Tablet" width="25%" demandPopin="true">
+				<Text text="{i18n>custom.notes.table.header.iptapprover}"/>
+			</Column>
+			<Column minScreenWidth="Tablet" width="10%" demandPopin="true">
+				<Text text="{i18n>custom.notes.table.header.iptstatus}"/>
+			</Column>
+			<Column minScreenWidth="Tablet" width="30%" demandPopin="true">
+				<Text text="{i18n>custom.notes.table.header.iptworkflowcomments}"/>
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem>
+				<cells>
+					<ObjectIdentifier visible="{= ${device>/system/phone}}" title="{comments>Step}" titleActive="true"/>
+					<Text text="{comments>Step}"/>
+					<Text text="{comments>Approver}"/>
+					<Text text="{comments>Status}"/>
+					<Text text="{comments>WorkflowComments}"/>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</core:FragmentDefinition>

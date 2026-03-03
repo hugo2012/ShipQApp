@@ -1,0 +1,117 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.noveco.pmwb.controller.PurchaseOrders"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:ut="sap.ui.table" xmlns:f="sap.ui.layout.form"
+	xmlns:common="sap.suite.ui.commons" xmlns:viz="sap.viz.ui5.controls" xmlns:l="sap.ui.layout" xmlns:html="http://www.w3.org/1999/xhtml"
+	height="100%">
+	<Panel height="100%">
+		<headerToolbar>
+			<Toolbar enabled="{header>/toolBar/toolBarsActive}">
+				<Label text="{i18n>labelVendor}"/>
+				<Select id="idVendorSelect" selectedKey="{/ui/VendorSelKey}" items="{/vendor_sel}" change="onDDSelectionChange" width="20rem"
+					enabled="{=${/ui/DistStatusLight} ? false:true}" app:FieldName='GV_VENDOR_PO_DETAILS_700' class="NovCombo">
+					<core:Item key="{lifnr}" text="{ path: 'lifnr'}"/>
+				</Select>
+				<Label text="{i18n>labelPurchaseOrder}"/>
+				<Select id="idPurchaseOrder" selectedKey="{/ui/PurchaOrderSelKey}" items="{/po_sel}" change="onDDSelectionChange" width="30rem"
+					enabled="{=${/ui/DistStatusLight} ? false:true}" app:FieldName='GV_PURCH_ORDER_DETAILS_700' class="NovCombo">
+					<core:Item key="{refbn}" text="{ path: 'refbn'}"/>
+				</Select>
+				<Button type="Transparent" id="idDetails" icon="sap-icon://display" app:Action='DETAILS' tooltip="View Purchase Order"
+					press="onToolBarBtnPressed" class="displayIconFix"/>
+				<Button type="Transparent" id="idTools" icon="sap-icon://action-settings" app:Action='SES' tooltip="Service Entry Sheet"
+					press="onToolBarBtnPressed" visible="{/ui/ServiceVisible}"/>
+			</Toolbar>
+		</headerToolbar>
+		<Panel height="100%">
+			<IconTabBar expandable="false" expanded="true" visible="true" id="idIconTabBar" select="onIconTabBarSelect" stretchContentHeight="true"
+				applyContentPadding="false" class="NovIconTab NovSmallTab sapUiSizeCompact">
+				<items >
+					<IconTabFilter text="{i18n>labelFinancialStatus}" key="TAB_PO_DETAILS_FIN">
+						<Panel height="100%" id='kpiPanel'>
+							<l:Splitter id="idSplitterPO" orientation="Vertical">
+								<Panel height="100%">
+									<l:Splitter id="idSplitterPO2" orientation="Horizontal">
+										<Panel height="100%">
+											<core:Fragment fragmentName="com.noveco.pmwb.view.f.po_kpi_form" type="XML"/>
+											<!--</l:fixContent>-->
+											<!--<l:flexContent>-->
+											<!--<Panel height="calc(100% - 160px)">-->
+											<Panel height="calc(100% - 160px)">
+												<common:ChartContainer id="iPOChartContainer" showFullScreen="true" showZoom="false" showPersonalization="false" autoAdjustHeight="true"
+													class="hideChartToolbar sapUiSizeCompact">
+													<common:content>
+														<common:ChartContainerContent>
+															<common:content>
+																<viz:VizFrame id="id10" uiConfig="{applicationSet:'fiori'}" width="100%" class="v-m-legends kpiGraphBorder sapUiSizeCompact"></viz:VizFrame>
+															</common:content>
+														</common:ChartContainerContent>
+													</common:content>
+												</common:ChartContainer>
+											</Panel>
+											<layoutData><l:SplitterLayoutData size="990px"/></layoutData>
+										</Panel>
+										<Panel height="100%" width="100%" id="invPaymentPanel">
+											<ut:Table id="idInvoicePayment" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true"
+												minAutoRowCount="1" showNoData="true" fixedColumnCount="2" visibleRowCountMode="Auto" class="inputColorGrey lineItems"
+												fixedBottomRowCount="1"></ut:Table>
+											
+										</Panel>
+									</l:Splitter>
+									<!--</Panel>-->
+								</Panel>
+								<Panel height="100%">
+									<ut:Table id="idDeliverySh" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true"
+										minAutoRowCount="1" showNoData="true" fixedColumnCount="3" visibleRowCountMode="Auto" class="lineItems inputColorGrey novInputBox">
+										<ut:extension>
+											<OverflowToolbar class="NovSmallToolBar toolBarTopBorder" enabled="{header>/toolBar/toolBarsActive}">
+												<Button type="Ghost" id="idCreateBtn" icon="sap-icon://sys-add" app:Action='ADD_YEAR' tooltip="Add Year" press="onToolBarBtnPressed"
+													enabled="{/edit}"/>
+												<ToolbarSeparator/>
+												<HBox id="idDistpributePanelPO">
+													<Text id="idDistributedValuePO" text="{/ui/DistributedUnit}" visible="true" class="PBPInfo"/>
+													<Text id="idRemDistAmountValuePO" text="{/ui/RemainingUnit}" visible="true" class="PBPInfo"/>
+													<Text id="idRemDistPercValuePO" text="{/ui/RemainingValue}" visible="true" class="PBPInfo"/>
+													<ObjectStatus text="{/ui/DistributedPercent}" state="{=${/ui/DistStatusLight} ? 'Error':'Success'}" inverted="true" class="statusPercent"/>
+												</HBox>
+											</OverflowToolbar>
+										</ut:extension>
+									</ut:Table>
+									<layoutData><l:SplitterLayoutData size="190px"/></layoutData>
+								</Panel>
+							</l:Splitter>
+						</Panel>
+					</IconTabFilter>
+					<IconTabFilter text="PO Variations" key="TAB_PO_DETAILS_VAR">
+						<l:Splitter orientation="Horizontal">
+							<Panel width="100%" height="100%">
+								<ut:Table id="idChanges" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true" minAutoRowCount="1"
+									showNoData="true" fixedColumnCount="2" visibleRowCountMode="Auto" class="inputColorGrey">
+									<ut:extension>
+										<OverflowToolbar class="NovSmallToolBar" enabled="{header>/toolBar/toolBarsActive}">
+											<ToolbarSpacer/>
+											<Button id="idVariantTableChanges" icon="sap-icon://provision" tooltip="{i18n>res-043}" press="onOpenPopover" class="NovSmallButton"/>
+											<Button icon="sap-icon://action-settings" text="{i18n>btnLayout}" press="onPersoButtonPressed" class="NovSmallButton"/>
+											<Button icon="sap-icon://download-from-cloud" text="{i18n>btnDefaultLayout}" press="onPersoRestore" class="NovSmallButton"/>
+										</OverflowToolbar>
+									</ut:extension>
+								</ut:Table>
+							</Panel>
+							<Panel width="100%" height="100%">
+								<ut:Table id="idVersions" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true" minAutoRowCount="1"
+									showNoData="true" fixedColumnCount="2" visibleRowCountMode="Auto" class="inputColorGrey">
+									<ut:extension>
+										<OverflowToolbar class="NovSmallToolBar" enabled="{header>/toolBar/toolBarsActive}">
+											<ToolbarSpacer/>
+											<Button id="idVariantTableVersion" icon="sap-icon://provision" tooltip="{i18n>res-043}" press="onOpenPopover" class="NovSmallButton"/>
+											<Button icon="sap-icon://action-settings" text="{i18n>btnLayout}" press="onPersoButtonPressed" class="NovSmallButton"/>
+											<Button icon="sap-icon://download-from-cloud" text="{i18n>btnDefaultLayout}" press="onPersoRestore" class="NovSmallButton"/>
+										</OverflowToolbar>
+									</ut:extension>
+								</ut:Table>
+							</Panel>
+						</l:Splitter>
+					</IconTabFilter>
+				</items>
+			</IconTabBar>
+		</Panel>
+	</Panel>
+</mvc:View>

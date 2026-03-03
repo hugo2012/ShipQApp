@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Dialog title="Save Settings" afterClose="onClose">
+		<content>
+			<VBox>
+				<HBox width="100%" alignContent="End" alignItems="Center" class="sapUiNoContentPadding">
+					<Label width="100%" text="Name"/><Input maxLength="15" value="{saveSettingsModel>/PersName}"/>
+				</HBox>
+				<HBox width="100%" alignContent="End" alignItems="Center" class="sapUiNoContentPadding">
+					<Label width="100%" text="Default"/><CheckBox selected="{saveSettingsModel>/DefaultPers}"/>
+				</HBox>
+			</VBox>
+		</content>
+		<beginButton>
+			<Button tooltip="Save Settings" text="Save Settings" press="onSettingsSaveConfirm"/>
+		</beginButton>
+		<endButton>
+			<Button tooltip="Cancel Settings" text="Cancel" press="onSettingsSaveCancel"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

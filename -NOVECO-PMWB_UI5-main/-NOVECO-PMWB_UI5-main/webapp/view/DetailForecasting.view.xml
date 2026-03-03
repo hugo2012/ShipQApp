@@ -1,0 +1,85 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.noveco.pmwb.controller.DetailForecasting"
+	xmlns:l="sap.ui.layout" xmlns:viz="sap.viz.ui5.controls" xmlns:ut="sap.ui.table" xmlns:common="sap.suite.ui.commons"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:html="http://www.w3.org/1999/xhtml" height="100%">
+	<Panel height="calc(100% - 5px)">
+		<OverflowToolbar class="NovSmallToolBar" enabled="{header>/toolBar/toolBarsActive}" app:tableId='idDetailForecast'>
+			<Button icon="sap-icon://add-document" press="onAction" class="NovSmallButton" type="Transparent" visible="{header>/ctrl/edit}" app:Action='CREATE_CL'/>
+			<Button icon="sap-icon://sys-add" press="onAction" class="NovSmallButton" type="Transparent" visible="{header>/ctrl/edit}" app:Action='INSERT_CL'/>
+			<Button icon="sap-icon://sys-minus" press="onAction" class="NovSmallButton" type="Transparent" visible="{header>/ctrl/edit}" app:Action='DELETE_CL'/>
+			<Button icon="sap-icon://copy" press="onAction" class="NovSmallButton" type="Transparent" visible="{header>/ctrl/edit}" app:Action='COPY_CL'/>
+			<ToolbarSeparator visible="{header>/ctrl/edit}"/>
+			<Button icon="sap-icon://simulate" press="onAction" text="{i18n>Revaluate}" tooltip="{i18n>RevaluateTooltip}" class="NovSmallButton" visible="{header>/ctrl/edit}" app:Action='RECALC'/>
+			<Button icon="sap-icon://sys-enter-2" press="onAction" class="NovSmallButton" type="Accept" visible="{header>/ctrl/edit}" app:Action='CONFIRM'/>
+			<Button icon="sap-icon://sys-cancel-2" press="onAction" class="NovSmallButton" type="Reject" visible="{header>/ctrl/edit}" app:Action='CANCEL'/>
+			<ToolbarSeparator visible="{header>/ctrl/edit}"/>
+			<ToggleButton id="idPO" type="Ghost" icon="sap-icon://filter" text="=PO" press="onToggle" class="NovSmallButton" app:Filter='PO'/>
+			<ToggleButton id="idE" type="Ghost" icon="sap-icon://filter" text="=E" press="onToggle" class="NovSmallButton" app:Filter='E'/>
+			<ToggleButton id="idV" type="Ghost" icon="sap-icon://filter" text="=V" press="onToggle" class="NovSmallButton" app:Filter='V'/>
+			<ToggleButton id="idM" type="Ghost" icon="sap-icon://filter" text="=M" press="onToggle" class="NovSmallButton" app:Filter='M'/>
+			<!--<ToggleButton id="idClear" type="Ghost" icon="sap-icon://filter" text="=Clear" press="onToggle" class="NovSmallButton" app:Filter=''/>-->
+			<ToolbarSeparator/>
+			<Button icon="sap-icon://line-chart-time-axis" press="onAction" class="NovSmallButton" text="Plan By Period" type="Ghost"
+				app:Action='DISTRIB'/>
+			<ToggleButton id="idView" type="Ghost" icon="sap-icon://full-screen" text="Expand Screen" press="onToggle" class="NovSmallButton"/>
+			<ToolbarSpacer/>
+			<core:Fragment fragmentName="com.noveco.pmwb.view.f.toolbarPerso" type="XML"/>
+			<!--<Button id="idVariantDetailForecast" icon="sap-icon://provision" tooltip="{i18n>res-043}" press="onOpenPopover" class="NovSmallButton"/>-->
+			<!--<Button icon="sap-icon://action-settings" text="{i18n>btnLayout}" press="onPersoButtonPressed" class="NovSmallButton"/>-->
+			<!--<Button icon="sap-icon://download-from-cloud" text="{i18n>btnDefaultLayout}" press="onPersoRestore" class="NovSmallButton"/>-->
+		</OverflowToolbar>
+		<Panel id="idDetailFcasPanel" height="calc(100% - 5px)">
+			<l:Splitter orientation="Vertical">
+				<ut:TreeTable id="idDetailForecast" selectionMode="MultiToggle" selectionBehavior="RowSelector" enableColumnReordering="true" minAutoRowCount="2"
+					rowHeight="28px" enableBusyIndicator="true" showNoData="true" visibleRowCountMode="Auto" showColumnVisibilityMenu="true"
+					fixedBottomRowCount="1" enableColumnFreeze="true" expandFirstLevel="true" rowSelectionChange="onForcastSelect"
+					class="lineItems inputColorGrey novInputBox hideRootSelection ">
+					<ut:layoutData>
+						<l:SplitterLayoutData id="mainSpliter" size="40%"/>
+					</ut:layoutData>
+				</ut:TreeTable>
+				<Panel height="100%">
+					<ut:Table id="idDetForecastDist" selectionMode="None" enableColumnReordering="true" rowHeight="28px" enableBusyIndicator="true"
+						showNoData="true" fixedColumnCount="5" class="lineItems inputColorGrey novInputBox" visibleRowCountMode="Auto">
+						<ut:extension>
+							<OverflowToolbar class="NovSmallToolBar">
+								<Button type="Transparent" id="idPbpAddBtnD" icon="sap-icon://sys-add" app:Action='ADD_YEAR' tooltip="Add Year" press="onAction"/>
+								<ObjectStatus text="{/ui/remdistpercentvalue}" state="{=${/ui/isstatusred} ? 'Error':'Success'}" inverted="true" class="statusPercent"
+									tooltip="{=${/ui/isstatusred} ? ${i18n>025}:${i18n>026}}"/>
+								<!--<core:Icon id="idIcon" src="{=${/ui/isstatusred} ? 'sap-icon://circle-task-2':'sap-icon://color-fill' }" size="1.2rem"-->
+								<!--	color="{=${/ui/isstatusred} ? 'Negative':'Positive'}"/>-->
+								<ToolbarSeparator visible="{header>/ctrl/edit}"/>
+								<Text text="{/ui/todistributevalue}" class="PBPInfo" visible="{header>/ctrl/edit}"/>
+								<Text id="idDistributedValueDF" text="{/ui/distributedvalue}" class="PBPInfo" visible="{header>/ctrl/edit}"/>
+								<Text id="idRemDistAmountValueDF" text="{/ui/remdistamountvalue}" class="PBPInfo" visible="{header>/ctrl/edit}"/>
+								<ToolbarSeparator/>
+								<Text id="idRemDistPercValueDF" text="{/ui/remdistpercentvalue}" class="PBPInfo"/>
+								<Select id="idType" selectedKey="DIST_VALUE" app:Action='DIST_TYPE' class="NovCombo">
+									<core:Item key="DIST_QTY" text="Distributed Quantity"/>
+									<core:Item key="DIST_VALUE" text="Distributed Value"/>
+								</Select>
+							</OverflowToolbar>
+						</ut:extension>
+						<ut:layoutData>
+							<l:SplitterLayoutData size="136px"/>
+						</ut:layoutData>
+					</ut:Table>
+				</Panel>
+				<Panel id="idDetFcastChartPanel" height="calc(100% - 10px)">
+					<common:ChartContainer id="idDetFcastChartContainer" showFullScreen="true" showZoom="false" showPersonalization="false"
+						autoAdjustHeight="true" class="hideChartToolbar sapUiSizeCompact">
+						<common:content>
+							<common:ChartContainerContent>
+								<common:content>
+									<viz:VizFrame id="idDetFcastVizFrame" uiConfig="{applicationSet:'fiori'}" height="100%" width="100%" vizType='stacked_column'></viz:VizFrame>
+								</common:content>
+							</common:ChartContainerContent>
+						</common:content>
+					</common:ChartContainer>
+					<layoutData>
+						<l:SplitterLayoutData id="idSplitDF"/>
+					</layoutData>
+				</Panel>
+			</l:Splitter>
+		</Panel>
+	</Panel>
+</mvc:View>

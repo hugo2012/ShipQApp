@@ -1,0 +1,38 @@
+<core:FragmentDefinition 
+xmlns="sap.m" 
+xmlns:core="sap.ui.core" 
+xmlns:ut="sap.ui.table" 
+xmlns:form="sap.ui.layout.form"
+xmlns:l="sap.ui.layout"
+xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+id="idAddCostFragment">
+	
+<form:SimpleForm id="_IDGenSimpleForm"
+	layout="ResponsiveGridLayout"
+	class="simple-form-padding"
+	editable="true"
+	adjustLabelSpan="false"
+	labelSpanXL="1"
+	labelSpanL="2"
+	labelSpanM="2"
+	labelSpanS="3">
+	<Label id="_IDGenLabel" text="Cost Element" />
+	<Input id="inputCostElement"  placeholder="Enter Cost Element ..." showSuggestion="true" showValueHelp="true" valueHelpRequest="handleValueHelp" suggestionItems="{/cost}" app:src='/cost' visible="{/visible/kstar}">
+		<suggestionItems>
+			<core:ListItem id="_IDGenListItem" key="{key}" text="{key}" additionalText="{value}"/>
+		</suggestionItems>
+	</Input>
+	<Label id="_IDGenLabel2" text="Val.category" />
+	<Input id="inputValCat"  showSuggestion="true" showValueHelp="true"  valueHelpRequest="handleValueHelp" suggestionItems="{/valcat}" app:src='/valcat' visible="{/visible/acpos}">
+		<suggestionItems>
+			<core:ListItem id="_IDGenListItem1" key="{key}" text="{key}" additionalText="{value}"/>
+		</suggestionItems>
+	</Input>
+	<Label id="_IDGenLabel3" text="Res Name" />
+	<Input id="inputResName"  showSuggestion="true" showValueHelp="true" valueHelpRequest="handleValueHelp" suggestionItems="{/resname}" app:src='/resname' visible="{/visible/res}">
+		<suggestionItems>
+			<core:ListItem id="_IDGenListItem2" key="{resname}" text="{resname}" additionalText="{resname}"/>
+		</suggestionItems>
+	</Input>
+</form:SimpleForm>	
+</core:FragmentDefinition>

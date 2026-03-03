@@ -1,0 +1,326 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" height="100%" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout">
+	
+	<f:Form id="idForm" editable="false" width="970px" visible="{=${/master/Type}==='PD'?true:false}">
+		<f:layout>
+			<f:ResponsiveGridLayout labelSpanM="5" adjustLabelSpan="false" emptySpanM="0" columnsM="3" singleContainerFullSize="false"/>
+		</f:layout>
+		<f:formContainers class="POForm">
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#MasterData/Pprof/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Pprof'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/SystSt/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/SystSt'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/UserSt/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/UserSt'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Verna/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Verna'}" />
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Astna/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Astna'}" />
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/PocWeight/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/PocWeight'}"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#MasterData/PlanLevel/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/PlanText'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Plfaz/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Plfaz',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Plsez/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Plsez',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Sprog/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Sprog',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Eprog/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Eprog',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#MasterData/Vbukr/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Vbukr'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Vgsbr/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Vgsbr'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Vkokr/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Vkokr'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Prctr/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Prctr'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Pwhie/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Pwhie'}"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+		</f:formContainers>
+	</f:Form>
+	
+	<f:Form id="idFormPR" editable="false" width="970px" visible="{=${/master/Type}==='PR'?true:false}">
+		<f:layout>
+			<f:ResponsiveGridLayout labelSpanM="5" adjustLabelSpan="false" emptySpanM="0" columnsM="3" singleContainerFullSize="false"/>
+		</f:layout>
+		<f:formContainers class="POForm">
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#MasterData/WbsSystSt/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/WbsSystSt'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/WbsUserSt/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/WbsUserSt'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Verna/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Verna'}" />
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Astna/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Astna'}" />
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Pratx/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Pratx'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Ktext/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Ktext'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Abgsl/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Abgsl'}"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#MasterData/Pstrt/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Pstrt',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Pende/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Pende',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Pstrm/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Pstrm',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Petrf/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Petrf',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Pstrs/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Pstrs',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Petrm/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Petrm',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/PocMethodWbs/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/PocMethodWbs'}"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#MasterData/Pbukr/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Pbukr'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Pgsbr/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Pgsbr'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Pkokr/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Pkokr'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Prctr/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Prctr'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Werks/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Werks'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Pwpos/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Pwpos'}"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+		</f:formContainers>
+	</f:Form>
+	
+	<f:Form id="idFormNV" editable="false" width="970px" visible="{=${/master/Type}==='NV'?true:false}">
+		<f:layout>
+			<f:ResponsiveGridLayout labelSpanM="5" adjustLabelSpan="false" emptySpanM="0" columnsM="3" singleContainerFullSize="false"/>
+		</f:layout>
+		<f:formContainers class="POForm">
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#MasterData/NwaSystSt/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/NwaSystSt'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/NwaUserSt/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/NwaUserSt'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/WorkCntr/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/WorkCntr'}" />
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Acttype/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Acttype'}" />
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/ControlKey/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/ControlKey'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/PocMethodNwa/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/PocMethodNwa'}"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#MasterData/EarlyStartDate/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/EarlyStartDate'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/EarlyFinishDate/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/EarlyFinishDate',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/LatestStartDate/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/LatestStartDate',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/LatestFinishDate/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/LatestFinishDate',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/ActualStartDate/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/ActualStartDate',type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+			<f:FormContainer>
+				<f:formElements>
+					<f:FormElement label="{mainModel>/#MasterData/Plant/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Plant'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/DurationScheduled/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/DurationScheduled'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/WorkActivity/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/WorkActivity'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/WorkActual/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/WorkActual'}"/>
+						</f:fields>
+					</f:FormElement>
+					<f:FormElement label="{mainModel>/#MasterData/Currency/@sap:label}">
+						<f:fields>
+							<Text textAlign="End" text="{ path: '/master/Currency'}"/>
+						</f:fields>
+					</f:FormElement>
+				</f:formElements>
+			</f:FormContainer>
+		</f:formContainers>
+	</f:Form>
+	
+	<Panel width="940px" visible="{=${/master/Type}==='NP'?true:false}"></Panel>
+	<Panel width="940px" height="48px" visible="{=!${/master/Type}?true:false}"></Panel>
+	
+</core:FragmentDefinition>

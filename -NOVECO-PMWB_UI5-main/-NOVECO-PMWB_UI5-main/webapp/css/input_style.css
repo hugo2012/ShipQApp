@@ -1,0 +1,114 @@
+/* INPUT BOX*/
+
+
+.inputColorGrey .sapMInputBaseReadonly input,
+.inputColorGrey .sapUiTableTr {
+    background-color: #f7f7f7;
+}
+
+/*.editMode .inputColorGrey div:not(.sapMInputBaseReadonly)>div>input {*/
+/*	background-color: var(--colorEditInput);*/
+/*}*/
+
+/* zebra editable fields*/
+.editMode .zebraFont tr:nth-child(even) div:not(.sapMInputBaseReadonly)>div>input {
+    color: var(--colorBlueText2);
+}
+
+.editMode .zebraFont tr:nth-child(odd) div:not(.sapMInputBaseReadonly)>div>input {
+    color: var(--colorRedText2);
+}
+
+/* zebra not editable fields*/
+.editMode .zebraFont tr:nth-child(even) .sapMText {
+    color: var(--colorBlueText2);
+}
+
+.editMode .zebraFont tr:nth-child(odd) .sapMText {
+    color: var(--colorRedText2);
+}
+
+
+.sapUiTableCell:focus {
+    background-color: #00b9ff0f !important;
+}
+
+/*.sapMInput.novOpenInput .sapMInputBaseInner {*/
+/*    text-transform: uppercase;*/
+/*}*/
+
+
+/*.editMode */
+.inputColorGrey .sapUiTableCell:focus div:not(.sapMInputBaseReadonly)>div>input,
+.inputColorGrey div.sapMInputFocused:not(.sapMInputBaseReadonly)>div>input {
+    background-color: var(--colorCellNav) !important;
+}
+
+/* editMode ui5_60*/
+.inputColorGrey .sapUiTableTr>td:focus:not(*:root) div:not(.sapMInputBaseReadonly)>div>input {
+    background-color: var(--colorCellNav) !important;
+}
+
+/*:not(.editMode) .inputColorGrey .sapUiTableCell:focus  div>div>input,*/
+/*:not(.editMode) .inputColorGrey  div.sapMInputFocused>div>input  {*/
+/*    background-color: #00b9ff0f!important;*/
+/*}*/
+
+/*.novInputBox .sapUiTableDataCell>.sapUiTableCellInner {*/
+/*    padding: 0!important;*/
+/*}*/
+
+/*.novInputBox .sapMInputBaseContentWrapper {*/
+/*  height: 1.4rem!important;*/
+/*}*/
+
+/*.novInputBox .sapMInputBaseContentWrapper:not(.sapMInputBaseContentWrapperError) {*/
+/*    border: 0 transparent!important;*/
+/*}*/
+
+.novDatePicker .sapMInputBaseContentWrapper:not(.sapMInputBaseContentWrapperError) {
+    border: 0 transparent !important;
+}
+
+
+
+/*.novTxtLeftMargin {*/
+/*    margin: 0 0.5rem 0 0.5rem;*/
+/*}*/
+
+.novLnkMargin {
+    margin: 0 0.5rem 0 0.5rem;
+}
+
+.novInputPadding .sapMInputBaseInner {
+    padding: 0 .5rem;
+}
+
+.novFlexStretch .sapMFlexItem {
+    flex-grow: 1 !important;
+}
+
+.NovPanel .sapMFlexBox .sapUiCompVarMngmt .sapUICompVarMngmtTitle {
+    padding-top: 0.3rem !important;
+}
+
+.NovPanel .sapMInputBaseHeightMargin {
+    margin: 0px !important;
+    /*margin-right: 0px!important;*/
+}
+
+.NovPanel .sapMInputBase {
+    height: 1.4rem !important;
+}
+
+.NovPanel .sapMInputBaseIcon {
+    line-height: 1.3rem !important;
+}
+
+div[data-color="notEditable"] input {
+    background-color: #f2f2f2;
+}
+
+/*.novInputBox .sapMInputBaseInner {*/
+/*    padding: .3rem;*/
+/*}*/

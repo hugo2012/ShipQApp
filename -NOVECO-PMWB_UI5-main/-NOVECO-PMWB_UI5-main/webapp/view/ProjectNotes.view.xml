@@ -1,0 +1,44 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.noveco.pmwb.controller.ProjectNotes"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:l="sap.ui.layout" xmlns:html="http://www.w3.org/1999/xhtml" height="100%">
+	<Panel height="100%" width="100%">
+		<OverflowToolbar>
+			<Label text="{mainModel>/#MasterData/Pspnr/@sap:label}:" visible="{=${/master/Type}==='PD'?true:false}"></Label>
+			<Label text="{mainModel>/#Project/WbsPosid/@sap:label}:" visible="{=${/master/Type}==='PR'?true:false}"></Label>
+			<Label text="Activity:" visible="{=${/master/Type}==='NV'?true:false}"></Label>
+			<Label text="Network:" visible="{=${/master/Type}==='NP'?true:false}"></Label>
+			<Text text="{/master/ProjId}" class="fontWeight600-med"></Text>
+			<Text text="{/master/Description}" class="fontWeight600"></Text>
+		</OverflowToolbar>
+		<HBox fitContainer="true" height="calc(100% - 35px)">
+			<!--<Panel height="100%">-->
+			<VBox height="100%">
+				<core:Fragment fragmentName="com.noveco.pmwb.view.f.masterData" type="XML"/>
+				<OverflowToolbar class="sapUiSizeCompact">
+					<Text text="{=${/master/Type}==='PD'?${i18n>P43}:''}" class="fontWeight600-sml"></Text>
+					<ToolbarSpacer/>
+					<Button id="projComments" icon="sap-icon://list" press="onCommentsPress" type="Ghost" text="{i18n>P42}" app:Name='idProjectNotes' enabled="{header>/toolBar/btnEdit}" visible="{=${/master/Type}==='PD'?true:false}"></Button>
+				</OverflowToolbar>
+				<TextArea height="100%" id="idProjComments" width="100%" editable="{/edit}" rows="10" value="{/Comments}"
+					visible="{=${/master/Type}==='PD'?true:false}">
+					<layoutData>
+						<FlexItemData minHeight="calc(100% - 251px)" baseSize="100%"/>
+					</layoutData>
+				</TextArea>
+				<!--</Panel>-->
+			</VBox>
+			<!--<Panel height="100%" width="100%">-->
+			<VBox width="100%" height="100%" class="padding1001">
+				<OverflowToolbar class="sapUiSizeCompact">
+					<Text text="{i18n>screen-TabProjectNotes}" class="fontWeight600-sml"></Text>
+				</OverflowToolbar>
+				<TextArea height="100%" width="100%" cols="132" id="idProjNotes" editable="{/edit}" rows="10" value="{/text}">
+					<layoutData>
+						<FlexItemData minWidth="calc(100% - 990px)" minHeight="calc(100% - 61px)" baseSize="100%"/>
+					</layoutData>
+				</TextArea>
+			</VBox>
+			<!--</Panel>-->
+		</HBox>
+	</Panel>
+</mvc:View>

@@ -1,0 +1,15 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<List id="Attachments_iGpm" items="{path: 'attachments>/', sorter: [{ path: 'CreatedBy', ascending: true, group: true }]}"
+		class="marginBoxContent customIGpmAttachment" noDataText="{i18n>view.Attachments.noAttachments}">
+		<items>
+			<CustomListItem>
+				<core:Icon size="1.5rem"
+					src="{path: 'attachments>mime_type', formatter:'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.formatAttachmentIcon'}"
+					class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom"/>
+				<Link text="{attachments>FileName}" target="_blank"
+					href="{ path: 'attachments>__metadata/media_src', formatter: 'com.bosch.uib.rb0g.uib_central_ui.util.Formatter.getRelativeMediaSrcAtt' }"
+					wrapping="true"/>
+			</CustomListItem>
+		</items>
+	</List>
+</core:FragmentDefinition>

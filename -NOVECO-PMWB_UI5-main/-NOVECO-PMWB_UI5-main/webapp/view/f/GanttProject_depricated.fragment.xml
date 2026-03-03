@@ -1,0 +1,114 @@
+<core:FragmentDefinition id="idGFragment" fragmentName="my.Fragment" xmlns:core="sap.ui.core" xmlns="sap.gantt.simple"
+	xmlns:cal="sap.gantt.def.cal" xmlns:l="sap.ui.layout" xmlns:config="sap.gantt.config"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m"
+	xmlns:table="sap.ui.table" xmlns:shapes="sap.gantt.simple.shapes" height="100%" width="100%">
+	<GanttChartWithTable id="GanttProjectFrag" shapeDrop=".fnShapeDrop" shapeResize=".fnShapeResize" shapeSelectionMode="Single" width="100%"
+		dragOrientation="Horizontal" ghostAlignment="None" showShapeTimeOnDrag="true" dragStart=".fnTest" class="sapUiSizeCompact"
+		enableCursorLine="true" shapeSelectionSettings="{ color: '#ff3b3b', strokeWidth: '1', strokeDasharray: '5,1'}">
+		<table>
+			<table:TreeTable id="GanttProjectTableFrag" selectionMode="Single" selectionBehavior="RowOnly" visibleRowCountMode="Auto" minAutoRowCount="10"
+				showColumnVisibilityMenu="true" enableColumnReordering="false" rowSelectionChange="onGanttRowSelectionChange" fixedColumnCount="1">
+				<table:extension>
+					<m:OverflowToolbar class="NovSmallToolBar colorToolBar" app:persoId='GanttProjectTable'>
+						<m:Button icon="sap-icon://expand-all" press="onGanttExpandAll" class="NovSmallButton" app:FieldName='GanttProjectTable'/>
+						<m:Button icon="sap-icon://collapse-all" press="onGanttCollapseAll" class="NovSmallButton" app:FieldName='GanttProjectTable'/>
+						<m:ToolbarSpacer/>
+						<m:Button icon="sap-icon://action-settings" press="onPersoButtonPressed" class="sapUiSizeCompact" app:persoId='GanttProjectTable'/>
+						<!--<m:Button icon="sap-icon://download-from-cloud" press="onPersoRestore" class="sapUiSizeCompact" app:persoId='GanttProjectTable'/>-->
+					</m:OverflowToolbar>
+				</table:extension>
+				<table:rowSettingsTemplate>
+					<GanttRowSettings id="ganttRowSetting" rowId="{Objnr}" relationships="{path:'/Relations', templateShareable: 'true'}"
+						shapes1="{path: 'mainBody', templateShareable: 'true' }" shapes2="{path: 'mainBody', templateShareable: 'true' }">
+						<shapes1>
+							<BaseGroup shapeId="{Objnr}" draggable="{parts: [{path: '/edit'} , {path: ''}],formatter: '.chartUtil.fnEditable'}"
+								selectable="{parts: [{path: '/edit'} , {path: ''}],formatter: '.chartUtil.fnEditable'}"
+								resizable="{parts: [{path: '/edit'} , {path: ''}],formatter: '.chartUtil.fnResizable'}"
+								time="{path: 'StartDate', formatter: '.fnTimeConverter'}" endTime="{path: 'FinishDate', formatter: '.fnTimeConverter'}" hoverable="true">
+								<shapes>
+									<BaseGroup shapeId="{Objnr}" time="{path: 'StartDate', formatter: '.chartUtil.fnTimeConverter'}" draggable="true"
+										endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}">
+										<shapes>
+											<BaseRectangle shapeId="{Objnr}" time="{path: 'StartDate', formatter: '.chartUtil.fnTimeConverter'}"
+												endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" fill='{utilizationColor}'
+												opacity="{ parts: [ { path: 'Type' }, {path: 'requirements' } ] , formatter: '.chartUtil.fnUtilizationNodeVisibility' }" height="12"
+												tooltip="{ parts: [ { path: 'ProjId' }, {path: 'StartDate' } , {path: 'FinishDate' } ] , formatter: '.chartUtil.fnToolTip' }"/>
+											<BaseGroup opacity="{= ${Type} === 'PD' || ${Type} === 'PR' || ${Type} === 'NP' ? 1 : 0 }">
+												<shapes>
+													<shapes:Task shapeId="{Objnr}" time="{path: 'StartDate', formatter: '.chartUtil.fnTimeConverter'}"
+														tooltip="{ parts: [ { path: 'ProjId' }, {path: 'StartDate' } , {path: 'FinishDate' } ] , formatter: '.chartUtil.fnToolTip' }"
+														endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" color="{path: '', formatter: '.chartUtil.fnProjTreeColor'}"
+														type="SummaryExpanded" height="18"/>
+												</shapes>
+											</BaseGroup>
+											<BaseGroup opacity="{= ${Type} === 'NV' || ${Type} === 'NE' ? 1 : 0 }">
+												<shapes>
+													<BaseRectangle shapeId="{Objnr}" time="{path: 'StartDate', formatter: '.chartUtil.fnTimeConverter'}" selectable="false"
+														endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" height="12"
+														fill="{ parts: [{path: '' }, { path:'header>/ganttSettings/criticalPath'}],formatter:'.fnNetColor'}"
+														tooltip="{ parts: [ { path: 'ProjId' }, {path: 'StartDate' } , {path: 'FinishDate' } ] , formatter: '.chartUtil.fnToolTip' }" rx="4"
+														ry="4"/>
+												</shapes>
+											</BaseGroup>
+											<BaseText shapeId="{Objnr}" time="{ parts: [ {path: 'StartDate'}, {path: 'FinishDate'} ], formatter: '.chartUtil.fnTextTimeConverter'}"
+												endTime="{path: 'FinishDate', formatter: '.chartUtil.fnTimeConverter'}" text="{path: 'Utilization',formatter: '.chartUtil.fnAllocatedText'}"
+												yBias="-1" textAnchor="middle" fill="{= (${Type} === 'PD') ? '@sapUiChartPaletteSemanticBadLight3':'#000000'}" class="fontOutline"/>
+										</shapes>
+									</BaseGroup>
+								</shapes>
+							</BaseGroup>
+						</shapes1>
+						<shapes2>
+							<BaseGroup selectable="false" resizable="false" draggable="false" hoverable="false">
+								<shapes>
+									<BaseText shapeId="{Objnr}" time="{path: 'FinishDate' , formatter: '.fnTimeConverter'}"
+										endTime="{path: 'FinishDate', formatter: '.fnTimeConverter'}" text="{elementText}" yBias="-1" textAnchor="start" xBias="5"
+										class="fontOutline"/>
+									<BaseRectangle shapeId="{Objnr}" time="{path: 'DurationStart', formatter: '.chartUtil.fnTimeConverter'}" selectable="false" 
+										opacity="{=${header>/ganttSettings/durationVisible}?1:0}"
+										endTime="{path: 'DurationFinish', formatter: '.chartUtil.fnTimeConverter'}" height="3" fill="sapUiChartPaletteQualitativeHue8"										/>
+									
+									<BaseDiamond shapeId="{Objnr}" time="{path: 'EarlyStartDate', formatter: '.chartUtil.fnTimeConverter'}" width="10" height="10" yBias="-5"
+										endTime="{path: 'EarlyStartDate', formatter: '.chartUtil.fnTimeConverter'}" fill="@sapUiChartPaletteQualitativeHue11"
+										fillOpacity="{=${header>/ganttSettings/earliestDatesVisible}?1:0}"/>
+									<BaseDiamond shapeId="{Objnr}" time="{path: 'EarlyFinishDate', formatter: '.chartUtil.fnTimeConverter'}" width="10" height="10" yBias="-5"
+										endTime="{path: 'EarlyFinishDate', formatter: '.chartUtil.fnTimeConverter'}" fill="@sapUiChartPaletteQualitativeHue11"
+										fillOpacity="{=${header>/ganttSettings/earliestDatesVisible}?1:0}"/>
+									
+									<BaseDiamond shapeId="{Objnr}" time="{path: 'LatestStartDate', formatter: '.chartUtil.fnTimeConverter'}" width="10" height="10" yBias="5"
+										endTime="{path: 'LatestStartDate', formatter: '.chartUtil.fnTimeConverter'}" fill="@sapUiChartPaletteQualitativeHue2"
+										fillOpacity="{=${header>/ganttSettings/latestDatesVisible}?1:0}"/>
+									<BaseDiamond shapeId="{Objnr}" time="{path: 'LatestFinishDate', formatter: '.chartUtil.fnTimeConverter'}" width="10" height="10" yBias="5"
+										endTime="{path: 'LatestFinishDate', formatter: '.chartUtil.fnTimeConverter'}" fill="@sapUiChartPaletteQualitativeHue2"
+										fillOpacity="{=${header>/ganttSettings/latestDatesVisible}?1:0}"/>	
+										
+										
+									<BaseCursor time="{path: 'progressFinish', formatter: '.fnTimeConverter'}" yBias="-12" width="0" pointHeight="10"
+										endTime="{path: 'progressFinish', formatter: '.fnTimeConverter'}" fill="@sapUiChartPaletteSemanticBadLight1" 
+										fillOpacity="{= ${header>/ganttSettings/pocVisible} ?1:0}"
+										/>
+								</shapes>
+							</BaseGroup>
+						</shapes2>
+						<calendars>
+							<BaseCalendar calendarName="Holidays"/>
+						</calendars>
+						<relationships>
+							<Relationship shapeId="{Objnr}{Destination}" predecessor="{Source}" successor="{Destination}" type="{Relation}" tooltip="{Relation}"
+								selectable="true" stroke="{=${LockedInterval}?'#b84242':'#70947a'}"/>
+						</relationships>
+					</GanttRowSettings>
+				</table:rowSettingsTemplate>
+			</table:TreeTable>
+		</table>
+		<calendarDef>
+			<cal:CalendarDefs>
+				<cal:defs>
+					<cal:Calendar id="idHolidays" key="Holidays" backgroundColor="#f5f5f5">
+						<!--<cal:TimeInterval startTime="20191115090000" endTime="20191117170000" />-->
+					</cal:Calendar>
+				</cal:defs>
+			</cal:CalendarDefs>
+		</calendarDef>
+	</GanttChartWithTable>
+</core:FragmentDefinition>

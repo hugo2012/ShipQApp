@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Dialog id="returnTable" title="Error" state="Error" class="sapUiSmallMargin sapUiSizeCompact intervalDialog historyDialog"
+		contentHeight="50%" contentWidth="50%" draggable="true" resizable="true">
+		<endButton>
+			<Button text="OK" type="Emphasized" press=".closeRetDialog"></Button>
+		</endButton>
+		<content>
+			<MessageView showDetailsPageHeader="false" items="{ path : '/retTable' }">
+				<MessageItem type="{TYPE}" title="{TYPE}" subtitle="{MESSAGE}"></MessageItem>
+			</MessageView>
+		</content>
+	</Dialog>
+</core:FragmentDefinition>

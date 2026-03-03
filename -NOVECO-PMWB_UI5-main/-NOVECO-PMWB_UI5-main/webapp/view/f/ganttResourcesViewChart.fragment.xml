@@ -1,0 +1,106 @@
+<core:FragmentDefinition id="idResFragment" fragmentName="my.Fragment" xmlns:core="sap.ui.core" xmlns="sap.gantt.simple"
+	xmlns:l="sap.ui.layout" xmlns:config="sap.gantt.config" xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:table="sap.ui.table"
+	xmlns:custom="com.noveco.pmwb.custom" height="100%" width="100%" xmlns:axistime="sap.gantt.axistime"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<custom:GanttChartWithTable id="GanttResourcesView" shapeSelectionMode="Single" width="100%" class="sapUiSizeCompact" 
+		showParentRowOnExpand="false">
+		<custom:axisTimeStrategy>
+			<axistime:StepwiseZoomStrategy zoomLevels="5">
+				<axistime:totalHorizon></axistime:totalHorizon>
+				<axistime:visibleHorizon></axistime:visibleHorizon>
+			</axistime:StepwiseZoomStrategy>
+		</custom:axisTimeStrategy>
+		<custom:table>
+			<table:TreeTable id="GanttResourcesViewTable" selectionMode="Single" selectionBehavior="RowOnly" visibleRowCountMode="Auto"
+				core:require="{ BackSlashPattern: 'sap/gantt/def/pattern/BackSlashPattern' }" minAutoRowCount="1" rowHeight="33" columnHeaderHeight="66"
+				rowSelectionChange="rowSelectionChange">
+				<table:extension>
+					<m:OverflowToolbar>
+						<!--<m:Button press="pressButton"></m:Button>-->
+						<!--<m:Button press="expand"></m:Button>-->
+						<!--<m:Button press="test2"></m:Button>-->
+						<!--<m:ToggleButton icon="sap-icon://simulate" pressed="{header>/ganttSettings/simulation}" press=".toggleSimulate"/>-->
+						<m:ToolbarSeparator/>
+						<m:Label text="{ path: 'i18n>gc_dist_pie_type_resource', formatter: '.capitalize'}"></m:Label>
+						<m:Select id="idResNameSelect" forceSelection="false" selectedKey="{/SelectedName}" change="fnResNameSelectChange"
+							items="{ path: '/resNames' }">
+							<core:Item key="{Name}" text="{Name}"/>
+						</m:Select>
+						<m:ToolbarSeparator/>
+						<m:Button icon="sap-icon://family-care" text="{textModel>/textPool/res-013}" press="resAllocations" class="NovSmallButton" tooltip="{textModel>/textPool/res-013}" type="Transparent" enabled="{/reportBtn}"/>
+					</m:OverflowToolbar>
+				</table:extension>
+				<table:rowSettingsTemplate>
+					<GanttRowSettings id="ganttRowSettingRes" rowId="{ID}" shapes2="{path: 'utilization', templateShareable: 'true' }"
+						shapes1="{path: 'AVAIL_BY_PERIOD', templateShareable: 'true' }" shapes3="{path: 'labels', templateShareable: 'true' }">
+						<!--shapes3="{path: 'labels', templateShareable: 'true' }"-->
+						<shapes1>
+							<BaseGroup expandable="false">
+								<shapes>
+									<BaseRectangle time="{path: 'START', formatter: '.fnTimeConverter'}" 
+										endTime="{path: 'END', formatter: '.fnTimeConverter'}" fill='#e3e3e3' height="32" expandable="true"/>
+									<BaseRectangle time="{path: 'START', formatter: '.fnTimeConverter'}"
+										endTime="{path: 'END', formatter: '.fnTimeConverter'}" fill='#ff6969' yBias="{redPosY}" height="{redHeight}" expandable="true"/>	
+									<BaseRectangle time="{path: 'START', formatter: '.fnTimeConverter'}"
+										endTime="{path: 'END', formatter: '.fnTimeConverter'}" fill='#96f2b8' yBias="2" height="28" expandable="true"/>	
+									<!--<BaseRectangle time="{path: 'START', formatter: '.fnTimeConverter'}" showTitle="false" title="{LABEL}"-->
+									<!--	endTime="{path: 'END', formatter: '.fnTimeConverter'}" fill='{COLOR}' height="32" expandable="true"/>-->
+									<BaseRectangle time="{path: 'START', formatter: '.fnTimeConverter'}" yBias="{PosY}"
+										endTime="{path: 'END', formatter: '.fnTimeConverter'}" fill='#84cff5' height="{height}" expandable="true"/>
+									<BaseText text="{LABEL}" time="{path: 'MIDDLE'}" endTime="{path: 'MIDDLE'}" textAnchor="middle" expandable="false"/>
+									<!--<BaseText text="{LABEL2}" time="{path: 'START', formatter: '.fnTimeConverter'}" endTime="{path: 'START', formatter: '.fnTimeConverter'}" -->
+									<!--textAnchor="start" expandable="false" yBias="8" fontSize="11" class="fontOutline" -->
+									
+									<!--animationSettings="{'values':'#048;#00000000;#048;#048','duration':'1s','repeatCount':'3'}" -->
+									<!--showAnimation="true"/>-->
+								</shapes>
+							</BaseGroup>
+						</shapes1>
+						<!--<shapes2>-->
+						<!--	<custom:UtilizationBarChart shapeId="{ID}" time="{path: 'startDate', formatter: '.fnTimeConverter'}" remainCapacityColor="#ff9494"-->
+						<!--		consumptionColor="#94dfff" overConsumptionColor="#ffffff00" stroke="#5ea9ff" scheme="utilization"-->
+						<!--		endTime="{path: 'finishDate', formatter: '.fnTimeConverter'}" periods="{path:'periods',templateShareable: true}">-->
+						<!--		<UtilizationPeriod from="{path: 'start'}" to="{path: 'end'}"-->
+						<!--			demand="{parts: [ {path: 'AvailableHrs'},{path: 'RequiredHrs'}] , formatter: '.fnSupply'}" supply="{path: 'RequiredHrs'}"-->
+						<!--			tooltip="{parts: [{path:'RequiredHrs'},{path:'AvailableHrs'}],formatter:'.utilPeriodTooltip'}"/>-->
+						<!--	</custom:UtilizationBarChart>-->
+						<!--</shapes2>-->
+						<!--<shapes3>-->
+						<!--	<BaseText time="{path: 'middle', formatter: '.fnTimeConverter'}" endTime="{path: 'middle', formatter: '.fnTimeConverter'}"-->
+						<!--		text="{path:'RequiredHrs',type:'sap.ui.model.type.Integer'} / {path:'AvailableHrs',type:'sap.ui.model.type.Integer'}" yBias="-1"-->
+						<!--		textAnchor="middle"/>-->
+						<shapes2>
+							<custom:utilizationGroup shapeId="{ID}" expandable="true">
+								<custom:utilizationBar>
+									<custom:UtilizationBarChart shapeId="{ID}" time="{path: 'startDate', formatter: '.fnTimeConverter'}" remainCapacityColor="#e3e3e3"
+										consumptionColor="{fillColor}" overConsumptionColor="#ffffff00" stroke="{lineColor}" scheme="utilization"
+										endTime="{path: 'finishDate', formatter: '.fnTimeConverter'}" periods="{path:'periods',templateShareable: true}">
+										<UtilizationPeriod from="{path: 'start'}" to="{path: 'end'}"
+											demand="{parts: [ {path: 'AvailableHrs'},{path: 'RequiredHrs'}] , formatter: '.fnSupply'}" supply="{path: 'RequiredHrs'}"
+											tooltip="{parts: [{path:'RequiredHrs'},{path:'AvailableHrs'},{path:'MEINH'}],formatter:'.utilPeriodTooltip'}"
+											/>
+									</custom:UtilizationBarChart>
+								</custom:utilizationBar>
+							</custom:utilizationGroup>
+						</shapes2>
+						<shapes3>
+							<custom:utilizationGroup shapeId="{ID}" expandable="true">
+								<custom:baseTexts>
+									<BaseText time="{path: 'middle', formatter: '.fnTimeConverter'}" endTime="{path: 'middle', formatter: '.fnTimeConverter'}" fontSize="12"
+										text="{path:'RequiredHrs',type:'sap.ui.model.type.Integer'} / {path:'AvailableHrs',type:'sap.ui.model.type.Integer'}" yBias="-25"
+										textAnchor="middle" scheme="utilization"/>
+								</custom:baseTexts>
+							</custom:utilizationGroup>
+						</shapes3>
+						
+					
+					</GanttRowSettings>
+				</table:rowSettingsTemplate>
+			</table:TreeTable>
+		</custom:table>
+		<custom:shapeSchemes>
+		<ShapeScheme key="utilization" rowSpan="2"/>
+		<ShapeScheme key="default" primary="true"/>
+		</custom:shapeSchemes>
+	</custom:GanttChartWithTable>
+</core:FragmentDefinition>

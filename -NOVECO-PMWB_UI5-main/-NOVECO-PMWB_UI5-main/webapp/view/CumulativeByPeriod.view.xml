@@ -1,0 +1,60 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.noveco.pmwb.controller.CumulativeByPeriod" xmlns:core="sap.ui.core"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:l="sap.ui.layout" xmlns:ut="sap.ui.table"
+	xmlns:common="sap.suite.ui.commons" xmlns:viz="sap.viz.ui5.controls" height="100%">
+	<VBox>
+		<Toolbar id="idCumToolbar" enabled="{header>/toolBar/toolBarsActive}">
+			<Select id="idPeriod" selectedKey="{i18n>C04}" app:FieldName='GV_CUMM_GRAPH_PERIOD_TYPE' change="onSelectionChange"
+				class="NovCombo">
+				<core:Item text="{i18n>C04}" key="{i18n>C04}"/>
+				<core:Item text="{i18n>C06}" key="{i18n>C06}"/>
+				<core:Item text="{i18n>C05}" key="{i18n>C05}"/>
+				<core:Item text="{i18n>C07}" key="{i18n>C07}"/>
+			</Select>
+			<Select id="idReportType" selectedKey="{i18n>C12}" app:FieldName='GV_CUMM_REP_TYPE' change="onSelectionChange" class="NovCombo" visible="{header>/toolBar/cashActive}">
+				<core:Item key="{i18n>C12}" text="{i18n>C12}"/>
+				<core:Item key="{i18n>C13}" text="{i18n>C13}"/>
+				<core:Item key="{i18n>C18}" text="{i18n>C18}"/>
+			</Select>
+			
+			<ToolbarSpacer/>
+			<Label text="{i18n>periodFrom}"/>
+			<Select id="idPerFrom"  width="10rem"
+				items="{ path:'/DDSet', filters: [{path: 'FieldName', operator: 'EQ', value1: 'GV_PERIOD_FROM_329'}] }" change="onSelectionChange" app:FieldName='GV_PERIOD_FROM_329' class="NovCombo">
+				<core:Item key="{Text}" text="{Text}"/>
+			</Select>
+			<Label text="{i18n>periodTo}"/>
+			<Select id="idPeriodTo" width="10rem" 
+				items="{ path:'/DDSet', filters: [{path: 'FieldName', operator: 'EQ', value1: 'GV_PERIOD_TO_329'}] }" change="onSelectionChange" app:FieldName='GV_PERIOD_TO_329' class="NovCombo">
+				<core:Item key="{Text}" text="{Text}"/>
+			</Select>
+			
+			
+			<ToolbarSpacer/>
+			<Button id="idKeyFig" icon="sap-icon://key-user-settings" press="onKeyFigures" class="NovSmallButton" type="Ghost" tooltip="Key Figures" text="{i18n>screen-KeyFigures}" />
+			<ToggleButton id="idShowChartCum" icon="sap-icon://bar-chart" press="onChartViewButton" pressed="true" tooltip="ChartGrid View"/>
+		</Toolbar>
+	</VBox>
+	<Panel height="calc(100% - 0.5rem)">
+		<l:Splitter orientation="Vertical">
+			<Panel height="100%">
+				<ut:Table id="idCumPeriodViewTable" selectionMode="None" enableColumnReordering="true" rowHeight="26px" enableBusyIndicator="true"
+					showNoData="true" fixedColumnCount="1" visibleRowCountMode="Auto"  class="inputColorGrey"></ut:Table>
+			</Panel>
+			<Panel id="idPerViewCumChartPanel" height="calc(100% - 25px)">
+				<common:ChartContainer id="idPerViewCumChartContainer" showFullScreen="true" showZoom="false" showPersonalization="false"
+					autoAdjustHeight="true" class="hideChartToolbar sapUiSizeCompact">
+					<common:content>
+						<common:ChartContainerContent>
+							<common:content>
+								<viz:VizFrame id="idCumPeriodViewChart" uiConfig="{applicationSet:'fiori'}" height="100%" width="100%" vizType='stacked_column'></viz:VizFrame>
+							</common:content>
+						</common:ChartContainerContent>
+					</common:content>
+				</common:ChartContainer>
+				<layoutData>
+					<l:SplitterLayoutData id="idPVChartSplitter" size="50%"/>
+				</layoutData>
+			</Panel>
+		</l:Splitter>
+	</Panel>
+</mvc:View>

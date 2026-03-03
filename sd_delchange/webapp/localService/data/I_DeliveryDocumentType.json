@@ -1,0 +1,282 @@
+[
+    {
+        "DeliveryDocumentType": "FFKM",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTyp1",
+        "SDDocumentCategory": "SDD1",
+        "PrecedingDocumentRequirement": "1",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "oEgC",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTyp2",
+        "SDDocumentCategory": "SDD2",
+        "PrecedingDocumentRequirement": "2",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "pauw",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTyp3",
+        "SDDocumentCategory": "SDD3",
+        "PrecedingDocumentRequirement": "3",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "DBiP",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTyp4",
+        "SDDocumentCategory": "SDD4",
+        "PrecedingDocumentRequirement": "4",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "EDJP",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTyp5",
+        "SDDocumentCategory": "SDD5",
+        "PrecedingDocumentRequirement": "5",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "iuEo",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTyp6",
+        "SDDocumentCategory": "SDD6",
+        "PrecedingDocumentRequirement": "6",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "JoYV",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTyp7",
+        "SDDocumentCategory": "SDD7",
+        "PrecedingDocumentRequirement": "7",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "IphO",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTyp8",
+        "SDDocumentCategory": "SDD8",
+        "PrecedingDocumentRequirement": "8",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "ENbR",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTyp9",
+        "SDDocumentCategory": "SDD9",
+        "PrecedingDocumentRequirement": "9",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "GTDz",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy10",
+        "SDDocumentCategory": "SD10",
+        "PrecedingDocumentRequirement": "0",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "bqSc",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy11",
+        "SDDocumentCategory": "SD11",
+        "PrecedingDocumentRequirement": "1",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "DAxi",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy12",
+        "SDDocumentCategory": "SD12",
+        "PrecedingDocumentRequirement": "2",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "ExOC",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy13",
+        "SDDocumentCategory": "SD13",
+        "PrecedingDocumentRequirement": "3",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "hjnK",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy14",
+        "SDDocumentCategory": "SD14",
+        "PrecedingDocumentRequirement": "4",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "VwlV",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy15",
+        "SDDocumentCategory": "SD15",
+        "PrecedingDocumentRequirement": "5",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "jPBV",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy16",
+        "SDDocumentCategory": "SD16",
+        "PrecedingDocumentRequirement": "6",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "uNmQ",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy17",
+        "SDDocumentCategory": "SD17",
+        "PrecedingDocumentRequirement": "7",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "vuGo",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy18",
+        "SDDocumentCategory": "SD18",
+        "PrecedingDocumentRequirement": "8",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "iWvm",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy19",
+        "SDDocumentCategory": "SD19",
+        "PrecedingDocumentRequirement": "9",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "fCGp",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy20",
+        "SDDocumentCategory": "SD20",
+        "PrecedingDocumentRequirement": "0",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "yENi",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy21",
+        "SDDocumentCategory": "SD21",
+        "PrecedingDocumentRequirement": "1",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "Krmo",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy22",
+        "SDDocumentCategory": "SD22",
+        "PrecedingDocumentRequirement": "2",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "vaxO",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy23",
+        "SDDocumentCategory": "SD23",
+        "PrecedingDocumentRequirement": "3",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "FlyX",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy24",
+        "SDDocumentCategory": "SD24",
+        "PrecedingDocumentRequirement": "4",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "tCDK",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy25",
+        "SDDocumentCategory": "SD25",
+        "PrecedingDocumentRequirement": "5",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "wMTK",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy26",
+        "SDDocumentCategory": "SD26",
+        "PrecedingDocumentRequirement": "6",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "pgEN",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy27",
+        "SDDocumentCategory": "SD27",
+        "PrecedingDocumentRequirement": "7",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "sOAI",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy28",
+        "SDDocumentCategory": "SD28",
+        "PrecedingDocumentRequirement": "8",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "juSw",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy29",
+        "SDDocumentCategory": "SD29",
+        "PrecedingDocumentRequirement": "9",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "CuES",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy30",
+        "SDDocumentCategory": "SD30",
+        "PrecedingDocumentRequirement": "0",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "aKil",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy31",
+        "SDDocumentCategory": "SD31",
+        "PrecedingDocumentRequirement": "1",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "Cxch",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy32",
+        "SDDocumentCategory": "SD32",
+        "PrecedingDocumentRequirement": "2",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "ySaD",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy33",
+        "SDDocumentCategory": "SD33",
+        "PrecedingDocumentRequirement": "3",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "QHsQ",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy34",
+        "SDDocumentCategory": "SD34",
+        "PrecedingDocumentRequirement": "4",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "YArK",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy35",
+        "SDDocumentCategory": "SD35",
+        "PrecedingDocumentRequirement": "5",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "gBIn",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy36",
+        "SDDocumentCategory": "SD36",
+        "PrecedingDocumentRequirement": "6",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "QZOq",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy37",
+        "SDDocumentCategory": "SD37",
+        "PrecedingDocumentRequirement": "7",
+        "TradeComplianceIsActive": true
+    },
+    {
+        "DeliveryDocumentType": "HqoN",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy38",
+        "SDDocumentCategory": "SD38",
+        "PrecedingDocumentRequirement": "8",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "LsrA",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy39",
+        "SDDocumentCategory": "SD39",
+        "PrecedingDocumentRequirement": "9",
+        "TradeComplianceIsActive": false
+    },
+    {
+        "DeliveryDocumentType": "JLlm",
+        "DeliveryDocumentType_Text": "DeliveryDocumentTy40",
+        "SDDocumentCategory": "SD40",
+        "PrecedingDocumentRequirement": "0",
+        "TradeComplianceIsActive": true
+    }
+]

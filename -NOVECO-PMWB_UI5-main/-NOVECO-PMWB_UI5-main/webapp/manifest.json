@@ -1,0 +1,252 @@
+{
+    "_version": "1.12.0",
+    "sap.app": {
+        "id": "com.noveco.pmwb",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "sourceTemplate": {
+            "id": "servicecatalog.connectivityComponentForManifest",
+            "version": "0.0.0",
+            "toolsId": "904cc801-7bf7-4bec-9e8d-8a8a8825b397"
+        },
+        "dataSources": {
+            "UI5_PMWB_SRV": {
+                "uri": "/sap/opu/odata/noveco/UI5_PMWB_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+        },
+        "crossNavigation": {
+            "inbounds": {
+                "intent1": {
+                    "signature": {
+                        "parameters": {},
+                        "additionalParameters": "allowed"
+                    },
+                    "semanticObject": "noveco_pmwb_fiori",
+                    "action": "display"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": false,
+            "phone": false
+        },
+        "supportedThemes": [
+            "sap_belize"
+        ],
+        "fullWidth": true
+    },
+    "sap.ui5": {
+        "fullWidth": true,
+        "config": {
+            "sapFiori2Adaptation": true
+        },
+        "services": {
+            "ShellUIService": {
+                "factoryName": "sap.ushell.ui5service.ShellUIService"
+            }
+        },
+        "rootView": {
+            "viewName": "com.noveco.pmwb.view.app",
+            "type": "XML",
+            "async": true,
+            "id": "app"
+        },
+        "dependencies": {
+            "minUI5Version": "1.96.30",
+            "libs": {
+                "sap.m": {},
+                "sap.ui.core": {},
+                "sap.ui.layout": {},
+                "sap.ui.table": {
+                    "minVersion": ""
+                }
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": false
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.noveco.pmwb.i18n.i18n"
+                }
+            },
+            "mainModel": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "settings": {
+                    "defaultOperationMode": "Server",
+                    "defaultBindingMode": "TwoWay",
+                    "defaultUpdateMethod": "PUT",
+                    "defaultCountMode": "Request",
+                    "useBatch": true
+                },
+                "dataSource": "UI5_PMWB_SRV",
+                "preload": true
+            },
+            "headerModel": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            }
+        },
+        "resources": {
+            "js": [
+                {
+                    "uri": "com/noveco/pmwb/utils/Util"
+                },
+                {
+                    "uri": "com/noveco/pmwb/controller/OpenProject.controller"
+                },
+                {
+                    "uri": "com/noveco/pmwb/utils/serverMessages"
+                }
+            ],
+            "css": [
+                {
+                    "uri": "css/style.css"
+                },
+                {
+                    "uri": "css/input_style.css"
+                },
+                {
+                    "uri": "css/style-pbp-chart.css"
+                }
+            ],
+            "fonts": [
+                {
+                    "uri": "fonts/SAP-workbench.ttf"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "com.noveco.pmwb.view",
+                "controlAggregation": "pages",
+                "controlId": "pageContainer",
+                "clearControlAggregation": false,
+                "bypassed": {
+                    "target": []
+                }
+            },
+            "routes": [
+                {
+                    "name": "workBench",
+                    "pattern": "",
+                    "target": "workBench"
+                },
+                {
+                    "name": "resourceGantt",
+                    "pattern": "resource",
+                    "target": "resourceGantt"
+                },
+                {
+                    "name": "capacityGantt",
+                    "pattern": "capacity",
+                    "target": "capacityGantt"
+                },
+                {
+                    "name": "ganttAPP",
+                    "pattern": "ganttApp",
+                    "target": "projectGantt"
+                },
+                {
+                    "name": "projectGantt",
+                    "pattern": "project",
+                    "target": "projectGantt"
+                },
+                {
+                    "name": "relationsMap",
+                    "pattern": "relations",
+                    "target": "RelationsMap"
+                },
+                {
+                    "name": "projectSelectScreen",
+                    "pattern": "selectScreen",
+                    "target": "projectSelectScreen"
+                }
+            ],
+            "targets": {
+                "workBench": {
+                    "viewType": "XML",
+                    "clearControlAggregation": false,
+                    "viewName": "Main",
+                    "viewId": "Main",
+                    "viewLevel": 1
+                },
+                "resourceGantt": {
+                    "viewType": "XML",
+                    "viewName": "resourceGanttChart",
+                    "viewId": "resourceGantt",
+                    "clearControlAggregation": true,
+                    "viewLevel": 2
+                },
+                "capacityGantt": {
+                    "viewType": "XML",
+                    "viewName": "capacityGanttChart",
+                    "viewId": "capacityGantt",
+                    "clearControlAggregation": true,
+                    "viewLevel": 2
+                },
+                "projectGantt": {
+                    "viewName": "projectGanttChart",
+                    "viewId": "projectGantt",
+                    "viewLevel": 2
+                },
+                "RelationsMap": {
+                    "viewType": "XML",
+                    "viewId": "RelationsMap",
+                    "viewName": "RelationsMap",
+                    "clearControlAggregation": false,
+                    "viewLevel": 3
+                },
+                "SalesOrders": {
+                    "viewType": "XML",
+                    "viewId": "SalesOrders",
+                    "viewName": "SalesOrders"
+                },
+                "projectSelectScreen": {
+                    "viewType": "XML",
+                    "viewId": "projectSelectScreen",
+                    "viewName": "projectSelectScreen"
+                }
+            }
+        },
+        "flexEnabled": true
+    },
+    "sap.platform.abap": {
+        "uri": "/sap/bc/ui5_ui5/noveco/pmwb/webapp",
+        "_version": "1.2.0"
+    },
+    "sap.platform.hcp": {
+        "uri": "",
+        "_version": "1.2.0"
+    }
+}
