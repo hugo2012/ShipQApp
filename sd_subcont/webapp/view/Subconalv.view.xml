@@ -1,0 +1,39 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:columnmenu="sap.m.table.columnmenu" xmlns="sap.ui.table" xmlns:f="sap.f" xmlns:core="sap.ui.core" xmlns:fb="sap.ui.comp.filterbar" 
+xmlns:layout="sap.ui.layout" xmlns:rowmodes="sap.ui.table.rowmodes" 
+xmlns:sap.ui.fl="sap.ui.fl" xmlns:sap.ui.dt="sap.ui.dt" xmlns:vm="sap.m" 
+xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" controllerName="com.bosch.rb1m.sd.sd_subcontr.controller.Subconalv">
+<f:DynamicPage id="PageId_Subconalv">
+<f:title>
+<f:DynamicPageTitle id="_IDGenDynamicPageTitle1">
+<f:heading> </f:heading>
+<f:content> </f:content>
+<f:actions>
+<m:ToolbarSpacer id="_IDGenToolbarSpacer"/>
+<m:Button id="btnCrtDlvr" text="{i18n>btnCrtDlvr}" enabled="{subconModel>/createEnable}" type="Transparent" press="onCrtDlvr"/>
+<m:Button id="btnStockOvr" text="{i18n>btnStockOvr}" enabled="{subconModel>/bDisplayEnable}" type="Transparent" press="onStockOvr"/>
+<m:Button id="btnStockOrRqmts" text="{i18n>btnStockOrRqmts}" enabled="{subconModel>/bDisplayEnable}" type="Transparent" press="onStockOrRqmts"/>
+</f:actions>
+</f:DynamicPageTitle>
+</f:title>
+<f:content>
+<Table id="tblsubcon" selectionMode="MultiToggle" enableColumnFreeze="true" enableCellFilter="true" ariaLabelledBy="title" rowSelectionChange=".onRowSelectionChange" showNoData="true" columnResize="onColumnResize" columnMove="onColumnMove" rowMode="Auto">
+<extension>
+<m:OverflowToolbar id="_IDGenOverflowToolbar1" visible="true">
+<m:Title id="title" text=""/>
+<m:ToolbarSeparator id="_IDGenToolbarSeparator"/>
+<vm:VariantManagement id="variantManagementSubcon" selectedKey="{view>/selectedKey}" items="{view>/variants}" select="onVariantSelect" save="onVariantSave" showSaveAs="true" showFooter="true" manage="onVariantManage">
+<vm:items>
+<vm:VariantItem id="_IDGenVariantItem11" key="{view>key}" text="{view>text}" executeOnSelect="true" changeable="true" sharing="{= ${view>key} === 'Standard' ? 'Public' : 'Private'}" enabled="true" author="{= ${view>key} === 'Standard' ? 'SAP' : ${view>author}}" remove="{= ${view>key} === 'Standard' ? false : true }" rename="{= ${view>key} === 'Standard' ? false : true }"/>
+</vm:items>
+</vm:VariantManagement>
+<m:ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+<m:Button id="_IDGenButton" icon="sap-icon://action-settings" press="openPersoDialog"/>
+</m:OverflowToolbar>
+</extension>
+<dependents>
+<columnmenu:Menu id="menu"> </columnmenu:Menu>
+</dependents>
+</Table>
+</f:content>
+</f:DynamicPage>
+</mvc:View>
