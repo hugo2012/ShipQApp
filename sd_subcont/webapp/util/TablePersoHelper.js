@@ -75,7 +75,7 @@ sap.ui.define([
 		/* Lifecycle / Initialization                                  */
 		/* =========================================================== */
 
-		constructor: function (oTable, aColumnConfig, oODataModel, sDefaultVariant) {
+		constructor: function (oTable, aColumnConfig, avariants, sDefaultVariant) {
 			this._oTable = oTable;
 			this._aColumnConfig = aColumnConfig || [];
 			this._stateModel = new JSONModel({
@@ -83,8 +83,53 @@ sap.ui.define([
 				filter: [],
 				sort: []
 			});
+			// set data for this._stateModel
+			this._initDefaultState();
+			this._flagSetModified = false;
+			var oPersoData = {};
+			var _configCols = this._stateModel.getProperty("/columns");
+			//var _varColumns = avariants.state.Columns || [];
+			// Safely extract variant columns with fallback
+			var _varColumns = (avariants && avariants.state && avariants.state.Columns) || [];
+			_configCols.forEach(function (oConfigCol) {
+				// Find the matching column configuration in the variant array by ID/Key
+				var oMatchedVarCol = _varColumns.find(function (oVarCol) {
+					return oVarCol.id === oConfigCol.id || oVarCol.key === oConfigCol.key;
+				});
+
+				if (oMatchedVarCol) {
+					// Set visibility based on the variant state property
+					oConfigCol.visible = oMatchedVarCol.visible;
+				} else {
+					// Fallback if column is not found in variant state (e.g., set to false or keep default)
+					oConfigCol.visible = false; 
+				}
+			});
+
+			// Notify the model that data has updated so the view refreshes
+			//this._stateModel.setProperty("/columns", _configCols);
+			if(avariants.state)
+			{
+				oPersoData = {
+                    aColumns: _configCols || [],
+                    aFilters: avariants.state.Filters || [],
+                    aSorters: avariants.state.Sorters || []
+                };
+			}
+			else{
+				oPersoData = {
+                    aColumns: [],
+                    aFilters:  [],
+                    aSorters: []
+                };
+			}		
+			
+			this._stateModel.setProperty("/columns", oPersoData.aColumns);
+			this._stateModel.setProperty("/filter", oPersoData.aFilters);
+			this._stateModel.setProperty("/sort", oPersoData.aSorters);
+
 			this._variantModel = new JSONModel({
-				variants: [],
+				variants: avariants,
 				selected: sDefaultVariant || "Default",
 				newVariantName: "",
 				setAsDefault: false
@@ -92,10 +137,10 @@ sap.ui.define([
 			this._oDialog = null;
 			this._oVariantDialog = null;
 			this._oPersonalizationContainer = null; // Container Reference
-			this._sContainerKey = "SUBCON_ALV_APP_VARIANTS"; // Unique app container key
+			this._sContainerKey = "sdsubcntr_cockpit_alv";//"SUBCON_ALV_APP_VARIANTS"; // Unique app container key
 			
-			this._initDefaultState();
-			this._initPersonalizationService();
+			
+			this._initPersonalizationService(sDefaultVariant);
 		},
 		/**
 		 * Sets and applies personalization state down into the helper's models
@@ -117,6 +162,7 @@ sap.ui.define([
 					}
 					return col;
 				});
+					
 				this._stateModel.setProperty("/columns", aUpdatedColumns);
 
 			}
@@ -150,26 +196,8 @@ sap.ui.define([
 		/**
 		 * Initializes Fiori Standard Personalization Container Asynchronously
 		 */
-		_initPersonalizationService: function () {
-			if (sap.ushell && sap.ushell.Container && sap.ushell.Container.getServiceAsync) {
-				sap.ushell.Container.getServiceAsync("Personalization")
-					.then(function (oPersoService) {
-						// Open or create a container for this table component
-						return oPersoService.getContainer(this._sContainerKey, {
-							validity: Infinity
-						});
-					}.bind(this))
-					.then(function (oContainer) {
-						this._oPersonalizationContainer = oContainer;
-						// Automatically fetch existing variants once container loaded
-						this.fetchVariantsFromBackend();
-					}.bind(this))
-					.catch(function (oError) {
-						Log.error("Failed to initialize Fiori Personalization Service Container: " + oError);
-					});
-			} else {
-				Log.warning("UShell Container Services are unavailable. Running in standalone fallback.");
-			}
+		_initPersonalizationService: function (sDefaultVariantKey ) {
+			this.fetchVariantsFromBackend(sDefaultVariantKey);
 		},
 
 		/* =========================================================== */
@@ -211,8 +239,9 @@ sap.ui.define([
 
 			return new Dialog({
 				title: "Table Columns Settings",
-				contentWidth: "550px",
-				contentHeight: "450px",
+				contentWidth: "60%",
+				contentHeight: "75%",
+				resizable: true,
 				draggable: true,
 				content: [this._oTabBar],
 				buttons: [
@@ -227,7 +256,7 @@ sap.ui.define([
 						text: "Apply",
 						type: "Emphasized",
 						press: () => {
-
+							this._flagSetModified = true;
 							this._applyStateToUI5Table();
 							this._oDialog.close();
 						}
@@ -508,36 +537,68 @@ sap.ui.define([
 				alignItems: "Center",
 				items: [
 					new MultiInput({
-						width: "160px",
-						placeholder: "Select criteria...",
-						showValueHelp: true,
-						valueHelpRequest: (e) => this._onFilterValueHelpRequest(e, "values"),
-						visible: {
-							path: "state>operator",
-							formatter: (sOp) => sOp !== "BT"
-						},
-						tokens: {
-							path: "state>values",
-							template: new Token({ key: "{state>}", text: "{state>}" })
-						},
-						tokenUpdate: function (oEvent) {
-							if (oEvent.getParameter("type") === "removed") {
-								const aRemoved = oEvent.getParameter("removedTokens");
+							width: "auto",
+							placeholder: "Select or type...",
+							showValueHelp: true,
+							valueHelpRequest: (e) => this._onFilterValueHelpRequest(e, "values"),
+							visible: {
+								path: "state>operator",
+								formatter: (sOp) => sOp !== "BT"
+							},
+							tokens: {
+								path: "state>values",
+								template: new Token({ key: "{state>}", text: "{state>}" })
+							},
+							// 1. Handle keyboard submit / focus loss for manually typed text
+							change: function (oEvent) {
+								const sValue = oEvent.getParameter("value") ? oEvent.getParameter("value").trim() : "";
+								if (!sValue) {
+									return;
+								}
+
+								const oMultiInput = oEvent.getSource();
+								const oContext = oMultiInput.getBindingContext("state");
+								const aValues = oContext.getProperty("values") || [];
+
+								// Add manually typed value if it doesn't exist yet
+								if (aValues.indexOf(sValue) === -1) {
+									aValues.push(sValue);
+									oContext.getModel().setProperty(oContext.getPath() + "/values", aValues);
+									oContext.getModel().setProperty(oContext.getPath() + "/value1", aValues[0] || "");
+								}
+
+								// Clear the input text box after token creation
+								oMultiInput.setValue("");
+							},
+							// 2. Handle token additions/removals
+							tokenUpdate: function (oEvent) {
 								const oContext = oEvent.getSource().getBindingContext("state");
 								const aValues = oContext.getProperty("values") || [];
-								
-								aRemoved.forEach(oToken => {
-									const sKey = oToken.getKey();
-									const iIdx = aValues.indexOf(sKey);
-									if (iIdx !== -1) {
-										aValues.splice(iIdx, 1);
-									}
-								});
+								const sType = oEvent.getParameter("type");
+
+								if (sType === "removed") {
+									const aRemoved = oEvent.getParameter("removedTokens");
+									aRemoved.forEach(oToken => {
+										const sKey = oToken.getKey() || oToken.getText();
+										const iIdx = aValues.indexOf(sKey);
+										if (iIdx !== -1) {
+											aValues.splice(iIdx, 1);
+										}
+									});
+								} else if (sType === "added") {
+									const aAdded = oEvent.getParameter("addedTokens");
+									aAdded.forEach(oToken => {
+										const sKey = oToken.getKey() || oToken.getText();
+										if (sKey && aValues.indexOf(sKey) === -1) {
+											aValues.push(sKey);
+										}
+									});
+								}
+
 								oContext.getModel().setProperty(oContext.getPath() + "/values", aValues);
 								oContext.getModel().setProperty(oContext.getPath() + "/value1", aValues[0] || "");
 							}
-						}
-					}),
+						}),
 					new HBox({
 						alignItems: "Center",
 						visible: {
@@ -548,7 +609,7 @@ sap.ui.define([
 							new Input({
 								value: "{state>value1}",
 								placeholder: "From...",
-								width: "110px",
+								width: "auto",
 								showValueHelp: true,
 								valueHelpRequest: (e) => this._onFilterValueHelpRequest(e, "value1")
 							}).addStyleClass("sapUiTinyMarginEnd"),
@@ -556,7 +617,7 @@ sap.ui.define([
 							new Input({
 								value: "{state>value2}",
 								placeholder: "To...",
-								width: "110px",
+								width: "auto",
 								showValueHelp: true,
 								valueHelpRequest: (e) => this._onFilterValueHelpRequest(e, "value2")
 							})
@@ -570,7 +631,13 @@ sap.ui.define([
 			const oInput = oEvent.getSource();
 			const oContext = oInput.getBindingContext("state");
 			const sKey = oContext.getProperty("key");
-			const sLabel = oContext.getProperty("label") || sKey;
+			// Get all columns from context data
+			const aColumns = oContext.getObject("/columns");
+
+			// Search for label
+			const oFound = aColumns.find(item => item.key === sKey);
+			const sLabel = oFound ? oFound.label : sKey;
+			//const sLabel = oContext.getProperty("label") || sKey;
 			const sOperator = oContext.getProperty("operator");
 			const oTable = this._oTable;
 			
@@ -643,7 +710,8 @@ sap.ui.define([
 			oSelectDialog.setModel(new JSONModel({ items: aItems }));
 			oSelectDialog.bindAggregation("items", {
 				path: "/items",
-				template: new StandardListItem({ title: "{text}", description: "{key}", type: "Active" })
+				 template: new StandardListItem({ title: "{text}", description: "{key}", type: "Active" })
+				//template: new StandardListItem({ title: "{text}", type: "Active" })
 			});
 
 			oSelectDialog.attachSearch((oEvt) => {
@@ -787,38 +855,10 @@ sap.ui.define([
 		/**
 		 * Reads all dynamic variants saved in the standard personalization container
 		 */
-		fetchVariantsFromBackend: function () {
-			if (!this._oPersonalizationContainer) { return; }
-
-			const sTableId = this._oTable.getId().split("---")[1] || "tblsubcon";
-			// Fetch the list index key where variant metadata references are stored
-			const aSavedKeys = this._oPersonalizationContainer.getItemKeys();
-			const aVariants = [{ key: "Default", text: "Standard (Default System)" }];
+		fetchVariantsFromBackend: function (sDefaultVariant) {
 			let sDefaultVariantKey = "Default";
-
-			aSavedKeys.forEach(function (sKey) {
-				// We prefix custom variant entries with Table ID to isolate items cleanly
-				if (sKey.indexOf(sTableId + "_VAR_") === 0) {
-					const oVariantWrapper = this._oPersonalizationContainer.getItemValue(sKey);
-					if (oVariantWrapper) {
-						aVariants.push({
-							key: oVariantWrapper.variantId,
-							text: oVariantWrapper.isDefault ? oVariantWrapper.variantName + " (Default)" : oVariantWrapper.variantName
-						});
-						if (oVariantWrapper.isDefault) {
-							sDefaultVariantKey = oVariantWrapper.variantId;
-						}
-					}
-				}
-			}.bind(this));
-
-			this._variantModel.setProperty("/variants", aVariants);
-
-			// On first application initialization, auto-load the default layout
-			if (this._variantModel.getProperty("/selected") === "Default" && sDefaultVariantKey !== "Default") {
-				this._variantModel.setProperty("/selected", sDefaultVariantKey);
-				this.applyBackendVariant(sDefaultVariantKey);
-			}
+			sDefaultVariantKey = this._variantModel.getProperty("/selected");
+			this.applyBackendVariant(sDefaultVariantKey);
 		},
 
 		/**
@@ -882,20 +922,13 @@ sap.ui.define([
 				this._initDefaultState();
 				this._applyStateToUI5Table();
 				return;
-			}
-			
-			if (!this._oPersonalizationContainer) { return; }
-
-			const sTableId = this._oTable.getId().split("---")[1] || "tblsubcon";
-			const sStorageKey = sTableId + "_VAR_" + sVariantId.replace(/\s+/g, "_");
-			const oVariantWrapper = this._oPersonalizationContainer.getItemValue(sStorageKey);
-
-			if (oVariantWrapper && oVariantWrapper.payload) {
-				this._stateModel.setData(JSON.parse(JSON.stringify(oVariantWrapper.payload)));
+			}		
+			if (this._stateModel.getProperty("/columns")) {
 				this._applyStateToUI5Table();
 			} else {
 				MessageBox.error("Requested personalization layout profile cannot be loaded.");
 			}
+			
 		},
 
 		/**
@@ -939,8 +972,7 @@ sap.ui.define([
 		/* =========================================================== */
 
 		_applyStateToUI5Table: function () {
-			debugger;
-		
+			//debugger;		
 			const oTable = this._oTable;
 			const aColumnsState = this._stateModel.getProperty("/columns") || [];
 
@@ -978,7 +1010,21 @@ sap.ui.define([
 			}
 
 			if (oController && typeof oController.onTablePersoApplyRules === "function") {
-				oController.onTablePersoApplyRules(aFilters, aSorters);
+				if(!this._stateModel.getProperty("/variants")){
+					oController._applyVariant(this._stateModel.getProperty("/variants"));
+					if(!this._flagSetModified)	{
+						oController.onTablePersoApplyRules(aFilters, aSorters,true);
+					}	
+					else{
+						oController.onTablePersoApplyRules(aFilters, aSorters,false);
+					}
+				}
+				else{
+					//debugger;
+					oController._applyVariant(this._stateModel.getProperty("/variants"));
+					oController.onTablePersoApplyRules(aFilters, aSorters);
+				}
+				
 			} else {
 				Log.warning("TablePersoHelper: Target controller callback 'onTablePersoApplyRules' could not be resolved.");
 			}

@@ -9,32 +9,32 @@
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
     </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
     </edmx:Reference>
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
     </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
-    </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
-    </edmx:Reference>
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
     </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
     </edmx:Reference>
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
     </edmx:Reference>
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
@@ -42,8 +42,11 @@
     <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
         <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
     </edmx:Reference>
-    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
-        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
     </edmx:Reference>
     <edmx:DataServices>
         <Schema Namespace="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001" Alias="SAP__self">
@@ -59,10 +62,17 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_ReqDatNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
+            </EntityType>
+            <EntityType Name="xRB1MxSD_C_ASSEPRDType">
+                <Key>
+                    <PropertyRef Name="AssePrdId"/>
+                </Key>
+                <Property Name="AssePrdId" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="PrdGroup" Type="Edm.String" Nullable="false" MaxLength="9"/>
+                <Property Name="Description" Type="Edm.String" Nullable="false" MaxLength="40"/>
             </EntityType>
             <EntityType Name="xRB1MxSD_C_ITEMSType">
                 <Key>
@@ -72,9 +82,9 @@
                     <PropertyRef Name="IsMain"/>
                 </Key>
                 <Property Name="MainIndex" Type="Edm.Int32" Nullable="false"/>
-                <Property Name="HeaderIndex" Type="Edm.Byte" Nullable="false"/>
-                <Property Name="ItemsIndex" Type="Edm.Byte" Nullable="false"/>
-                <Property Name="IsMain" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="HeaderIndex" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="ItemsIndex" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="IsMain" Type="Edm.Boolean" Nullable="false"/>
                 <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="Col1" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="Col2" Type="Edm.String" Nullable="false" MaxLength="60"/>
@@ -102,9 +112,9 @@
                 <Property Name="Col24" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="Col25" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="Action" Type="Edm.String" Nullable="false" MaxLength="60"/>
-                <Property Name="RootId" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="ParentId" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
+                <Property Name="RootId" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="ParentId" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="EditDelQty" Type="Edm.Boolean" Nullable="false"/>
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_ItemsNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
@@ -120,10 +130,26 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_CompoNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
+            </EntityType>
+            <EntityType Name="xRB1MxSD_C_STORBINType">
+                <Key>
+                    <PropertyRef Name="WareHNo"/>
+                    <PropertyRef Name="StorBinId"/>
+                </Key>
+                <Property Name="WareHNo" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="StorBinId" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="StorTypId" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="StorBinPosition" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="StorBinSubdivision" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="StorBinMaximumWeight" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="3"/>
+                <Property Name="WeightUnit" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="StorBinUsedWeight" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="3"/>
+                <Property Name="StorBinMaximumVolume" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="3"/>
+                <Property Name="VolumeUnit" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="StorBinOccupiedVolume" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="3"/>
             </EntityType>
             <EntityType Name="xRB1MxSD_C_VENDORSOType">
                 <Key>
@@ -136,8 +162,48 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_VendorNav">
+                    <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="xRB1MxSD_C_COMPOType">
+                <Key>
+                    <PropertyRef Name="CompoId"/>
+                    <PropertyRef Name="LoadingGroup"/>
+                    <PropertyRef Name="ShippingPoint"/>
+                    <PropertyRef Name="Plant"/>
+                </Key>
+                <Property Name="CompoId" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="LoadingGroup" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ShippingPoint" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="CompoGroup" Type="Edm.String" Nullable="false" MaxLength="9"/>
+                <Property Name="Description" Type="Edm.String" Nullable="false" MaxLength="40"/>
+            </EntityType>
+            <EntityType Name="xRB1MxSD_C_STORTYPType">
+                <Key>
+                    <PropertyRef Name="WareHNo"/>
+                    <PropertyRef Name="StorTypId"/>
+                </Key>
+                <Property Name="WareHNo" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="StorTypId" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="Description" Type="Edm.String" Nullable="false" MaxLength="40"/>
+            </EntityType>
+            <EntityType Name="xRB1MxSD_C_MSGRESType">
+                <Key>
+                    <PropertyRef Name="MainIndex"/>
+                    <PropertyRef Name="MsgIndex"/>
+                </Key>
+                <Property Name="MainIndex" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="MsgIndex" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="MsgType" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="MsgNo" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="MsgContent" Type="Edm.String" Nullable="false" MaxLength="220"/>
+                <Property Name="MsgV1" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="MsgV2" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="MsgV3" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <Property Name="MsgV4" Type="Edm.String" Nullable="false" MaxLength="50"/>
+                <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_Message">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
             </EntityType>
@@ -152,10 +218,18 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_StorTyNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
+            </EntityType>
+            <EntityType Name="xRB1MxSD_C_SHIPPOINTType">
+                <Key>
+                    <PropertyRef Name="ShippingPoint"/>
+                    <PropertyRef Name="Plant"/>
+                </Key>
+                <Property Name="ShippingPoint" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ShippingPointName" Type="Edm.String" Nullable="false" MaxLength="30"/>
             </EntityType>
             <EntityType Name="xRB1MxSD_C_DYNTABType">
                 <Key>
@@ -163,8 +237,20 @@
                 </Key>
                 <Property Name="MainId" Type="Edm.Int32" Nullable="false"/>
                 <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="60"/>
-                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
+                <Property Name="RunMode" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ShipPoint" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="Vendor" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="PurcOrd" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="WareHouNo" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="StorTyp" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="StorBin" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="AssePrd" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="Compo" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="prefillDelQty" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="componentstock" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="Skip" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="Top" Type="Edm.Int32" Nullable="false"/>
                 <NavigationProperty Name="_AssePrNav" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_ASSEPRDSOType)" Partner="_DynTab">
                     <OnDelete Action="Cascade"/>
                 </NavigationProperty>
@@ -175,6 +261,9 @@
                     <OnDelete Action="Cascade"/>
                 </NavigationProperty>
                 <NavigationProperty Name="_ItemsNav" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_ITEMSType)" Partner="_DynTab">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="_Message" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_MSGRESType)" Partner="_DynTab">
                     <OnDelete Action="Cascade"/>
                 </NavigationProperty>
                 <NavigationProperty Name="_PurOrdNav" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_PURCORDSOType)" Partner="_DynTab">
@@ -193,6 +282,17 @@
                     <OnDelete Action="Cascade"/>
                 </NavigationProperty>
             </EntityType>
+            <EntityType Name="xRB1MxSD_C_WAREHNOType">
+                <Key>
+                    <PropertyRef Name="WareHNoOld"/>
+                </Key>
+                <Property Name="WareHNoOld" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="WareHDescrOld" Type="Edm.String" Nullable="false" MaxLength="25"/>
+                <Property Name="Language" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="WareHNoEWM" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="WareHNo" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="WareHDescr" Type="Edm.String" Nullable="false" MaxLength="40"/>
+            </EntityType>
             <EntityType Name="xRB1MxSD_C_HEADERType">
                 <Key>
                     <PropertyRef Name="MainIndex"/>
@@ -201,19 +301,25 @@
                 </Key>
                 <Property Name="MainIndex" Type="Edm.Int32" Nullable="false"/>
                 <Property Name="HeaderIndex" Type="Edm.Byte" Nullable="false"/>
-                <Property Name="IsMain" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="IsMain" Type="Edm.Boolean" Nullable="false"/>
                 <Property Name="Title" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="HeaderName" Type="Edm.String" Nullable="false" MaxLength="30"/>
                 <Property Name="HeaderType" Type="Edm.String" Nullable="false" MaxLength="40"/>
-                <Property Name="HeaderKey" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="HeaderKey" Type="Edm.Boolean" Nullable="false"/>
                 <Property Name="HeaderValue" Type="Edm.String" Nullable="false" MaxLength="60"/>
                 <Property Name="MainPosition" Type="Edm.Byte" Nullable="false"/>
-                <Property Name="Editable" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="Visible" Type="Edm.String" Nullable="false" MaxLength="1"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
+                <Property Name="Editable" Type="Edm.Boolean" Nullable="false"/>
+                <Property Name="Visible" Type="Edm.Boolean" Nullable="false"/>
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_HeaderNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
+            </EntityType>
+            <EntityType Name="xRB1MxSD_C_PLANTType">
+                <Key>
+                    <PropertyRef Name="Plant"/>
+                </Key>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="PlantName" Type="Edm.String" Nullable="false" MaxLength="30"/>
             </EntityType>
             <EntityType Name="xRB1MxSD_C_STORBINSOType">
                 <Key>
@@ -226,7 +332,6 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_StorBiNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
@@ -242,10 +347,28 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_AssePrNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
+            </EntityType>
+            <EntityType Name="xRB1MxSD_C_VENDORType">
+                <Key>
+                    <PropertyRef Name="VendorID"/>
+                </Key>
+                <Property Name="VendorID" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="VendorName1" Type="Edm.String" Nullable="false" MaxLength="35"/>
+                <Property Name="VendorName2" Type="Edm.String" Nullable="false" MaxLength="35"/>
+                <Property Name="VendorCity" Type="Edm.String" Nullable="false" MaxLength="35"/>
+            </EntityType>
+            <EntityType Name="xRB1MxSD_C_PURCORDType">
+                <Key>
+                    <PropertyRef Name="PurcOrdId"/>
+                </Key>
+                <Property Name="PurcOrdId" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="PurchaseOrderType" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="PurchaseOrderSubtype" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="PurchaseOrderDate" Type="Edm.Date"/>
+                <Property Name="CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
             </EntityType>
             <EntityType Name="xRB1MxSD_C_PURCORDSOType">
                 <Key>
@@ -258,24 +381,16 @@
                 <Property Name="Optio" Type="Edm.String" Nullable="false" MaxLength="2"/>
                 <Property Name="Low" Type="Edm.String" Nullable="false" MaxLength="45"/>
                 <Property Name="High" Type="Edm.String" Nullable="false" MaxLength="45"/>
-                <Property Name="SAP__Messages" Type="Collection(com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.SAP__Message)" Nullable="false"/>
                 <NavigationProperty Name="_DynTab" Type="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_DYNTABType" Nullable="false" Partner="_PurOrdNav">
                     <ReferentialConstraint Property="MainIndex" ReferencedProperty="MainId"/>
                 </NavigationProperty>
             </EntityType>
-            <ComplexType Name="SAP__Message">
-                <Property Name="code" Type="Edm.String" Nullable="false"/>
-                <Property Name="message" Type="Edm.String" Nullable="false"/>
-                <Property Name="target" Type="Edm.String"/>
-                <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="false"/>
-                <Property Name="transition" Type="Edm.Boolean" Nullable="false"/>
-                <Property Name="numericSeverity" Type="Edm.Byte" Nullable="false"/>
-                <Property Name="longtextUrl" Type="Edm.String"/>
-            </ComplexType>
             <EntityContainer Name="Container">
+                <EntitySet Name="xRB1MxSD_C_ASSEPRD" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_ASSEPRDType"/>
                 <EntitySet Name="xRB1MxSD_C_ASSEPRDSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_ASSEPRDSOType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
+                <EntitySet Name="xRB1MxSD_C_COMPO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_COMPOType"/>
                 <EntitySet Name="xRB1MxSD_C_COMPOSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_COMPOSOType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
@@ -284,6 +399,7 @@
                     <NavigationPropertyBinding Path="_CompoNav" Target="xRB1MxSD_C_COMPOSO"/>
                     <NavigationPropertyBinding Path="_HeaderNav" Target="xRB1MxSD_C_HEADER"/>
                     <NavigationPropertyBinding Path="_ItemsNav" Target="xRB1MxSD_C_ITEMS"/>
+                    <NavigationPropertyBinding Path="_Message" Target="xRB1MxSD_C_MSGRES"/>
                     <NavigationPropertyBinding Path="_PurOrdNav" Target="xRB1MxSD_C_PURCORDSO"/>
                     <NavigationPropertyBinding Path="_ReqDatNav" Target="xRB1MxSD_C_REQDATESO"/>
                     <NavigationPropertyBinding Path="_StorBiNav" Target="xRB1MxSD_C_STORBINSO"/>
@@ -296,21 +412,31 @@
                 <EntitySet Name="xRB1MxSD_C_ITEMS" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_ITEMSType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
+                <EntitySet Name="xRB1MxSD_C_MSGRES" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_MSGRESType">
+                    <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
+                </EntitySet>
+                <EntitySet Name="xRB1MxSD_C_PLANT" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_PLANTType"/>
+                <EntitySet Name="xRB1MxSD_C_PURCORD" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_PURCORDType"/>
                 <EntitySet Name="xRB1MxSD_C_PURCORDSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_PURCORDSOType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
                 <EntitySet Name="xRB1MxSD_C_REQDATESO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_REQDATESOType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
+                <EntitySet Name="xRB1MxSD_C_SHIPPOINT" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_SHIPPOINTType"/>
+                <EntitySet Name="xRB1MxSD_C_STORBIN" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_STORBINType"/>
                 <EntitySet Name="xRB1MxSD_C_STORBINSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_STORBINSOType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
+                <EntitySet Name="xRB1MxSD_C_STORTYP" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_STORTYPType"/>
                 <EntitySet Name="xRB1MxSD_C_STORTYPSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_STORTYPSOType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
+                <EntitySet Name="xRB1MxSD_C_VENDOR" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_VENDORType"/>
                 <EntitySet Name="xRB1MxSD_C_VENDORSO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_VENDORSOType">
                     <NavigationPropertyBinding Path="_DynTab" Target="xRB1MxSD_C_DYNTAB"/>
                 </EntitySet>
+                <EntitySet Name="xRB1MxSD_C_WAREHNO" EntityType="com.sap.gateway.srvd_a2x.rb1m.sd_srv_subcon_v4.v0001.xRB1MxSD_C_WAREHNOType"/>
             </EntityContainer>
             <Annotations Target="SAP__self.xRB1MxSD_C_REQDATESOType/MainIndex">
                 <Annotation Term="SAP__core.Computed"/>
@@ -320,7 +446,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_REQDATESOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Requirement Date"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_REQDATESO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -328,16 +453,74 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
+                <Annotation Term="SAP__capabilities.ReadRestrictions">
+                    <Record>
+                        <PropertyValue Property="Readable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_DynTab</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
                 <Annotation Term="SAP__capabilities.InsertRestrictions">
                     <Record>
                         <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_ASSEPRDType/AssePrdId">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Produkt"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Produktnummer"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PRODUCTNUMBER"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_ASSEPRDType/PrdGroup">
+                <Annotation Term="SAP__common.SAPObjectNodeTypeReference" String="ProductGroup"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Produktgruppe"/>
+                <Annotation Term="SAP__common.Heading" String="ProdGruppe"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PRODUCTGROUP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_ASSEPRDType">
+                <Annotation Term="SAP__common.Label" String="Assembly Product Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/xRB1MxSD_C_ASSEPRD">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group "/>
+                        <PropertyValue Property="SearchSyntax" String="https://url.sap/odata-search"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
                 </Annotation>
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -357,10 +540,10 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_ITEMSType/IsMain">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="boolsche Variable (X=true, -=false, space=unknown)"/>
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_ITEMSType">
                 <Annotation Term="SAP__common.Label" String="Custome Entity for Items"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_ITEMS">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -368,21 +551,34 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
-                        <PropertyValue Property="Insertable" Bool="false"/>
+                        <PropertyValue Property="Readable" Bool="false"/>
                     </Record>
-                </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
                 </Annotation>
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_DynTab</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
                             </Record>
                         </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
             </Annotations>
@@ -394,7 +590,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_COMPOSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Component"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_COMPOSO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -402,16 +597,19 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
-                        <PropertyValue Property="Insertable" Bool="false"/>
+                        <PropertyValue Property="Readable" Bool="false"/>
                     </Record>
-                </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
                 </Annotation>
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_DynTab</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -419,6 +617,195 @@
                         </PropertyValue>
                     </Record>
                 </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType/WareHNo">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagernummer"/>
+                <Annotation Term="SAP__common.Heading" String="LNr"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Lagernummer/Lagerkomplex"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FLGNUM"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType/StorBinId">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagerplatz"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FLGPLA"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType/StorTypId">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagertyp"/>
+                <Annotation Term="SAP__common.Heading" String="Typ"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FLGTYP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType/StorBinPosition">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Platzposition"/>
+                <Annotation Term="SAP__common.Heading" String="Pos"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Position auf dem Lagerplatz"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FLVS_PLPOS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType/StorBinSubdivision">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Unterteilung"/>
+                <Annotation Term="SAP__common.Heading" String="A"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Lagerplatz ist aufgeteilt"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType/StorBinMaximumWeight">
+                <Annotation Term="SAP__measures.Unit" Path="WeightUnit"/>
+                <Annotation Term="SAP__common.Label" String="Maximalgewicht"/>
+                <Annotation Term="SAP__common.Heading" String="MaxGewicht"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Maximalgewicht des Lagerplatzes"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FLAGP_LGEWI"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType/WeightUnit">
+                <Annotation Term="SAP__common.IsUnit"/>
+                <Annotation Term="SAP__common.Label" String="Gewichtseinheit"/>
+                <Annotation Term="SAP__common.Heading" String="EH"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FDE_WGT_UOM"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType/StorBinUsedWeight">
+                <Annotation Term="SAP__measures.Unit" Path="WeightUnit"/>
+                <Annotation Term="SAP__common.Label" String="Belegtes Gewicht"/>
+                <Annotation Term="SAP__common.Heading" String="Bel. Gewicht"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Gewicht der Materialien auf dem Lagerplatz"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FLAGP_MGEWI"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType/StorBinMaximumVolume">
+                <Annotation Term="SAP__measures.Unit" Path="VolumeUnit"/>
+                <Annotation Term="SAP__common.Label" String="Maximalvolumen"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FDE_MAXV"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType/VolumeUnit">
+                <Annotation Term="SAP__common.IsUnit"/>
+                <Annotation Term="SAP__common.Label" String="Volumeneinheit"/>
+                <Annotation Term="SAP__common.Heading" String="VEH"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FDE_VOL_UOM"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType/StorBinOccupiedVolume">
+                <Annotation Term="SAP__measures.Unit" Path="VolumeUnit"/>
+                <Annotation Term="SAP__common.Label" String="Ladungsvolumen"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Ladungs- oder Nettovolumen"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORBINType">
+                <Annotation Term="SAP__common.Label" String="Storage Bin"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/xRB1MxSD_C_STORBIN">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group "/>
+                        <PropertyValue Property="SearchSyntax" String="https://url.sap/odata-search"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="StorBinMaximumWeight"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="StorBinUsedWeight"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="StorBinMaximumVolume"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="StorBinOccupiedVolume"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__CodeList.UnitsOfMeasure">
+                    <Record>
+                        <PropertyValue Property="Url" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="UnitsOfMeasure"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="IANATimezoneFormat" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="TextDirectionLayout" Bool="true"/>
+                        <PropertyValue Property="Treeview" Bool="true"/>
+                        <PropertyValue Property="UploadToFileShare" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
+                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_VENDORSOType/MainIndex">
                 <Annotation Term="SAP__core.Computed"/>
@@ -428,7 +815,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_VENDORSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Vendor"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_VENDORSO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -436,21 +822,230 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
-                        <PropertyValue Property="Insertable" Bool="false"/>
+                        <PropertyValue Property="Readable" Bool="false"/>
                     </Record>
-                </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
                 </Annotation>
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_DynTab</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
                             </Record>
                         </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_COMPOType/CompoId">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Komponente"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Stücklistenkomponente"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=IDNRK"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_COMPOType/LoadingGroup">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Ladegruppe"/>
+                <Annotation Term="SAP__common.Heading" String="LGrp"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LADGR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_COMPOType/ShippingPoint">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Versandstelle"/>
+                <Annotation Term="SAP__common.Heading" String="VStl"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Versandstelle/Annahmestelle"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VSTEL"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_COMPOType/Plant">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Werk"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WERKS_D"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_COMPOType/CompoGroup">
+                <Annotation Term="SAP__common.SAPObjectNodeTypeReference" String="ProductGroup"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Produktgruppe"/>
+                <Annotation Term="SAP__common.Heading" String="ProdGruppe"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=PRODUCTGROUP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_COMPOType">
+                <Annotation Term="SAP__common.Label" String="Component Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/xRB1MxSD_C_COMPO">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group "/>
+                        <PropertyValue Property="SearchSyntax" String="https://url.sap/odata-search"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORTYPType/WareHNo">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagernummer"/>
+                <Annotation Term="SAP__common.Heading" String="LNr"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Lagernummer/Lagerkomplex"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FLGNUM"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORTYPType/StorTypId">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagertyp"/>
+                <Annotation Term="SAP__common.Heading" String="Typ"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FLGTYP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORTYPType">
+                <Annotation Term="SAP__common.Label" String="Storage Type Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/xRB1MxSD_C_STORTYP">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group "/>
+                        <PropertyValue Property="SearchSyntax" String="https://url.sap/odata-search"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_MSGRESType/MainIndex">
+                <Annotation Term="SAP__core.Computed"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_MSGRESType/MsgIndex">
+                <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Nachrichtenklasse"/>
+                <Annotation Term="SAP__common.Heading" String="Message-ID"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SYMSGID"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_MSGRESType/MsgType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Nachrichtentyp"/>
+                <Annotation Term="SAP__common.Heading" String="Msg-Typ"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Meldungstyp: S Success, E Error, W Warning, I Info, A Abort"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BAPI_MTYPE"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_MSGRESType/MsgNo">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Nachrichtennummer"/>
+                <Annotation Term="SAP__common.Heading" String="Msg-Nr."/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SYMSGNO"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_MSGRESType/MsgContent">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Meldungstext"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BAPI_MSG"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_MSGRESType/MsgV1">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Nachrichtenvariable"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SYMSGV"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_MSGRESType/MsgV2">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Nachrichtenvariable"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SYMSGV"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_MSGRESType/MsgV3">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Nachrichtenvariable"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SYMSGV"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_MSGRESType/MsgV4">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Nachrichtenvariable"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SYMSGV"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_MSGRESType">
+                <Annotation Term="SAP__common.Label" String="Message Response"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/xRB1MxSD_C_MSGRES">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.ReadRestrictions">
+                    <Record>
+                        <PropertyValue Property="Readable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_DynTab</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
             </Annotations>
@@ -462,9 +1057,60 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_STORTYPSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Storage Type"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_STORTYPSO">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.ReadRestrictions">
+                    <Record>
+                        <PropertyValue Property="Readable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_DynTab</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_SHIPPOINTType/ShippingPoint">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Versandstelle"/>
+                <Annotation Term="SAP__common.Heading" String="VStl"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Versandstelle/Annahmestelle"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VSTEL"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_SHIPPOINTType/Plant">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Werk"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WERKS_D"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_SHIPPOINTType">
+                <Annotation Term="SAP__common.Label" String="Shipping Point Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/xRB1MxSD_C_SHIPPOINT">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
                     <Record>
                         <PropertyValue Property="Searchable" Bool="false"/>
@@ -475,11 +1121,14 @@
                         <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
                 </Annotation>
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -490,6 +1139,59 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/MainId">
                 <Annotation Term="SAP__core.Computed"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/Plant">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Werk"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WERKS_D"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/ShipPoint">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Versandstelle"/>
+                <Annotation Term="SAP__common.Heading" String="VStl"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Versandstelle/Annahmestelle"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=VSTEL"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/Vendor">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Geschäftspartner"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Geschäftspartnernummer"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BU_PARTNER"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/PurcOrd">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Bestellung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bestellnummer"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BSTNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/WareHouNo">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagernummer ERP"/>
+                <Annotation Term="SAP__common.Heading" String="Lagernr. ERP"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Lagernummer aus ERP-System"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/StorTyp">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagertyp"/>
+                <Annotation Term="SAP__common.Heading" String="Typ"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LGTYP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/StorBin">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagerplatz"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LGPLA"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/AssePrd">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Material"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Materialnummer"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/Compo">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Material"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Materialnummer"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MATNR"/>
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/_AssePrNav">
                 <Annotation Term="SAP__common.Composition"/>
@@ -525,6 +1227,14 @@
                                 </Record>
                                 <Record>
                                     <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_ItemsNav"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="true"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="_Message"/>
                                     <PropertyValue Property="InsertRestrictions">
                                         <Record>
                                             <PropertyValue Property="Insertable" Bool="true"/>
@@ -580,16 +1290,38 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
+                <Annotation Term="SAP__capabilities.ReadRestrictions">
+                    <Record>
+                        <PropertyValue Property="Readable" Bool="false"/>
+                    </Record>
                 </Annotation>
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_AssePrNav</PropertyPath>
+                                <PropertyPath>_CompoNav</PropertyPath>
+                                <PropertyPath>_HeaderNav</PropertyPath>
+                                <PropertyPath>_ItemsNav</PropertyPath>
+                                <PropertyPath>_Message</PropertyPath>
+                                <PropertyPath>_PurOrdNav</PropertyPath>
+                                <PropertyPath>_ReqDatNav</PropertyPath>
+                                <PropertyPath>_StorBiNav</PropertyPath>
+                                <PropertyPath>_StorTyNav</PropertyPath>
+                                <PropertyPath>_VendorNav</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
                             </Record>
                         </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
                     </Record>
                 </Annotation>
             </Annotations>
@@ -600,6 +1332,9 @@
                 <Annotation Term="SAP__common.Composition"/>
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/_ItemsNav">
+                <Annotation Term="SAP__common.Composition"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/_Message">
                 <Annotation Term="SAP__common.Composition"/>
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType/_PurOrdNav">
@@ -619,7 +1354,59 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_DYNTABType">
                 <Annotation Term="SAP__common.Label" String="Dynamic Table Root View Entity"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_WAREHNOType/WareHNoOld">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagernummer"/>
+                <Annotation Term="SAP__common.Heading" String="LNr"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Lagernummer / Lagerkomplex"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LGNUM"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_WAREHNOType/WareHNoEWM">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagernummer"/>
+                <Annotation Term="SAP__common.Heading" String="LNr"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Lagernummer/Lagerkomplex"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FLGNUM"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_WAREHNOType/WareHNo">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Lagernummer"/>
+                <Annotation Term="SAP__common.Heading" String="LNr"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Lagernummer/Lagerkomplex"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=%2FSCWM%2FLGNUM"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_WAREHNOType">
+                <Annotation Term="SAP__common.Label" String="Ware House Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/xRB1MxSD_C_WAREHNO">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group "/>
+                        <PropertyValue Property="SearchSyntax" String="https://url.sap/odata-search"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_HEADERType/MainIndex">
                 <Annotation Term="SAP__core.Computed"/>
@@ -629,10 +1416,10 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_HEADERType/IsMain">
                 <Annotation Term="SAP__core.Computed"/>
+                <Annotation Term="SAP__common.Label" String="boolsche Variable (X=true, -=false, space=unknown)"/>
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_HEADERType">
                 <Annotation Term="SAP__common.Label" String="Custome Entity for Header"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_HEADER">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -640,16 +1427,67 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
+                <Annotation Term="SAP__capabilities.ReadRestrictions">
+                    <Record>
+                        <PropertyValue Property="Readable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_DynTab</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
                 <Annotation Term="SAP__capabilities.InsertRestrictions">
                     <Record>
                         <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_PLANTType/Plant">
+                <Annotation Term="SAP__common.Text" Path="PlantName"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Werk"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=WERKS_D"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_PLANTType">
+                <Annotation Term="SAP__common.Label" String="Plant"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/xRB1MxSD_C_PLANT">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group "/>
+                        <PropertyValue Property="SearchSyntax" String="https://url.sap/odata-search"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
                 </Annotation>
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -666,7 +1504,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_STORBINSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Storage Bin"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_STORBINSO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -674,21 +1511,34 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
-                        <PropertyValue Property="Insertable" Bool="false"/>
+                        <PropertyValue Property="Readable" Bool="false"/>
                     </Record>
-                </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
                 </Annotation>
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_DynTab</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
                             </Record>
                         </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
             </Annotations>
@@ -700,7 +1550,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_ASSEPRDSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Assembly Product"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_ASSEPRDSO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -708,16 +1557,125 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
+                <Annotation Term="SAP__capabilities.ReadRestrictions">
+                    <Record>
+                        <PropertyValue Property="Readable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_DynTab</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
                 <Annotation Term="SAP__capabilities.InsertRestrictions">
                     <Record>
                         <PropertyValue Property="Insertable" Bool="false"/>
                     </Record>
                 </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_VENDORType/VendorID">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Kreditor"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Kontonummer des Lieferanten bzw. Kreditors"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LIFNR"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_VENDORType">
+                <Annotation Term="SAP__common.Label" String="Vendor Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/xRB1MxSD_C_VENDOR">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group "/>
+                        <PropertyValue Property="SearchSyntax" String="https://url.sap/odata-search"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
                 </Annotation>
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_PURCORDType/PurcOrdId">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Einkaufsbeleg"/>
+                <Annotation Term="SAP__common.Heading" String="EinkBeleg"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Belegnummer des Einkaufsbelegs"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EBELN"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_PURCORDType/PurchaseOrderType">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Einkaufsbelegart"/>
+                <Annotation Term="SAP__common.Heading" String="Art"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ESART"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_PURCORDType/PurchaseOrderSubtype">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Steuerungskennz"/>
+                <Annotation Term="SAP__common.Heading" String="Stg"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Steuerungskennzeichen zur Einkaufsbelegart"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BSAKZ"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_PURCORDType/CompanyCode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Buchungskreis"/>
+                <Annotation Term="SAP__common.Heading" String="BuKr"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BUKRS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_PURCORDType">
+                <Annotation Term="SAP__common.Label" String="Purchase Order Value Help"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/xRB1MxSD_C_PURCORD">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="true"/>
+                        <PropertyValue Property="UnsupportedExpressions" EnumMember="SAP__capabilities.SearchExpressions/AND SAP__capabilities.SearchExpressions/NOT SAP__capabilities.SearchExpressions/group "/>
+                        <PropertyValue Property="SearchSyntax" String="https://url.sap/odata-search"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -734,7 +1692,6 @@
             </Annotations>
             <Annotations Target="SAP__self.xRB1MxSD_C_PURCORDSOType">
                 <Annotation Term="SAP__common.Label" String="Select Option Purchase Order"/>
-                <Annotation Term="SAP__common.Messages" Path="SAP__Messages"/>
             </Annotations>
             <Annotations Target="SAP__self.Container/xRB1MxSD_C_PURCORDSO">
                 <Annotation Term="SAP__capabilities.SearchRestrictions">
@@ -742,16 +1699,19 @@
                         <PropertyValue Property="Searchable" Bool="false"/>
                     </Record>
                 </Annotation>
-                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                <Annotation Term="SAP__capabilities.ReadRestrictions">
                     <Record>
-                        <PropertyValue Property="Insertable" Bool="false"/>
+                        <PropertyValue Property="Readable" Bool="false"/>
                     </Record>
-                </Annotation>
-                <Annotation Term="SAP__core.OptimisticConcurrency">
-                    <Collection/>
                 </Annotation>
                 <Annotation Term="SAP__capabilities.UpdateRestrictions">
                     <Record>
+                        <PropertyValue Property="DeltaUpdateSupported" Bool="true"/>
+                        <PropertyValue Property="NonUpdatableNavigationProperties">
+                            <Collection>
+                                <PropertyPath>_DynTab</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
                         <PropertyValue Property="QueryOptions">
                             <Record>
                                 <PropertyValue Property="SelectSupported" Bool="true"/>
@@ -759,64 +1719,78 @@
                         </PropertyValue>
                     </Record>
                 </Annotation>
+                <Annotation Term="SAP__capabilities.DeepUpdateSupport">
+                    <Record>
+                        <PropertyValue Property="ContentIDSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
             </Annotations>
-            <Annotations Target="SAP__self.Container">
-                <Annotation Term="SAP__aggregation.ApplySupported">
-                    <Record>
-                        <PropertyValue Property="Transformations">
-                            <Collection>
-                                <String>aggregate</String>
-                                <String>groupby</String>
-                                <String>filter</String>
-                            </Collection>
-                        </PropertyValue>
-                        <PropertyValue Property="Rollup" EnumMember="SAP__aggregation.RollupType/None"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
-                <Annotation Term="SAP__capabilities.FilterFunctions">
-                    <Collection>
-                        <String>eq</String>
-                        <String>ne</String>
-                        <String>gt</String>
-                        <String>ge</String>
-                        <String>lt</String>
-                        <String>le</String>
-                        <String>and</String>
-                        <String>or</String>
-                        <String>contains</String>
-                        <String>startswith</String>
-                        <String>endswith</String>
-                        <String>any</String>
-                        <String>all</String>
-                    </Collection>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.SupportedFormats">
-                    <Collection>
-                        <String>application/json</String>
-                        <String>application/pdf</String>
-                    </Collection>
-                </Annotation>
-                <Annotation Term="SAP__PDF.Features">
-                    <Record>
-                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
-                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
-                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
-                        <PropertyValue Property="Border" Bool="true"/>
-                        <PropertyValue Property="CoverPage" Bool="true"/>
-                        <PropertyValue Property="FitToPage" Bool="true"/>
-                        <PropertyValue Property="FontName" Bool="true"/>
-                        <PropertyValue Property="FontSize" Bool="true"/>
-                        <PropertyValue Property="Margin" Bool="true"/>
-                        <PropertyValue Property="Padding" Bool="true"/>
-                        <PropertyValue Property="Signature" Bool="true"/>
-                        <PropertyValue Property="HeaderFooter" Bool="true"/>
-                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
-                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
-                    </Record>
-                </Annotation>
-                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
-                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
+            <Annotations Target="SAP__self.xRB1MxSD_C_ASSEPRDType/Description">
+                <Annotation Term="SAP__common.Label" String="Materialkurztext"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MAKTX"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_ITEMSType/EditDelQty">
+                <Annotation Term="SAP__common.Label" String="boolsche Variable (X=true, -=false, space=unknown)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_COMPOType/Description">
+                <Annotation Term="SAP__common.Label" String="Materialkurztext"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=MAKTX"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_STORTYPType/Description">
+                <Annotation Term="SAP__common.Label" String="Beschreibung"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_SHIPPOINTType/ShippingPointName">
+                <Annotation Term="SAP__common.Label" String="Bezeichnung"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=BEZEI30"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_WAREHNOType/WareHDescrOld">
+                <Annotation Term="SAP__common.Label" String="LNr-Bezeichnung"/>
+                <Annotation Term="SAP__common.Heading" String="Lagernummernbezeichnung"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Bezeichnung der Lagernummer"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=LVS_LNUMT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_WAREHNOType/Language">
+                <Annotation Term="SAP__common.Label" String="Sprachenschlüssel"/>
+                <Annotation Term="SAP__common.Heading" String="Sprache"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=SPRAS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_WAREHNOType/WareHDescr">
+                <Annotation Term="SAP__common.Label" String="Beschreibung"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_HEADERType/HeaderKey">
+                <Annotation Term="SAP__common.Label" String="boolsche Variable (X=true, -=false, space=unknown)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_HEADERType/Editable">
+                <Annotation Term="SAP__common.Label" String="boolsche Variable (X=true, -=false, space=unknown)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_HEADERType/Visible">
+                <Annotation Term="SAP__common.Label" String="boolsche Variable (X=true, -=false, space=unknown)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_PLANTType/PlantName">
+                <Annotation Term="SAP__common.Label" String="Name des Werks"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_VENDORType/VendorName1">
+                <Annotation Term="SAP__common.Label" String="Name"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=NAME1_GP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_VENDORType/VendorName2">
+                <Annotation Term="SAP__common.Label" String="Name 2"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=NAME2_GP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_VENDORType/VendorCity">
+                <Annotation Term="SAP__common.Label" String="Ort"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=ORT01_GP"/>
+            </Annotations>
+            <Annotations Target="SAP__self.xRB1MxSD_C_PURCORDType/PurchaseOrderDate">
+                <Annotation Term="SAP__common.Label" String="Belegdatum"/>
+                <Annotation Term="SAP__common.Heading" String="BelegDat"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Datum des Einkaufsbelegs"/>
+                <Annotation Term="SAP__common.DocumentationRef" String="urn:sap-com:documentation:key?=type=DE&amp;id=EBDAT"/>
             </Annotations>
         </Schema>
     </edmx:DataServices>

@@ -1,5 +1,3 @@
-/* Enter your custom styles here */
-/* Enter your custom styles here */
 /* In your CSS file */
 .hideCheckbox {
     pointer-events: none; /* Prevents click events */
@@ -12,13 +10,6 @@
 .div[aria-level='2'].sapUiTableRowHdr::before {
     border: none !important;
 }
-/* .subHeader {
-
-    background-color: #e8eff6 !important;
-    font-family: "72-SemiboldDuplex", "72-SemiboldDuplexfull", "72", "72full", Arial, Helvetica, sans-serif;
-    font-weight: normal;
-    font-size: 11px;
-} */
 .sapUiTableHeaderRow {
      background-color: #e8eff6 !important;
 }
@@ -28,10 +19,15 @@
 }
 .cussapMLnkSubtle {
     color: #131e29;
+   /* color: red !important;*/
     text-decoration: underline; 
+    text-decoration-color: red;
 }
 .sapMLnk:visited {
-    color: #131e29;
+    color: #131e29 !important;;
+}
+.sapMLnk:focus {
+    color: #131e29 !important;;
 }
 .myCustomLinkClass {
         text-decoration: wavy !important; /* Removes the underline */
@@ -39,7 +35,21 @@
         /* You can add other properties here, e.g., background-color: transparent !important; */
         pointer-events: none;
     }
-
+/* Keep text readable when row is selected */
+.sapUiTableTrSel .cussapMLnkSubtle.sapMLnk,
+.sapUiTableTrSel .cussapMLnkSubtle.sapMLnk:active,
+.sapUiTableTrSel .cussapMLnkSubtle.sapMLnk:focus,
+.sapMListModeSingle .cussapMLnkSubtle.sapMLnk,
+.sapMListModeMulti .cussapMLnkSubtle.sapMLnk{
+    color: #0854a0 !important;
+}
+.sapUiTableTrSel .myCustomLinkClass.sapMLnk,
+.sapUiTableTrSel .myCustomLinkClass.sapMLnk:active,
+.sapUiTableTrSel .myCustomLinkClass.sapMLnk:focus,
+.sapMListModeSingle .myCustomLinkClass.sapMLnk,
+.sapMListModeMulti .myCustomLinkClass.sapMLnk{
+    color: #0854a0 !important;
+}
  /* In your custom CSS file (e.g., style.css) */
 /* Custom CSS for a sticky sap.ui.table header */
 /* The header container has a fixed position */
@@ -71,17 +81,6 @@
 .sapUiTableContentRow.sapUiTableRowSel {
     background-color: #F9EFDB !important;
 }
-.assemblyPrd {
-    background-color: #F9EFDB !important;
-}
-
-/* .noneEdit {
-    background-color: "lightslategrey" !important;
-    font-family: "72-SemiboldDuplex", "72-SemiboldDuplexfull", "72", "72full", Arial, Helvetica, sans-serif;
-    font-weight: normal;
-    font-size: 11px;
-}
- */
 
  /* Ensure the grid cell container itself drops padding limits and expands color */
 .sapUiTableDataCell.subHeader {
@@ -118,20 +117,10 @@
     pointer-events: none;
 }  
 
-/*  .columnRow:hover .moveButtons {
-    opacity: 1;
-    pointer-events: auto;
-}  */
 .moveButtons .sapMBtn {
     margin-left: 4px;
 }
 
-/* hide by default */
-/*  .columnRow .moveButtons {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-}  */
 
 /* show ONLY when selected */
 .columnRow.sapMLIBSelected .moveButtons {
@@ -139,10 +128,6 @@
     pointer-events: auto;
      transition: transform 0.2s ease;
 }
-
-/* .columnRow {
-    transition: transform 0.2s ease;
-} */
 
 .sapUiDnDDragging {
     opacity: 0.5;
@@ -297,4 +282,61 @@ th.sapUiTableCol.alvHighlightHeader,
 .sapMLIBSelected .hideActionButtons {
     visibility: visible;
     opacity: 1;
+}
+/* Optional: Adjust button spacing and alignment for a cleaner look */
+/* Target the table cell container whenever it contains a .subHeader control */
+.sapUiTableDataCell:has(.subHeader),
+.sapUiTableCellInner:has(.subHeader) {
+    background-color: #e8eff6 !important;
+}
+
+/* Ensure the control with .subHeader fills 100% of the cell */
+.subHeader {
+    background-color: #e8eff6 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center;
+}
+
+/* Keep inner text and links transparent so background color shines through */
+.subHeader .sapMText,
+.subHeader .sapMLnk,
+.subHeader.sapMText,
+.subHeader.sapMLnk {
+    background-color: transparent !important;
+}
+
+/* Force inner Input, ComboBox, Select, Link, and Text controls to be transparent */
+.subHeader .sapMInputBaseInner,
+.subHeader .sapMInputBase,
+.subHeader .sapMSlt,
+.subHeader .sapMSltInner,
+.subHeader .sapMLnk,
+.subHeader .sapMText,
+.subHeader .sapMLabel {
+    background-color: transparent !important;
+    background: transparent !important;
+    border-color: transparent !important; /* Removes input border box if needed */
+}
+
+/* Also target parent cell wrappers containing subHeader controls */
+.sapUiTableDataCell:has(.subHeader) .sapMInputBaseInner,
+.sapUiTableCellInner:has(.subHeader) .sapMInputBaseInner {
+    background-color: transparent !important;
+    background: transparent !important;
+}
+/* Expand background color to cover the whole cell container */
+.sapUiTableDataCell:has(.assemblyPrd),
+.sapUiTableCellInner:has(.assemblyPrd) {
+    background-color: #F9EFDB !important;
+}
+
+/* Ensure control with .assemblyPrd stretches 100% inside cell */
+.assemblyPrd {
+    background-color: #F9EFDB !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center;
 }

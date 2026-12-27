@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: com.bosch.rb1m.sd.sd_subcontr
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: A1M
+          url: http://a1m-https-sso:21
+          client: '011'
+        app:
+          name: /RB1M/SD_SDSUBCONT
+          description: Subcontracting pull process
+          package: /RB1M/SD_SUBCON_PROCESS
+          transport: A1MK972660
+        exclude:
+          - /test/
+          - /localService/
